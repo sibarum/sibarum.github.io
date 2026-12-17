@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pontif · sibarum</title>
+<meta name="description" content="Pontif, a programming language on GraalVM Truffle whose declared types are claims the compiler proves: the repository, the guide, the reference and the design notes.">
+<meta property="og:title" content="Pontif: types that are claims the compiler proves">
+<meta property="og:description" content="The repository, the guide in reading order, the reference and the design notes of Pontif.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sibarum.github.io/pontif.html">
+<meta property="og:image" content="https://sibarum.github.io/img/portfolio/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/portfolio/pontif.svg">
+<link rel="stylesheet" href="project.css">
+<!-- Its facts and its list of documents come from pontif-framework's README and docs/README.md, on develop. Check them there when they change. -->
+</head>
+<body class="p-pontif">
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="img/portfolio/sibarum.svg" alt="">sibarum</a>
+    <nav aria-label="Projects">
+      <span class="here" aria-current="page">Pontif</span>
+      <a href="cott.html">COTT</a>
+      <a href="vexelray-stack.html">VexelRay</a>
+      <a href="supirvast.html">SupirVast</a>
+      <a href="atchung.html">Atchung!</a>
+      <a class="opt" href="https://github.com/sibarum">GitHub</a>
+      <a class="opt" href="https://x.com/DoozerDiffuser" rel="me">X</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" aria-labelledby="title">
+  <div class="wrap">
+    <div>
+      <div class="phead">
+        <img src="img/portfolio/pontif.svg" alt="" width="56" height="56">
+        <div><span class="num">01 · Pontif</span><span class="kind">A programming language on GraalVM Truffle</span></div>
+      </div>
+      <h1 id="title">Types that are <em>claims the compiler proves.</em></h1>
+      <p class="lead">A refined type such as <code>[Int:@>=0]</code> is a proof obligation, a match is checked for totality, and a declared return is proved or the program is rejected. There is <strong>no SMT solver</strong>: the prover is small enough to read, and what it concluded is written out as text you can review. Everything about Pontif lives in one repository, <strong>pontif-framework</strong>, and this page is a map of it.</p>
+      <ul class="meta" aria-label="Facts">
+        <li>Java 25 · GraalVM Truffle</li><li>pre-1.0, in design</li><li>700+ commits</li><li>Apache-2.0 · CC BY 4.0</li>
+      </ul>
+      <div class="links">
+        <a class="btn primary" href="https://github.com/sibarum/pontif-framework">pontif-framework on GitHub</a>
+        <a class="btn" href="https://github.com/sibarum/pontif-framework/blob/develop/docs/guide/programs.md">Read the guide</a>
+        <a class="btn" href="index.html#pontif">On the portfolio</a>
+      </div>
+    </div>
+
+    <figure class="frame">
+      <div class="bar"><i></i><i></i><i></i><span>what the compiler is asked to prove</span></div>
+<pre class="code"><span class="k">struct</span> <span class="t">Account</span>(balance:[<span class="t">Int</span>:@&gt;=<span class="n">0</span>])
+
+<span class="k">method</span> <span class="t">Account</span>.<span class="f">deposit</span>(n:<span class="t">Int</span>):<span class="t">Account</span> -&gt; <span class="k">match</span> n {
+  [@&gt;<span class="n">0</span>]  -&gt; <span class="t">Account</span>(this.balance + n)
+  [@&lt;=<span class="n">0</span>] -&gt; this
+}
+
+<span class="c"># obligations                                status</span>
+<span class="c"># match n covers Int                         </span><span class="ok">total</span>
+<span class="c"># balance + n : [Int:@&gt;=0] when n &gt; 0        </span><span class="ok">proved</span>
+<span class="c"># this : Account                             </span><span class="ok">proved</span></pre>
+      <figcaption>The first lines of the portfolio's ledger example. The comments are a sketch of the obligations it raises, not the compiler's output.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<nav class="jump" aria-label="On this page">
+  <div class="wrap">
+    <ol>
+      <li><a href="#start"><span class="k">01</span><b>Start here</b><span class="d">The README and the first guide page</span></a></li>
+      <li><a href="#guide"><span class="k">02</span><b>The guide</b><span class="d">Eight tours, in reading order</span></a></li>
+      <li><a href="#reference"><span class="k">03</span><b>Reference</b><span class="d">Syntax, terms and state</span></a></li>
+      <li><a href="#notes"><span class="k">04</span><b>Design notes</b><span class="d">Where each feature was argued out</span></a></li>
+      <li><a href="#repos"><span class="k">05</span><b>Repositories</b><span class="d">pontif-framework and its fork</span></a></li>
+    </ol>
+  </div>
+</nav>
+
+<section class="band" id="start" aria-labelledby="start-title">
+  <div class="wrap">
+    <span class="eyebrow">Start here</span>
+    <h2 id="start-title">Three ways in, <em>depending on why you came.</em></h2>
+    <div class="grid three">
+      <article class="card start">
+        <span class="step">01</span>
+        <span class="tag">The overview</span>
+        <h3><a href="https://github.com/sibarum/pontif-framework#readme">The README</a></h3>
+        <p>The one-page tour of the language, with runnable snippets. Every one of them is a test, so it can't describe a language that isn't there.</p>
+        <span class="path">pontif-framework/README.md</span>
+      </article>
+      <article class="card start">
+        <span class="step">02</span>
+        <span class="tag">To write a program</span>
+        <h3><a href="https://github.com/sibarum/pontif-framework/blob/develop/docs/guide/programs.md">Programs, files and modules</a></h3>
+        <p>The guide page to read first: what a <code>.ptf</code> file is, when you need a <code>main</code>, how a namespace spans files, and what makes a directory a project.</p>
+        <span class="path">docs/guide/programs.md</span>
+      </article>
+      <article class="card start">
+        <span class="step">03</span>
+        <span class="tag">To see what is proved</span>
+        <h3><a href="https://github.com/sibarum/pontif-framework/blob/develop/docs/guide/proofs-and-ledgers.md">Proofs, synthesis and the ledgers</a></h3>
+        <p>What to do when a claim is beyond the automatic prover: <code>assign proof</code>, algebraic reflection, the conservation ledger, and the one inference engine.</p>
+        <span class="path">docs/guide/proofs-and-ledgers.md</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="guide" aria-labelledby="guide-title">
+  <div class="wrap">
+    <span class="eyebrow">The guide</span>
+    <h2 id="guide-title">Eight tours, <em>in reading order.</em></h2>
+    <p class="intro">The guide is written for readers. Each page links down to the design notes beneath it, and where a note and the guide disagree, the guide is current.</p>
+    <div class="groups">
+      <div class="group">
+        <h3>Writing programs <span>docs/guide/</span></h3>
+        <ul class="docs">
+          <li><a href="https://github.com/sibarum/pontif-framework/blob/develop/docs/guide/programs.md"><b>Programs, files and modules</b><code>programs.md</code><span>The shape of a .ptf file, main, namespaces across files, requires, projects.</span></a></li>
+          <li><a href="https://github.com/sibarum/pontif-framework/blob/develop/docs/guide/type-system.md"><b>The type system</b><code>type-system.md</code><span>Refined dispatch, structs and methods, traits, type extension, the three polymorphism models, generics, operator overloading.</span></a></li>
+          <li><a href="https://github.com/sibarum/pontif-framework/blob/develop/docs/guide/notation.md"><b>Notation</b><code>notation.md</code><span>Why the braces, brackets and parentheses are a small, complete grid, and the univocal <code>-&gt;</code>.</span></a></li>
+          <li><a href="https://github.com/sibarum/pontif-framework/blob/develop/docs/guide/streams.md"><b>Streams</b><code>streams.md</code><span>One iteration primitive, from which map, filter, fold, scan, fork and zip all fall out.</span></a></li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>Proofs, effects and the machine <span>docs/guide/</span></h3>
+        <ul class="docs">
+          <li><a href="https://github.com/sibarum/pontif-framework/blob/develop/docs/guide/proofs-and-ledgers.md"><b>Proofs, synthesis and the legible ledgers</b><code>proofs-and-ledgers.md</code><span>assign proof, synthesis, algebraic reflection, conservation receipts.</span></a></li>
+          <li><a href="https://github.com/sibarum/pontif-framework/blob/develop/docs/guide/effects.md"><b>Effects: actions, events and the math library</b><code>effects.md</code><span>The write-only emit primitive, action reactions, and the two builtin math modules.</span></a></li>
+          <li><a href="https://github.com/sibarum/pontif-framework/blob/develop/docs/guide/graphics.md"><b>Graphics: GUI, plotting, shapes and GPU kernels</b><code>graphics.md</code><span>The native GUI, the plotting library, SDF shapes, and <code>on Gpu</code> compute kernels.</span></a></li>
+          <li><a href="https://github.com/sibarum/pontif-framework/blob/develop/docs/guide/architecture-and-craft.md"><b>Architecture and craft</b><code>architecture-and-craft.md</code><span>The compiler pipeline, why GraalVM, the IR seam before any backend, and the source-tree map.</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="reference" aria-labelledby="reference-title">
+  <div class="wrap">
+    <span class="eyebrow">Reference</span>
+    <h2 id="reference-title">Look things up, <em>and see what isn't done.</em></h2>
+    <div class="grid three">
+      <article class="card">
+        <span class="tag">Closest thing to a spec</span>
+        <h3><a href="https://github.com/sibarum/pontif-framework/blob/develop/docs/language-reference.ptf">The language reference</a></h3>
+        <p>The annotated canonical syntax, organised around the principles that carry the weight. It is a Pontif file, not prose.</p>
+        <span class="path">docs/language-reference.ptf</span>
+      </article>
+      <article class="card">
+        <span class="tag">Every invented term</span>
+        <h3><a href="https://github.com/sibarum/pontif-framework/blob/develop/docs/glossary.md">The glossary</a></h3>
+        <p>Terms invented or reframed for Pontif, alphabetical and terse. When a name deliberately differs from the conventional one, the entry says why.</p>
+        <span class="path">docs/glossary.md</span>
+      </article>
+      <article class="card">
+        <span class="tag">How it is built</span>
+        <h3><a href="https://github.com/sibarum/pontif-framework/blob/develop/docs/backward-language-design.md">Backward language design</a></h3>
+        <p>The method the whole project follows: implement from the execution layer upward, and let each design question descend to the deepest layer that has jurisdiction.</p>
+        <span class="path">docs/backward-language-design.md</span>
+      </article>
+      <article class="card">
+        <span class="tag">Implementation state</span>
+        <h3><a href="https://github.com/sibarum/pontif-framework/blob/develop/docs/feature-matrix.md">The feature matrix</a></h3>
+        <p>How each language construct composes with each type-system capability, tracked as the type system grows.</p>
+        <span class="path">docs/feature-matrix.md</span>
+      </article>
+      <article class="card">
+        <span class="tag">Accepted, and shouldn't have been</span>
+        <h3><a href="https://github.com/sibarum/pontif-framework/blob/develop/docs/soundness-holes.md">Soundness holes, the marathon</a></h3>
+        <p>Programs the compiler accepted with the suite green, found by probing, and each root cause and fix, including what the fixes deliberately don't cover.</p>
+        <span class="path">docs/soundness-holes.md</span>
+      </article>
+      <article class="card">
+        <span class="tag">Running work list</span>
+        <h3><a href="https://github.com/sibarum/pontif-framework/blob/develop/docs/TODO.md">TODO</a></h3>
+        <p>What is being worked on now, and what is next.</p>
+        <span class="path">docs/TODO.md</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="notes" aria-labelledby="notes-title">
+  <div class="wrap">
+    <span class="eyebrow">Design notes</span>
+    <h2 id="notes-title">Where each feature <em>was argued out.</em></h2>
+    <p class="intro">These are working documents, not documentation: often written before a feature was built, sometimes recording a direction later abandoned. They are the place to learn why a design came out the way it did. The full list is in the <a href="https://github.com/sibarum/pontif-framework/blob/develop/docs/README.md">docs index</a>.</p>
+    <div class="groups">
+      <div class="group">
+        <h3>Type system</h3>
+        <ul class="docs">
+          <li><a href="https://github.com/sibarum/pontif-framework/blob/develop/docs/dependent-sorts.md"><b>Dependent sorts</b><code>dependent-sorts.md</code></a></li>
+          <li><a href="https://github.com/sibarum/pontif-framework/blob/develop/docs/subtypes.md"><b>Subtypes</b><code>subtypes.md</code></a></li>
+          <li><a href="https://github.com/sibarum/pontif-framework/blob/develop/docs/traits.md"><b>Traits</b><code>traits.md</code></a></li>
+          <li><a href="https://github.com/sibarum/pontif-framework/blob/develop/docs/type-parameters.md"><b>Type parameters</b><code>type-parameters.md</code></a></li>
+          <li><a href="https://github.com/sibarum/pontif-framework/blob/develop/docs/inference-unification.md"><b>Inference and unification</b><code>inference-unification.md</code></a></li>
+          <li><a href="https://github.com/sibarum/pontif-framework/blob/develop/docs/type-system-roadmap.md"><b>Type-system roadmap</b><code>type-system-roadmap.md</code></a></li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>Proof and conservation</h3>
+        <ul class="docs">
+          <li><a href="https://github.com/sibarum/pontif-framework/blob/develop/docs/receipt-graph.md"><b>Receipt graph and notary</b><code>receipt-graph.md</code><span>Refinement obligations as a data structure, and the receipts produced about it.</span></a></li>
+          <li><a href="https://github.com/sibarum/pontif-framework/blob/develop/docs/conservation-receipts.md"><b>Conservation receipts</b><code>conservation-receipts.md</code><span>Proving that a transformation of immutable data loses, truncates and corrupts nothing.</span></a></li>
+          <li><a href="https://github.com/sibarum/pontif-framework/blob/develop/docs/conservation-algebra.md"><b>Conservation algebra</b><code>conservation-algebra.md</code></a></li>
+          <li><a href="https://github.com/sibarum/pontif-framework/blob/develop/docs/numeric-discharge.md"><b>Numeric discharge</b><code>numeric-discharge.md</code></a></li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>Iteration, effects and state</h3>
+        <ul class="docs">
+          <li><a href="https://github.com/sibarum/pontif-framework/blob/develop/docs/streams.md"><b>Streams</b><code>streams.md</code></a></li>
+          <li><a href="https://github.com/sibarum/pontif-framework/blob/develop/docs/stream-war.md"><b>The stream war</b><code>stream-war.md</code></a></li>
+          <li><a href="https://github.com/sibarum/pontif-framework/blob/develop/docs/events.md"><b>Events</b><code>events.md</code></a></li>
+          <li><a href="https://github.com/sibarum/pontif-framework/blob/develop/docs/actions.md"><b>Actions</b><code>actions.md</code></a></li>
+          <li><a href="https://github.com/sibarum/pontif-framework/blob/develop/docs/mvcc-state.md"><b>MVCC state</b><code>mvcc-state.md</code></a></li>
+          <li><a href="https://github.com/sibarum/pontif-framework/blob/develop/docs/reactive-gui.md"><b>Reactive GUI</b><code>reactive-gui.md</code></a></li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>Graphics and the GPU</h3>
+        <ul class="docs">
+          <li><a href="https://github.com/sibarum/pontif-framework/blob/develop/docs/gpu-kernels.md"><b>GPU compute kernels</b><code>gpu-kernels.md</code><span>Pontif kernels through SupirVast to SPIR-V and Vulkan, slice by slice.</span></a></li>
+          <li><a href="https://github.com/sibarum/pontif-framework/blob/develop/docs/shapes.md"><b>Shapes</b><code>shapes.md</code></a></li>
+          <li><a href="https://github.com/sibarum/pontif-framework/blob/develop/docs/sdf-glsl.md"><b>SDFs in GLSL</b><code>sdf-glsl.md</code></a></li>
+          <li><a href="https://github.com/sibarum/pontif-framework/blob/develop/docs/plotting.md"><b>Plotting</b><code>plotting.md</code></a></li>
+          <li><a href="https://github.com/sibarum/pontif-framework/blob/develop/docs/reliable-plotting.md"><b>Reliable plotting</b><code>reliable-plotting.md</code></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="repos" aria-labelledby="repos-title">
+  <div class="wrap">
+    <span class="eyebrow">Repositories</span>
+    <h2 id="repos-title">One language, <em>and a fork that kept the prover.</em></h2>
+    <div class="grid">
+      <article class="card repo">
+        <span class="glyph"><img src="img/portfolio/pontif.svg" alt=""></span>
+        <span class="tag">The language</span>
+        <h3><a href="https://github.com/sibarum/pontif-framework">pontif-framework</a></h3>
+        <p>The compiler, the prover, the Truffle, GLSL and SPIR-V backends, the CLI and the editor, the standard library, and every document on this page.</p>
+        <span class="role">Java 25 · GraalVM Truffle · native executables</span>
+      </article>
+      <article class="card repo">
+        <span class="glyph">C</span>
+        <span class="tag">Research fork</span>
+        <h3><a href="https://github.com/sibarum/cardinal">cardinal</a></h3>
+        <p>Pontif's syntax, inference, IR and notary without the execution layer. Whoever receives a service descriptor rebuilds the typed IR from it and re-proves the claims locally.</p>
+        <span class="role">an interface that is re-proved, not trusted</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<nav class="next" aria-label="Other projects">
+  <div class="wrap">
+    <a class="to" href="./" style="--to:var(--warm-1)"><img src="img/portfolio/sibarum.svg" alt=""><span><small>Back</small><b>All projects</b></span></a>
+    <a class="to" href="cott.html" style="--to:var(--cott)"><img src="img/portfolio/cott.svg" alt=""><span><small>Next · 02</small><b>COTT</b></span></a>
+  </div>
+</nav>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Designed by James · written with <a href="https://claude.com/claude-code">Claude Code</a> · code Apache-2.0, docs CC BY 4.0</span>
+    <nav aria-label="More">
+      <a href="./">All projects</a>
+      <a href="method.html">How it's made</a>
+      <a href="https://github.com/sibarum">GitHub</a>
+      <a href="https://x.com/DoozerDiffuser" rel="me">@DoozerDiffuser on X</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="analytics.js" defer></script>
+</body>
+</html>

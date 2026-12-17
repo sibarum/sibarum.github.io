@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atchung! ElektroQ! · sibarum</title>
+<meta name="description" content="Atchung! ElektroQ!: an in-process publish/subscribe bus, typed messages between processes over TCP, Unix domain sockets or in-process, and the bridge between them. The repository, its modules, the tutorial and the design documents.">
+<meta property="og:title" content="Atchung! ElektroQ!: something happened, here or across the wire">
+<meta property="og:description" content="The repository, its modules, the ElektroQ! tutorial and the design documents.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sibarum.github.io/atchung.html">
+<meta property="og:image" content="https://sibarum.github.io/img/portfolio/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/portfolio/atchung-mark.svg">
+<link rel="stylesheet" href="project.css">
+<!-- Its facts and its lists come from atchung's README, elektroq/README.md and docs on develop. Check them there when they change. -->
+<style>
+  .lanes text { font-family: var(--sans); }
+  .lanes .q { font: 600 12px var(--sans); fill: #bfe9f7; }
+  .lanes .a { font: 800 13px var(--sans); fill: #fff; }
+  .lanes .m { font: 700 9.5px var(--mono); fill: #4f8193; letter-spacing: 0.12em; }
+  .lanes .dot { fill: var(--atch); filter: drop-shadow(0 0 4px var(--atch)); }
+  @media (prefers-reduced-motion: reduce) { .lanes .dot { display: none; } }
+</style>
+</head>
+<body class="p-atch">
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="img/portfolio/sibarum.svg" alt="">sibarum</a>
+    <nav aria-label="Projects">
+      <a href="pontif.html">Pontif</a>
+      <a href="cott.html">COTT</a>
+      <a href="vexelray-stack.html">VexelRay</a>
+      <a href="supirvast.html">SupirVast</a>
+      <span class="here" aria-current="page">Atchung!</span>
+      <a class="opt" href="https://github.com/sibarum">GitHub</a>
+      <a class="opt" href="https://x.com/DoozerDiffuser" rel="me">X</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" aria-labelledby="title">
+  <div class="wrap">
+    <div>
+      <div class="phead">
+        <img src="img/portfolio/atchung-mark.svg" alt="" width="56" height="56">
+        <div><span class="num">05 · Atchung! ElektroQ!</span><span class="kind">Transport-agnostic message passing for the JVM and native images</span></div>
+      </div>
+      <h1 id="title">Something happened, <em>here or across the wire.</em></h1>
+      <p class="lead"><strong>Atchung!</strong> is a realtime, multithreaded publish/subscribe bus inside one process. <strong>ElektroQ!</strong> moves the same typed messages between processes and machines. A <strong>bridge</strong> joins them. The rule that holds it together: the fast in-process path <strong>never pays for the network</strong>.</p>
+      <ul class="meta" aria-label="Facts">
+        <li>Java 25 · GraalVM native-image</li><li>TCP · UDS · UDP · local</li><li>102 commits</li><li>Apache-2.0 · CC BY 4.0</li>
+      </ul>
+      <div class="links">
+        <a class="btn primary" href="https://github.com/sibarum/atchung">Atchung! on GitHub</a>
+        <a class="btn" href="https://github.com/sibarum/atchung/blob/develop/elektroq/README.md#tutorial-integrate-elektro-q">ElektroQ! tutorial</a>
+        <a class="btn" href="index.html#atchung">On the portfolio</a>
+      </div>
+    </div>
+
+    <figure class="frame lanes">
+      <div class="bar"><i></i><i></i><i></i><span>which layer do I want?</span></div>
+      <svg viewBox="0 0 540 270" role="img" aria-labelledby="lanes-title" style="background:#03080a">
+        <title id="lanes-title">Which layer to use: one process with many components uses Atchung!; two processes or machines exchanging typed messages use ElektroQ! directly; a local bus whose chosen topics should also reach a remote peer uses the ElektroBridge.</title>
+        <g>
+          <text class="m" x="22" y="34">ONE PROCESS, MANY COMPONENTS</text>
+          <rect x="22" y="44" width="200" height="40" rx="8" fill="#0b1a20" stroke="#2a6173"/>
+          <text class="q" x="36" y="69">input · GUI · workers</text>
+          <path id="l1" d="M222 64 H360" stroke="#2fd3ff" stroke-opacity="0.45" stroke-width="1.6"/>
+          <rect x="360" y="44" width="158" height="40" rx="8" fill="#062431" stroke="#2fd3ff"/>
+          <text class="a" x="378" y="69">Atchung!</text>
+          <circle class="dot" r="3.5"><animateMotion dur="1.6s" repeatCount="indefinite" path="M222 64 H360"/></circle>
+
+          <text class="m" x="22" y="118">TWO PROCESSES OR MACHINES</text>
+          <rect x="22" y="128" width="200" height="40" rx="8" fill="#0b1a20" stroke="#2a6173"/>
+          <text class="q" x="36" y="153">request · reply · versions</text>
+          <path d="M222 148 H360" stroke="#2fd3ff" stroke-opacity="0.45" stroke-width="1.6" stroke-dasharray="5 5"/>
+          <rect x="360" y="128" width="158" height="40" rx="8" fill="#062431" stroke="#2fd3ff"/>
+          <text class="a" x="378" y="153">ElektroQ!</text>
+          <circle class="dot" r="3.5"><animateMotion dur="1.6s" begin="0.5s" repeatCount="indefinite" path="M222 148 H360"/></circle>
+
+          <text class="m" x="22" y="202">A BUS WHOSE TOPICS REACH A PEER</text>
+          <rect x="22" y="212" width="200" height="40" rx="8" fill="#0b1a20" stroke="#2a6173"/>
+          <text class="q" x="36" y="237">keep publishing locally</text>
+          <path d="M222 232 H360" stroke="#2fd3ff" stroke-opacity="0.45" stroke-width="1.6"/>
+          <rect x="360" y="212" width="158" height="40" rx="8" fill="#062431" stroke="#2fd3ff"/>
+          <text class="a" x="378" y="237">ElektroBridge</text>
+          <circle class="dot" r="3.5"><animateMotion dur="1.6s" begin="1s" repeatCount="indefinite" path="M222 232 H360"/></circle>
+        </g>
+      </svg>
+      <figcaption>The choice as the README puts it, under "Which layer do I want?".</figcaption>
+    </figure>
+  </div>
+</section>
+
+<nav class="jump" aria-label="On this page">
+  <div class="wrap">
+    <ol>
+      <li><a href="#start"><span class="k">01</span><b>Start here</b><span class="d">The bus, the wire, the tick</span></a></li>
+      <li><a href="#modules"><span class="k">02</span><b>Modules</b><span class="d">Bus, probe, bridge, transports</span></a></li>
+      <li><a href="#design"><span class="k">03</span><b>Design documents</b><span class="d">Probe, logging, netcode, memory</span></a></li>
+    </ol>
+  </div>
+</nav>
+
+<section class="band" id="start" aria-labelledby="start-title">
+  <div class="wrap">
+    <span class="eyebrow">Start here</span>
+    <h2 id="start-title">Three ways to receive, <em>one order for all.</em></h2>
+    <div class="grid three">
+      <article class="card start">
+        <span class="step">01</span>
+        <span class="tag">The bus</span>
+        <h3><a href="https://github.com/sibarum/atchung#atchung-in-one-screen">Atchung! in one screen</a></h3>
+        <p>Topics, then inline, async and pumped subscribers, backpressure you choose, and one non-blocking publish that fans out to all of them.</p>
+        <span class="path">README.md#atchung-in-one-screen</span>
+      </article>
+      <article class="card start">
+        <span class="step">02</span>
+        <span class="tag">Many components</span>
+        <h3><a href="https://github.com/sibarum/atchung#many-components-one-order-the-tick">The tick</a></h3>
+        <p>A <code>Tick</code> drains many components' inboxes in rounds, in the same order whether it runs on one thread or several.</p>
+        <span class="path">README.md#many-components-one-order-the-tick</span>
+      </article>
+      <article class="card start">
+        <span class="step">03</span>
+        <span class="tag">Across the wire</span>
+        <h3><a href="https://github.com/sibarum/atchung/blob/develop/elektroq/README.md#tutorial-integrate-elektro-q">The ElektroQ! tutorial</a></h3>
+        <p>Eight steps from building the library to a server and a client talking: codecs generated from <code>@Message</code> records, a registry, and shutdown.</p>
+        <span class="path">elektroq/README.md#tutorial-integrate-elektro-q</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="modules" aria-labelledby="modules-title">
+  <div class="wrap">
+    <span class="eyebrow">Modules</span>
+    <h2 id="modules-title">One repository, <em>no reflection anywhere.</em></h2>
+    <p class="intro">Everything is in <a href="https://github.com/sibarum/atchung">atchung</a>. Nothing reflects, so the whole stack compiles to a native binary with no reachability configuration.</p>
+    <div class="grid three">
+      <article class="card repo">
+        <span class="glyph"><img src="img/portfolio/atchung-mark.svg" alt=""></span>
+        <span class="tag">The bus</span>
+        <h3><a href="https://github.com/sibarum/atchung/tree/develop/atchung-core">atchung-core</a></h3>
+        <p>Topics, delivery modes, backpressure, pause and resume, the <code>Tick</code>, <code>State&lt;T&gt;</code> and the <code>Ledger&lt;T&gt;</code> its owner changes by declared steps. Pure Java.</p>
+        <span class="role">in process</span>
+      </article>
+      <article class="card repo">
+        <span class="glyph">∿</span>
+        <span class="tag">The profiling seam</span>
+        <h3><a href="https://github.com/sibarum/atchung/tree/develop/atchung-probe">atchung-probe</a></h3>
+        <p>Spans, counters and a resource ledger, off unless asked and free when off. Dependency-free, so any layer of VexelRay can take it.</p>
+        <span class="role">the whole stack reports through it</span>
+      </article>
+      <article class="card repo">
+        <span class="glyph">⇄</span>
+        <span class="tag">The bridge</span>
+        <h3><a href="https://github.com/sibarum/atchung/tree/develop/atchung-elektroq">atchung-elektroq</a></h3>
+        <p><code>ElektroBridge</code> wires a bus to an ElektroQ! conduit in both directions, with loop prevention.</p>
+        <span class="role">bus ⇄ wire</span>
+      </article>
+      <article class="card repo">
+        <span class="glyph">Q</span>
+        <span class="tag">The wire</span>
+        <h3><a href="https://github.com/sibarum/atchung/tree/develop/elektroq/elektroq-core">elektroq-core</a></h3>
+        <p>Action, conduit and actor, the wire and codec contract, the envelope and the transport SPI. JDK-only.</p>
+        <span class="role">cross-process</span>
+      </article>
+      <article class="card repo">
+        <span class="glyph">@</span>
+        <span class="tag">Compile time</span>
+        <h3><a href="https://github.com/sibarum/atchung/tree/develop/elektroq/elektroq-codegen">elektroq-codegen</a></h3>
+        <p>The annotation processor that turns <code>@Message</code> records into codecs and a registrar.</p>
+        <span class="role">records → codecs</span>
+      </article>
+      <article class="card repo">
+        <span class="glyph">⌁</span>
+        <span class="tag">Transports</span>
+        <h3><a href="https://github.com/sibarum/atchung/tree/develop/elektroq">tcp · uds · local · netcode</a></h3>
+        <p>TCP, Unix domain sockets that skip the TCP/IP stack, an in-VM transport for tests, and UDP with a layered real-time netcode stack and a network simulator.</p>
+        <span class="role">behind one SPI</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="design" aria-labelledby="design-title">
+  <div class="wrap">
+    <span class="eyebrow">Design documents</span>
+    <h2 id="design-title">How the stack <em>says what it is doing.</em></h2>
+    <div class="groups">
+      <div class="group">
+        <h3>Atchung! <span>docs/</span></h3>
+        <ul class="docs">
+          <li><a href="https://github.com/sibarum/atchung/blob/develop/docs/probe.md"><b>The probe: verbose on demand</b><code>probe.md</code><span>How long, how many, and what is still open: spans, counters and the leak half, in one block of text.</span></a></li>
+          <li><a href="https://github.com/sibarum/atchung/blob/develop/docs/logging.md"><b>Logging: one model for the whole stack</b><code>logging.md</code><span>Where a program says what it is doing, after it had four answers.</span></a></li>
+          <li><a href="https://github.com/sibarum/atchung/blob/develop/docs/correlation.md"><b>Correlation: every message knows what caused it</b><code>correlation.md</code><span>Carrying a cause through every message, so a GUI write can name what set it off.</span></a></li>
+          <li><a href="https://github.com/sibarum/atchung/blob/develop/docs/spikes/elektroq-inspector-stream.md"><b>Spike: an ElektroQ! stream to the Inspector</b><code>spikes/elektroq-inspector-stream.md</code></a></li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>ElektroQ! <span>elektroq/docs/</span></h3>
+        <ul class="docs">
+          <li><a href="https://github.com/sibarum/atchung/blob/develop/elektroq/docs/netcode-design.md"><b>Netcode: design proposal</b><code>netcode-design.md</code><span>A general real-time netcode framework behind the transport SPI. UDP, reliability and channels have landed; the upper layers are proposed.</span></a></li>
+          <li><a href="https://github.com/sibarum/atchung/blob/develop/elektroq/docs/shm-transport-design.md"><b>Shared-memory transport: design proposal</b><code>shm-transport-design.md</code><span>Large frames through a mapped region, with a Unix socket for ordering and wake-ups. Proposed, nothing built.</span></a></li>
+          <li><a href="https://github.com/sibarum/atchung/blob/develop/elektroq/README.md#message-versioning"><b>Message versioning</b><code>elektroq/README.md#message-versioning</code></a></li>
+          <li><a href="https://github.com/sibarum/atchung/blob/develop/elektroq/README.md#native-image"><b>Native image</b><code>elektroq/README.md#native-image</code></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="next" aria-label="Other projects">
+  <div class="wrap">
+    <a class="to" href="supirvast.html" style="--to:var(--supir)"><img src="img/portfolio/supirvast.svg" alt=""><span><small>Previous · 04</small><b>SupirVast</b></span></a>
+    <a class="to" href="./" style="--to:var(--warm-1)"><img src="img/portfolio/sibarum.svg" alt=""><span><small>Back</small><b>All projects</b></span></a>
+  </div>
+</nav>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Designed by James · written with <a href="https://claude.com/claude-code">Claude Code</a> · code Apache-2.0, docs CC BY 4.0</span>
+    <nav aria-label="More">
+      <a href="./">All projects</a>
+      <a href="method.html">How it's made</a>
+      <a href="https://github.com/sibarum">GitHub</a>
+      <a href="https://x.com/DoozerDiffuser" rel="me">@DoozerDiffuser on X</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="analytics.js" defer></script>
+</body>
+</html>

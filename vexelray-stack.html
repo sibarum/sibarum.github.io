@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VexelRay, the stack · sibarum</title>
+<meta name="description" content="VexelRay, a desktop stack drawn live on the GPU: the engine, the GUI, the framework, the applications and the parts under them, each its own repository, with the documents worth reading in each.">
+<meta property="og:title" content="VexelRay: the stack, repository by repository">
+<meta property="og:description" content="The engine, the GUI, the framework, the applications and the parts under them, with the documents worth reading in each.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sibarum.github.io/vexelray-stack.html">
+<meta property="og:image" content="https://sibarum.github.io/img/portfolio/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo.svg">
+<link rel="stylesheet" href="project.css">
+<!-- The portfolio's map of VexelRay's repositories. vexelray.html stays the product page (the applications and the install lines).
+     Its facts and lists come from each repository's README and docs on develop; the repository list follows vexelray-framework's docs/repositories.md and this repo's README. Check them there when they change. -->
+</head>
+<body class="p-vex">
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="img/portfolio/sibarum.svg" alt="">sibarum</a>
+    <nav aria-label="Projects">
+      <a href="pontif.html">Pontif</a>
+      <a href="cott.html">COTT</a>
+      <span class="here" aria-current="page">VexelRay</span>
+      <a href="supirvast.html">SupirVast</a>
+      <a href="atchung.html">Atchung!</a>
+      <a class="opt" href="https://github.com/sibarum">GitHub</a>
+      <a class="opt" href="https://x.com/DoozerDiffuser" rel="me">X</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" aria-labelledby="title">
+  <div class="wrap">
+    <div>
+      <div class="phead">
+        <img src="img/logo.svg" alt="" width="56" height="56">
+        <div><span class="num">03 · VexelRay</span><span class="kind">A desktop stack for Windows and Linux: engine, GUI, framework, applications, and Ottermate</span></div>
+      </div>
+      <h1 id="title">A desktop, <em>drawn live on the GPU.</em></h1>
+      <p class="lead">From a Vulkan engine through to applications that know about each other, every window is <strong>one draw call</strong> and rests at zero frames per second when nothing changes. Every piece is <strong>its own repository</strong>. This page maps them, layer by layer, with the documents worth reading in each. For the applications themselves and the install lines, see <a href="vexelray.html">the VexelRay page</a>.</p>
+      <ul class="meta" aria-label="Facts">
+        <li>Java 25 · GraalVM Native Image · Vulkan</li><li>25-repo stack</li><li>3,400+ commits</li>
+      </ul>
+      <div class="links">
+        <a class="btn primary" href="vexelray.html">The applications and install</a>
+        <a class="btn" href="https://sibarum.github.io/vexelray-framework/getting-started.html">Build on it</a>
+        <a class="btn" href="index.html#vexelray">On the portfolio</a>
+      </div>
+    </div>
+
+    <figure class="frame">
+      <div class="bar"><i></i><i></i><i></i><span>the layers, top to bottom</span></div>
+      <svg viewBox="0 0 540 330" role="img" aria-labelledby="stack-title" style="background:#05070c">
+        <title id="stack-title">The VexelRay stack in five layers: applications on the framework, the framework on the GUI, the GUI on the engine, and the engine on its foundations: SupirVast, Atchung!, Kronometer and the native wrappers.</title>
+        <defs>
+          <linearGradient id="vx" x1="0" x2="1"><stop offset="0" stop-color="#3ee0ff"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+        </defs>
+        <g font-family="system-ui,Segoe UI,sans-serif">
+          <rect x="20" y="16" width="500" height="54" rx="10" fill="#0f1218" stroke="url(#vx)" stroke-width="1.6"/>
+          <text x="38" y="38" fill="#3ee0ff" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="700" letter-spacing="1.4">APPLICATIONS</text>
+          <text x="38" y="58" fill="#eef1f6" font-size="12.5" font-weight="600">Vexplore · IDE · Rasterware · MainFrame · Calculator · Maistro · Inspector · Sims</text>
+
+          <rect x="44" y="80" width="452" height="44" rx="10" fill="#0f1218" stroke="#2a3140"/>
+          <text x="62" y="99" fill="#5ec8ff" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="700" letter-spacing="1.4">FRAMEWORK</text>
+          <text x="62" y="116" fill="#c9d0dc" font-size="12">vexelray-framework · vex-suite-common · the template</text>
+
+          <rect x="68" y="134" width="404" height="44" rx="10" fill="#0f1218" stroke="#2a3140"/>
+          <text x="86" y="153" fill="#6aa8ff" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="700" letter-spacing="1.4">GUI</text>
+          <text x="86" y="170" fill="#c9d0dc" font-size="12">vexelray-gui · one batch, one SDF uber-shader · Ottermate</text>
+
+          <rect x="92" y="188" width="356" height="44" rx="10" fill="#0f1218" stroke="#2a3140"/>
+          <text x="110" y="207" fill="#7b8cff" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="700" letter-spacing="1.4">ENGINE</text>
+          <text x="110" y="224" fill="#c9d0dc" font-size="12">vexelray · fields · codec · audio · icons</text>
+
+          <rect x="116" y="242" width="308" height="44" rx="10" fill="#0f1218" stroke="#2a3140"/>
+          <text x="134" y="261" fill="#8b5cf6" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="700" letter-spacing="1.4">FOUNDATIONS</text>
+          <text x="134" y="278" fill="#c9d0dc" font-size="12">SupirVast · Atchung! · Kronometer · wrappers</text>
+
+          <path d="M270 296 V318" stroke="url(#vx)" stroke-width="2" stroke-dasharray="3 6" class="flow"/>
+          <text x="282" y="318" fill="#5e6778" font-family="ui-monospace,Consolas,monospace" font-size="10.5">Vulkan · Panama FFM · native image</text>
+        </g>
+      </svg>
+      <figcaption>Each layer is built only from the ones under it. The sections below follow the same order, top to bottom.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<nav class="jump" aria-label="On this page">
+  <div class="wrap">
+    <ol>
+      <li><a href="#start"><span class="k">01</span><b>Start here</b><span class="d">Overview, getting started, the map</span></a></li>
+      <li><a href="#apps"><span class="k">02</span><b>Applications</b><span class="d">Each app, and its retrospective</span></a></li>
+      <li><a href="#framework"><span class="k">03</span><b>Framework and GUI</b><span class="d">The message model and the batch</span></a></li>
+      <li><a href="#engine"><span class="k">04</span><b>Engine</b><span class="d">Shaders, fields, text, media</span></a></li>
+      <li><a href="#foundations"><span class="k">05</span><b>Foundations</b><span class="d">The parts under everything</span></a></li>
+    </ol>
+  </div>
+</nav>
+
+<section class="band" id="start" aria-labelledby="start-title">
+  <div class="wrap">
+    <span class="eyebrow">Start here</span>
+    <h2 id="start-title">From nothing to a running app <em>in half an hour.</em></h2>
+    <div class="grid four">
+      <article class="card start">
+        <span class="step">01</span>
+        <span class="tag">The shape of it</span>
+        <h3><a href="https://github.com/sibarum/vexelray-framework/blob/develop/docs/overview.md">Overview</a></h3>
+        <p>How a VexelRay application is put together, at the altitude you need to build one. Each section says where the full reasoning is.</p>
+        <span class="path">vexelray-framework/docs/overview.md</span>
+      </article>
+      <article class="card start">
+        <span class="step">02</span>
+        <span class="tag">Hands on</span>
+        <h3><a href="https://github.com/sibarum/vexelray-framework/blob/develop/docs/getting-started.md">Getting started</a></h3>
+        <p>One command to a running application, then a walk through what was generated and how to grow it into your own.</p>
+        <span class="path">vexelray-framework/docs/getting-started.md</span>
+      </article>
+      <article class="card start">
+        <span class="step">03</span>
+        <span class="tag">The map</span>
+        <h3><a href="https://github.com/sibarum/vexelray-framework/blob/develop/docs/repositories.md">The repositories</a></h3>
+        <p>Which repositories an application from the template needs, which add something you may want, and which you can ignore.</p>
+        <span class="path">vexelray-framework/docs/repositories.md</span>
+      </article>
+      <article class="card start">
+        <span class="step">04</span>
+        <span class="tag">So Claude can see</span>
+        <h3><a href="https://github.com/sibarum/vexelray-gui/blob/develop/docs/guides/ottermate.md">Ottermate</a></h3>
+        <p>Drive a running application over its automation socket: keys, clicks, the widget tree, readouts and real screenshots.</p>
+        <span class="path">vexelray-gui/docs/guides/ottermate.md</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="apps" aria-labelledby="apps-title">
+  <div class="wrap">
+    <span class="eyebrow">Applications</span>
+    <h2 id="apps-title">Each app, <em>and what building it taught.</em></h2>
+    <p class="intro">Every application keeps two records beside its code: <strong>framework notes</strong>, the shapes it found the framework missing, and a <strong>retrospective</strong>, what each milestone showed when it was read back.</p>
+    <div class="grid three">
+      <article class="card repo">
+        <span class="glyph"><img src="img/vexplore.png" alt=""></span>
+        <span class="tag">File explorer</span>
+        <h3><a href="https://github.com/sibarum/vexplore">vexplore</a></h3>
+        <p>A file explorer that suggests instead of asking. <a href="https://github.com/sibarum/vexplore/blob/develop/docs/retrospective.md">Retrospective</a> · <a href="https://github.com/sibarum/vexplore/blob/develop/docs/framework-notes.md">framework notes</a></p>
+        <span class="role">Vexplore</span>
+      </article>
+      <article class="card repo">
+        <span class="glyph"><img src="img/text-editor.png" alt=""></span>
+        <span class="tag">Editor</span>
+        <h3><a href="https://github.com/sibarum/text-editor-vexel-demo">text-editor-vexel-demo</a></h3>
+        <p>VexelRay IDE, a text editor built on VexelRay. <a href="https://github.com/sibarum/text-editor-vexel-demo/blob/develop/docs/retrospective.md">Retrospective</a> · <a href="https://github.com/sibarum/text-editor-vexel-demo/blob/develop/docs/framework-notes.md">framework notes</a></p>
+        <span class="role">VexelRay IDE</span>
+      </article>
+      <article class="card repo">
+        <span class="glyph"><img src="img/pix.png" alt=""></span>
+        <span class="tag">Pictures and video</span>
+        <h3><a href="https://github.com/sibarum/Pix">Pix</a></h3>
+        <p>Pictures one at a time, as large as the window allows. <a href="https://github.com/sibarum/Pix/blob/develop/docs/retrospective.md">Retrospective</a> · <a href="https://github.com/sibarum/Pix/blob/develop/docs/sdg-editor.md">the SDG editor</a></p>
+        <span class="role">Rasterware</span>
+      </article>
+      <article class="card repo">
+        <span class="glyph"><img src="img/mainframe.png" alt=""></span>
+        <span class="tag">Terminal</span>
+        <h3><a href="https://github.com/sibarum/mainframe">mainframe</a></h3>
+        <p>A real terminal emulator around the native shell. <a href="https://github.com/sibarum/mainframe/blob/develop/docs/retrospective.md">Retrospective</a> · <a href="https://github.com/sibarum/mainframe/blob/develop/docs/workspaces.md">workspaces</a></p>
+        <span class="role">MainFrame</span>
+      </article>
+      <article class="card repo">
+        <span class="glyph"><img src="img/calculator.png" alt=""></span>
+        <span class="tag">Calculator</span>
+        <h3><a href="https://github.com/sibarum/calculator-vexel-demo">calculator-vexel-demo</a></h3>
+        <p>A small calculator window onto <a href="cott.html">cott-engine</a>. <a href="https://github.com/sibarum/calculator-vexel-demo/blob/develop/docs/retrospective.md">Retrospective</a> · <a href="https://github.com/sibarum/calculator-vexel-demo/blob/develop/docs/node-editor-design.md">node editor design</a></p>
+        <span class="role">Calculator</span>
+      </article>
+      <article class="card repo">
+        <span class="glyph"><img src="img/maistro.png" alt=""></span>
+        <span class="tag">Agent client</span>
+        <h3><a href="https://github.com/sibarum/vexelray-maistro">vexelray-maistro</a></h3>
+        <p>Claude Code with hands. <a href="https://github.com/sibarum/vexelray-maistro/blob/develop/docs/engineering-charter.md">The engineering charter</a> every agent it starts is given · <a href="https://github.com/sibarum/vexelray-maistro/blob/develop/docs/design.md">design</a></p>
+        <span class="role">Maistro</span>
+      </article>
+      <article class="card repo">
+        <span class="glyph"><img src="img/inspector.png" alt=""></span>
+        <span class="tag">Inspector</span>
+        <h3><a href="https://github.com/sibarum/vexelray-inspector">vexelray-inspector</a></h3>
+        <p>Shows a running app's frame loop. <a href="https://github.com/sibarum/vexelray-inspector/blob/develop/docs/design.md">The Inspector on 0.2</a> · <a href="https://github.com/sibarum/vexelray-inspector/blob/develop/docs/bus-graph.md">the bus graph</a></p>
+        <span class="role">Inspector</span>
+      </article>
+      <article class="card repo">
+        <span class="glyph"><img src="img/fluid-sim.png" alt=""></span>
+        <span class="tag">Physics</span>
+        <h3><a href="https://github.com/sibarum/vexelray-sim-physics">vexelray-sim-physics</a></h3>
+        <p>The front door to VexelRay's simulations: Fluid Sim and Rigid Sim. <a href="https://github.com/sibarum/vexelray-sim-physics/blob/develop/docs/architecture.md">Architecture</a></p>
+        <span class="role">Fluid Sim · Rigid Sim</span>
+      </article>
+      <article class="card repo">
+        <span class="glyph">↓</span>
+        <span class="tag">Distribution</span>
+        <h3><a href="https://github.com/sibarum/vexelray-dist">vexelray-dist</a></h3>
+        <p>Where the applications are released and installed from. <a href="https://github.com/sibarum/vexelray-dist/blob/develop/DEPLOYING.md">Deploying</a></p>
+        <span class="role">install.ps1 · install.sh</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="framework" aria-labelledby="fw-title">
+  <div class="wrap">
+    <span class="eyebrow">Framework and GUI</span>
+    <h2 id="fw-title">Everything talks by messages, <em>and the window is one batch.</em></h2>
+    <div class="groups">
+      <div class="group">
+        <h3>vexelray-framework <span><a href="https://github.com/sibarum/vexelray-framework">repository</a></span></h3>
+        <ul class="docs">
+          <li><a href="https://github.com/sibarum/vexelray-framework/blob/develop/docs/architecture.md"><b>Architecture</b><code>docs/architecture.md</code><span>The thesis, and the record of why each choice was made.</span></a></li>
+          <li><a href="https://github.com/sibarum/vexelray-framework/blob/develop/docs/threading.md"><b>Threading: the message model</b><code>docs/threading.md</code><span>The rules an application and the framework both keep, rewritten for 0.2: everything is a component.</span></a></li>
+          <li><a href="https://github.com/sibarum/vexelray-framework/blob/develop/docs/components.md"><b>The component model</b><code>docs/components.md</code><span>What a component is, what the framework owes it, and what is still to be decided.</span></a></li>
+          <li><a href="https://github.com/sibarum/vexelray-framework/blob/develop/docs/units.md"><b>Units of position and size</b><code>docs/units.md</code><span>An audit of every public API that takes a position, size, offset or scale.</span></a></li>
+          <li><a href="https://github.com/sibarum/vexelray-framework/blob/develop/docs/v1.md"><b>What v1 means</b><code>docs/v1.md</code><span>A promise about applications, not a count of features, with one positive and one negative condition.</span></a></li>
+          <li><a href="https://github.com/sibarum/vexelray-framework/blob/develop/ROADMAP.md"><b>VexelRay 0.2: the message model, end to end</b><code>ROADMAP.md</code></a></li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>vexelray-gui <span><a href="https://github.com/sibarum/vexelray-gui">repository</a></span></h3>
+        <p class="note">Reference is how it works as built, guides are how to use a thing, plans are decided but not done. <a href="https://github.com/sibarum/vexelray-gui/blob/develop/docs/README.md">The docs index</a> lists them all.</p>
+        <ul class="docs">
+          <li><a href="https://github.com/sibarum/vexelray-gui/blob/develop/docs/reference/architecture.md"><b>Architecture</b><code>docs/reference/architecture.md</code></a></li>
+          <li><a href="https://github.com/sibarum/vexelray-gui/blob/develop/docs/reference/drawing.md"><b>Drawing</b><code>docs/reference/drawing.md</code></a></li>
+          <li><a href="https://github.com/sibarum/vexelray-gui/blob/develop/docs/reference/theming.md"><b>Theming</b><code>docs/reference/theming.md</code></a></li>
+          <li><a href="https://github.com/sibarum/vexelray-gui/blob/develop/docs/reference/keyboard-focus-text.md"><b>Keyboard, focus and text</b><code>docs/reference/keyboard-focus-text.md</code></a></li>
+          <li><a href="https://github.com/sibarum/vexelray-gui/blob/develop/docs/reference/automation.md"><b>Automation</b><code>docs/reference/automation.md</code><span>The socket Ottermate drives.</span></a></li>
+          <li><a href="https://github.com/sibarum/vexelray-gui/blob/develop/docs/reference/stability.md"><b>Stability</b><code>docs/reference/stability.md</code></a></li>
+          <li><a href="https://github.com/sibarum/vexelray-gui/blob/develop/docs/guides/no-native-vulkan.md"><b>Without native Vulkan</b><code>docs/guides/no-native-vulkan.md</code></a></li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>What the suite shares</h3>
+        <ul class="docs">
+          <li><a href="https://github.com/sibarum/vex-suite-common#readme"><b>vex-suite-common</b><code>README.md</code><span>Decode sizes, the image viewer's tree, the palette, and git's view of a folder, shared by the applications.</span></a></li>
+          <li><a href="https://github.com/sibarum/vexelray-icons/blob/develop/docs/icon-plan.md"><b>vexelray-icons: the icon plan</b><code>docs/icon-plan.md</code><span>Every piece of custom art the suite draws with, in one place.</span></a></li>
+          <li><a href="https://github.com/sibarum/vexelray-build#readme"><b>vexelray-build</b><code>README.md</code><span>A Maven plugin that stamps every module with what its binaries were built from.</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="engine" aria-labelledby="engine-title">
+  <div class="wrap">
+    <span class="eyebrow">Engine</span>
+    <h2 id="engine-title">Shaders generated at runtime, <em>shapes as fields.</em></h2>
+    <div class="groups">
+      <div class="group">
+        <h3>vexelray <span><a href="https://github.com/sibarum/vexelray">repository</a></span></h3>
+        <ul class="docs">
+          <li><a href="https://github.com/sibarum/vexelray/blob/develop/docs/architecture.md"><b>Target architecture</b><code>docs/architecture.md</code><span>The north star, keeping what exists today apart from where it is going.</span></a></li>
+          <li><a href="https://github.com/sibarum/vexelray/blob/develop/docs/techniques.md"><b>Writing a render technique</b><code>docs/techniques.md</code><span>The engine's one extension point: a unit of rendering that shares a frame with others.</span></a></li>
+          <li><a href="https://github.com/sibarum/vexelray/blob/develop/docs/text.md"><b>Text</b><code>docs/text.md</code><span>Baked distance-field atlases, face selection, and how a sampled distance becomes a crisp edge.</span></a></li>
+          <li><a href="https://github.com/sibarum/vexelray/blob/develop/docs/surface-compiler.md"><b>The surface compiler</b><code>docs/surface-compiler.md</code><span>From an expression describing a surface to a running SDF renderer, with no Java recompile.</span></a></li>
+          <li><a href="https://github.com/sibarum/vexelray/blob/develop/docs/trace.md"><b>Trace sites</b><code>docs/trace.md</code></a></li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>Fields, media and sound</h3>
+        <ul class="docs">
+          <li><a href="https://github.com/sibarum/vexelray-fields/blob/develop/docs/sdg.md"><b>SDG: signed distance graphics</b><code>vexelray-fields/docs/sdg.md</code><span>What SVG is to paths, SDG is to distance fields. Version 1.3, draft.</span></a></li>
+          <li><a href="https://github.com/sibarum/vexelray-fields/blob/develop/docs/comparison.md"><b>Fields compared</b><code>vexelray-fields/docs/comparison.md</code><span>SDF, MSDF, MTSDF and vexel fields side by side.</span></a></li>
+          <li><a href="https://github.com/sibarum/vexelray-codec/blob/develop/docs/decoder-worker.md"><b>The decoder worker</b><code>vexelray-codec/docs/decoder-worker.md</code><span>The VexelRay half of each codec: media files on a VexelRay GUI.</span></a></li>
+          <li><a href="https://github.com/sibarum/vexelray-audio#readme"><b>vexelray-audio</b><code>README.md</code><span>Sound a program makes as it goes, through a ring of sample blocks.</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="foundations" aria-labelledby="found-title">
+  <div class="wrap">
+    <span class="eyebrow">Foundations</span>
+    <h2 id="found-title">The parts under everything, <em>each usable alone.</em></h2>
+    <div class="grid three">
+      <article class="card repo" style="--c:var(--supir)">
+        <span class="glyph"><img src="img/portfolio/supirvast.svg" alt=""></span>
+        <span class="tag">Shaders</span>
+        <h3><a href="supirvast.html">SupirVast</a></h3>
+        <p>Every VexelRay shader is compiled to SPIR-V through it at build time.</p>
+        <span class="role">its own landing page</span>
+      </article>
+      <article class="card repo" style="--c:var(--atch)">
+        <span class="glyph"><img src="img/portfolio/atchung-mark.svg" alt=""></span>
+        <span class="tag">Messages</span>
+        <h3><a href="atchung.html">Atchung! ElektroQ!</a></h3>
+        <p>The bus the message model runs on, and the probe and logger the whole stack reports through.</p>
+        <span class="role">its own landing page</span>
+      </article>
+      <article class="card repo">
+        <span class="glyph">t</span>
+        <span class="tag">Timing</span>
+        <h3><a href="https://github.com/sibarum/kronometer">kronometer</a></h3>
+        <p>Time is a value you advance: a shred lets 250 ms pass and resumes with its stack intact. VexelRay's animations run on it.</p>
+        <span class="role">Java</span>
+      </article>
+      <article class="card repo">
+        <span class="glyph">⧉</span>
+        <span class="tag">Windows presentation</span>
+        <h3><a href="https://github.com/sibarum/dxgi-bridge">dxgi-bridge</a></h3>
+        <p>Vulkan draws into an image shared with D3D12 and presents through DXGI, so resizing allocates nothing.</p>
+        <span class="role">Panama FFM</span>
+      </article>
+      <article class="card repo">
+        <span class="glyph">▶</span>
+        <span class="tag">Video</span>
+        <h3><a href="https://github.com/sibarum/ffmpeg-wrapper">ffmpeg-wrapper</a></h3>
+        <p>Every decoder FFmpeg has, with hardware decoding through Vulkan Video, and no JNI.</p>
+        <span class="role">Java + C</span>
+      </article>
+      <article class="card repo">
+        <span class="glyph">▣</span>
+        <span class="tag">Images</span>
+        <h3><a href="https://github.com/sibarum/imagelib-wrapper">imagelib-wrapper</a></h3>
+        <p>Panama bindings for one C ABI over every image format a GUI can show, from an eleven-function header.</p>
+        <span class="role">Java + C</span>
+      </article>
+      <article class="card repo">
+        <span class="glyph">{}</span>
+        <span class="tag">Serialization</span>
+        <h3><a href="https://github.com/sibarum/intrabuf">intrabuf</a></h3>
+        <p>Codecs written by an annotation processor as straight-line reads and writes, so they run as-is under native image.</p>
+        <span class="role">Java</span>
+      </article>
+      <article class="card repo">
+        <span class="glyph">⌖</span>
+        <span class="tag">Input</span>
+        <h3><a href="https://github.com/sibarum/tactroller">tactroller</a></h3>
+        <p>One API for pointer, buttons and keys, bound straight to each OS with Panama.</p>
+        <span class="role">Windows · macOS · Linux</span>
+      </article>
+      <article class="card repo">
+        <span class="glyph">⇣</span>
+        <span class="tag">Distribution</span>
+        <h3><a href="https://github.com/sibarum/vexelray-installer">vexelray-installer</a></h3>
+        <p>Turns an executable into install, update, uninstall and diagnose scripts for Windows and Linux.</p>
+        <span class="role">a Maven plugin and a CLI</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<nav class="next" aria-label="Other projects">
+  <div class="wrap">
+    <a class="to" href="cott.html" style="--to:var(--cott)"><img src="img/portfolio/cott.svg" alt=""><span><small>Previous · 02</small><b>COTT</b></span></a>
+    <a class="to" href="supirvast.html" style="--to:var(--supir)"><img src="img/portfolio/supirvast.svg" alt=""><span><small>Next · 04</small><b>SupirVast</b></span></a>
+  </div>
+</nav>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Designed by James · written with <a href="https://claude.com/claude-code">Claude Code</a> · code Apache-2.0, docs CC BY 4.0</span>
+    <nav aria-label="More">
+      <a href="./">All projects</a>
+      <a href="vexelray.html">The VexelRay page</a>
+      <a href="technology.html">Technology</a>
+      <a href="design.html">Design</a>
+      <a href="method.html">How it's made</a>
+      <a href="https://github.com/sibarum">GitHub</a>
+      <a href="https://x.com/DoozerDiffuser" rel="me">@DoozerDiffuser on X</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="analytics.js" defer></script>
+</body>
+</html>

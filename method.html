@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it's made · sibarum</title>
+<meta name="description" content="How one designer and Claude Code built 30 repositories: proofs as specifications, documentation that compiles, an agent that looks at the windows it built, and rules written into each repository.">
+<meta property="og:title" content="How it's made: one person designs, Claude writes the code">
+<meta property="og:description" content="Proofs as specifications, documentation that compiles, an agent that looks at the windows it built, and rules written into each repository.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sibarum.github.io/method.html">
+<meta property="og:image" content="https://sibarum.github.io/img/portfolio/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/portfolio/sibarum.svg">
+<!-- Its facts come from the repositories it links to, as the home page's do. Check them there when they change. -->
+<style>
+  :root {
+    --bg: #06070a; --bg-2: #0a0c11; --panel: #0f1218; --panel-2: #141821; --line: #1c212c; --line-2: #2a3140;
+    --text: #eef1f6; --muted: #9aa3b5; --dim: #5e6778; --warm-1: #ffb38a; --warm-2: #e8794f;
+    --pontif: #ffb547; --cott: #3ee6a0; --vex: #3ee0ff; --supir: #ff6a3d; --atch: #2fd3ff;
+    --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", "SF Mono", Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.7 var(--sans); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  img { max-width: 100%; height: auto; display: block; }
+  code, pre { font-family: var(--mono); font-variant-ligatures: none; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 16px; }
+
+  .top { position: sticky; top: 0; z-index: 20; background: rgba(6, 7, 10, 0.78); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); border-bottom: 1px solid var(--line); }
+  .top .wrap { display: flex; align-items: center; gap: 20px; min-height: 58px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; letter-spacing: -0.01em; font-size: 1.05rem; flex: none; }
+  .brand img { width: 26px; height: 26px; }
+  .top nav { margin-left: auto; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; font-size: 0.86rem; }
+  .top nav::-webkit-scrollbar { display: none; }
+  .top nav a { color: var(--muted); text-decoration: none; padding: 6px 10px; border-radius: 6px; white-space: nowrap; }
+  .top nav a:hover, .top nav a:focus-visible { color: var(--text); background: var(--panel-2); }
+  @media (max-width: 640px) { .top nav .opt { display: none; } }
+
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; font: 700 0.76rem/1 var(--mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  .eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; opacity: 0.6; }
+
+  .head { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); background: linear-gradient(180deg, var(--bg-2), var(--bg)); }
+  .head::after { content: ""; position: absolute; right: -10%; top: -40%; width: 60vw; height: 60vw; max-width: 760px; max-height: 760px; background: radial-gradient(closest-side, rgba(232, 121, 79, 0.12), transparent 70%); pointer-events: none; }
+  .head .wrap { position: relative; z-index: 1; padding-top: clamp(48px, 8vw, 96px); padding-bottom: clamp(40px, 6vw, 72px); }
+  h1 { font-size: clamp(2.3rem, 6vw, 4.6rem); line-height: 1; letter-spacing: -0.045em; font-weight: 850; margin: 20px 0 22px; max-width: 18ch; }
+  h1 .claude { background: linear-gradient(100deg, var(--warm-1), var(--warm-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: clamp(1.05rem, 1.9vw, 1.25rem); line-height: 1.6; color: #c9d0dc; max-width: 62ch; margin: 0; }
+
+  .body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; padding-top: clamp(40px, 6vw, 72px); padding-bottom: clamp(56px, 8vw, 96px); }
+  @media (min-width: 1000px) { .body { grid-template-columns: 220px minmax(0, 1fr); } }
+  .toc { align-self: start; font-size: 0.86rem; }
+  @media (min-width: 1000px) { .toc { position: sticky; top: 82px; } }
+  .toc ol { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 4px; counter-reset: s; }
+  .toc li { counter-increment: s; }
+  .toc a { display: block; color: var(--muted); text-decoration: none; padding: 4px 0; }
+  .toc a::before { content: counter(s, decimal-leading-zero) "  "; font: 700 0.72rem var(--mono); color: var(--dim); white-space: pre; }
+  .toc a:hover { color: var(--text); }
+
+  article { max-width: 72ch; }
+  article section { padding-bottom: 40px; margin-bottom: 40px; border-bottom: 1px solid var(--line); scroll-margin-top: 80px; }
+  article section:last-child { border-bottom: 0; margin-bottom: 0; }
+  article .num { font: 700 0.72rem var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--c, var(--warm-1)); }
+  article h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); letter-spacing: -0.03em; line-height: 1.15; margin: 8px 0 16px; font-weight: 800; }
+  article p { color: #c4cbd8; margin: 0 0 16px; }
+  article p strong { color: var(--text); }
+  article ul { color: #c4cbd8; padding-left: 20px; margin: 0 0 16px; }
+  article li { margin-bottom: 6px; }
+  article code { font-size: 0.88em; background: var(--panel-2); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; color: var(--text); }
+  article pre { background: var(--panel); border: 1px solid var(--line-2); border-radius: 10px; padding: 14px 16px; overflow-x: auto; font-size: 0.84rem; line-height: 1.55; color: #c9d0dc; margin: 0 0 16px; }
+  article a { color: var(--text); text-decoration-color: var(--line-2); text-underline-offset: 3px; }
+  article a:hover { text-decoration-color: var(--warm-1); }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; margin: 20px 0 20px; padding: 0; list-style: none; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .facts li { background: var(--bg-2); padding: 12px 14px; margin: 0; }
+  .facts b { display: block; font-size: 1.3rem; letter-spacing: -0.03em; line-height: 1.15; color: var(--text); }
+  .facts span { font-size: 0.76rem; color: var(--muted); }
+  .note { border-left: 2px solid var(--line-2); padding: 2px 0 2px 14px; color: var(--muted) !important; font-size: 0.94rem; }
+  figure { margin: 0 0 16px; background: var(--panel); border: 1px solid var(--line-2); border-radius: 12px; overflow: hidden; }
+  figure figcaption { font-size: 0.8rem; color: var(--dim); padding: 10px 14px; border-top: 1px solid var(--line); }
+
+  footer { padding: 40px 0 56px; color: var(--dim); font-size: 0.86rem; border-top: 1px solid var(--line); }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; justify-content: space-between; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--text); }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="img/portfolio/sibarum.svg" alt="">sibarum</a>
+    <nav aria-label="Projects">
+      <a href="./">All projects</a>
+      <a href="vexelray.html">VexelRay</a>
+      <a class="opt" href="https://github.com/sibarum">GitHub</a>
+      <a class="opt" href="https://x.com/DoozerDiffuser" rel="me">X</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="head">
+  <div class="wrap">
+    <span class="eyebrow">How it's made</span>
+    <h1>One person designs. <span class="claude">Claude writes the code.</span></h1>
+    <p class="lead">Every project on this site has one designer, who decides what each thing is and holds it to that. Its code was written by Claude Code, Anthropic's coding agent. An agent writes quickly and fluently, and it is just as confident when it is wrong. So the work is arranged so that the design is held by the build, not by trust. These are the arrangements, and what each one has caught.</p>
+  </div>
+</div>
+
+<div class="wrap body">
+  <nav class="toc" aria-label="On this page">
+    <span class="eyebrow">On this page</span>
+    <ol>
+      <li><a href="#scale">The scale of it</a></li>
+      <li><a href="#proofs">The proof is the spec</a></li>
+      <li><a href="#before">Proved before it's built</a></li>
+      <li><a href="#docs">The docs compile</a></li>
+      <li><a href="#backward">Decisions go down a layer</a></li>
+      <li><a href="#eyes">The agent looks at its windows</a></li>
+      <li><a href="#rules">Rules written down</a></li>
+      <li><a href="#limits">What stays human</a></li>
+    </ol>
+  </nav>
+
+  <article>
+    <section id="scale">
+      <span class="num">01</span>
+      <h2>The scale of it</h2>
+      <p>The five projects on the home page took six months, from May to November 2026: a language, a number model with its proofs, a desktop stack with its applications, a shader IR and a message bus. The stack's own parts, such as the media codecs, the input layer and the installer, have repositories of their own.</p>
+      <ul class="facts">
+        <li><b>30</b><span>public repositories in the five projects</span></li>
+        <li><b>4,500+</b><span>commits pushed</span></li>
+        <li><b>1,485</b><span>theorems and lemmas in cott-lean</span></li>
+        <li><b>1</b><span>person deciding</span></li>
+      </ul>
+      <p>At that pace no one can read every line, and that isn't the job. The designer's job is to say what must be true, say it somewhere a machine can check it, and decide what happens when the check fails. The sections below are the ways that is done.</p>
+    </section>
+
+    <section id="proofs" style="--c:var(--cott)">
+      <span class="num">02 · COTT</span>
+      <h2>The proof is the spec</h2>
+      <p>Traction, the number model behind the calculator, is defined in <a href="https://github.com/sibarum/cott-lean">cott-lean</a>, a Lean 4 formalization. Every theorem holds for every pair, none is checked on a sample, and CI confirms that every declaration uses only Lean's standard axioms. So a gap in a proof can't be covered over with a convenient assumption.</p>
+      <p>The engine is the implementation, and in the released calculator it <strong>cites</strong> the spec. Each operation names the Lean declaration it implements, and each test names the theorem it states. A <code>CitationTest</code> checks every citation against cott-lean and fails the build if one names a declaration that was renamed or dropped. cott-lean can change without the engine changing, so the check also runs daily.</p>
+      <p class="note">The engine is being rebuilt for 0.2 on its <code>develop</code> branch, one operation at a time, each read off cott-lean (<code>T.power</code>, <code>cosTurn</code>, the Gaussian product). The citation check returns at the stage that adds citations to the new answers. The released calculator still has it.</p>
+    </section>
+
+    <section id="before" style="--c:var(--vex)">
+      <span class="num">03 · Knowledge Engine</span>
+      <h2>Proved before it's built</h2>
+      <p>The rule in the <a href="https://github.com/sibarum/vexelray-knowledge-engine">Knowledge Engine</a>'s architecture is short: protocols are proved before they are built. Before the commit protocol had code, it had an executable Lean model that proves the log is in timestamp order, reads are stable and repeatable, no update is lost, committed always wins, a batch is deterministic and resending is safe. The model also proves the clock bounds the protocol relies on.</p>
+      <p><strong>It found six flaws by counterexample</strong>, before any of them could be written into code. One is a read that waits only for the clock, another a trusted timestamp below the clock. Then the sequencer that was built was checked line for line against the model, with crash, anomaly and kill tests covering the rest, also as a native binary. A fuzzer checks every query plan against a naive evaluator.</p>
+      <p>This is the most direct answer to "an agent is confident when it's wrong". The design is argued with a proof checker first, and the agent implements something that has already survived the argument.</p>
+    </section>
+
+    <section id="docs" style="--c:var(--pontif)">
+      <span class="num">04 · Pontif</span>
+      <h2>The docs compile</h2>
+      <p>Documentation written alongside fast-moving code drifts, and drifted documentation is worse than none. Readers, agents included, believe it. In <a href="https://github.com/sibarum/pontif-framework">Pontif</a>, every <code>pontif</code> snippet in the README and the guide pages is pinned by <code>ReadmeSnippetTest</code>: it compiles and runs, or the build fails. The only exceptions are illustrative fragments whose modules live outside the runtime.</p>
+      <p>The same idea runs through the language. A declared type is a claim the compiler proves, not an annotation it trusts. What the prover concluded is written out as text you can review: the receipt graph, the conservation ledger, and a view of the program with every type replaced by what was inferred.</p>
+    </section>
+
+    <section id="backward" style="--c:var(--pontif)">
+      <span class="num">05 · Method</span>
+      <h2>Decisions go down a layer</h2>
+      <p>Pontif was designed backward. A feature starts in the execution AST, moves up into the IR, then into a minimal reference language, and only then is surface syntax designed for it. Later the method was generalized to rest on the theory beneath it. <strong>Implementations flow upward</strong>, from theory to kernel to IR to syntax. <strong>Decisions flow upward too</strong>: a question about the surface goes down to the deepest layer that can answer it, and the answer comes back up.</p>
+      <ul>
+        <li>Whether a <code>let</code> pattern may be refutable is answered by the rule that a match must be total.</li>
+        <li>Whether <code>Int</code> promotes to <code>Decimal</code> is answered by losslessness: promote only in the direction that conserves information.</li>
+        <li>Truncating <code>/</code> is allowed only together with <code>%</code>, because of the recovery identity <code>a == (a/b)*b + a%b</code>.</li>
+      </ul>
+      <p>A question no layer can answer yet stays parked, hypothesized but never load-bearing. When the agent proposes a feature, there is a place to send the question that isn't anyone's opinion. Each principle also gets a tripwire test, because a rule that lives only in prose is one the next change can quietly break.</p>
+    </section>
+
+    <section id="eyes" style="--c:#a78bfa">
+      <span class="num">06 · Ottermate</span>
+      <h2>The agent looks at its windows</h2>
+      <p>A desktop application can pass every test and still draw a panel half-faded or a button clipped. <a href="https://github.com/sibarum/vexelray-gui/blob/develop/docs/guides/ottermate.md">Ottermate</a> drives a running VexelRay application over its automation socket. It sends keys and clicks, reads the widget tree and the readouts, and takes real screenshots, with the verdict in its exit status. The agent that wrote a window can launch it, use it and look at it.</p>
+      <pre>$ ottermate settle --launch mvn exec:exec -Dautomation=0
+automation: localhost:50845
+ok v2
+$ ottermate shot after.png
+ok C:\work\after.png 132904 bytes</pre>
+      <p>Its rule is to wait on what is actually owed, never on time. There is deliberately no <code>sleep</code> verb: <code>settle</code> waits until no frame or animation is still due, and <code>await</code> waits for a landmark to appear. A fixed sleep is the flaky test the tool exists to avoid.</p>
+      <figure>
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="img/portfolio/fluid-sim-poster.jpg">
+          <img src="img/portfolio/fluid-sim-loop.webp" width="960" height="559" alt="Fluid Sim running its Water dam break: a column of water collapses across the box and sloshes back, beside the scenario list and live readouts." loading="lazy">
+        </picture>
+        <figcaption>This loop was made by the same tool. Ottermate launched the installed Fluid Sim, waited for its Water scenario to appear, clicked it, and shot the running window 80 times in a row. The loop is the last 65, and each frame plays for as long as it really lasted.</figcaption>
+      </figure>
+      <p>Projects generated from the framework's template ship with an <code>EXAMPLES.md</code>. Each question in it is answered in the project, with a test and an Ottermate script, and F1 in the running application opens them.</p>
+    </section>
+
+    <section id="rules" style="--c:var(--warm-1)">
+      <span class="num">07 · CLAUDE.md</span>
+      <h2>Rules written down</h2>
+      <p>Some rules can't be seen in the code: which thread may touch what, why a step is done the slow way, what a test must never do. Those live in a <code>CLAUDE.md</code> at the root of the repository, read by the agent at the start of every session and versioned with the code it governs.</p>
+      <ul class="facts">
+        <li><b>14</b><span>public repositories carry one</span></li>
+        <li><b>12</b><span>of them point the agent to Ottermate</span></li>
+        <li><b>every</b><span>project generated from the VexelRay template starts with one</span></li>
+      </ul>
+      <p>When the agent gets something wrong in a way that will happen again, the fix is a rule, written where the next session will read it. That makes every mistake a one-time cost.</p>
+    </section>
+
+    <section id="limits">
+      <span class="num">08</span>
+      <h2>What stays human</h2>
+      <p>The agent writes the code. The designer decides what each thing is for, what it must never do, which theorem matters, and when something is finished. VexelRay's applications are all held to <a href="design.html">seven design principles</a>, each linked to the document that states it.</p>
+      <p>None of this is finished. Pontif is pre-1.0 and still in design, SupirVast is experimental, and the VexelRay suite is an experimental prerelease. The repositories say so at the top, and where a claim on this site depends on something still being rebuilt, the site says that too.</p>
+    </section>
+  </article>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Designed by James · written with <a href="https://claude.com/claude-code">Claude Code</a> · code Apache-2.0, docs CC BY 4.0</span>
+    <nav aria-label="More">
+      <a href="./">All projects</a>
+      <a href="vexelray.html">VexelRay</a>
+      <a href="design.html">Design</a>
+      <a href="nanobuf-golf.html">Nanobuf golf</a>
+      <a href="https://github.com/sibarum">GitHub</a>
+      <a href="https://x.com/DoozerDiffuser" rel="me">@DoozerDiffuser on X</a>
+    </nav>
+  </div>
+</footer>
+<script src="analytics.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SupirVast · sibarum</title>
+<meta name="description" content="SupirVast, one shader and compute IR for Java: validated SPIR-V on the GPU, an executable Truffle AST on the CPU. The repository, its modules, and its design documents.">
+<meta property="og:title" content="SupirVast: write a kernel once, run it on the GPU and the CPU">
+<meta property="og:description" content="The repository, its modules, the textual form of the IR, and the design documents.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sibarum.github.io/supirvast.html">
+<meta property="og:image" content="https://sibarum.github.io/img/portfolio/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/portfolio/supirvast.svg">
+<link rel="stylesheet" href="project.css">
+<!-- Its facts and its lists come from supirvast's README and docs on develop. Check them there when they change. -->
+<style>
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 14px; border-top: 1px solid var(--line); background: #0b0807; }
+  .chips span { font: 700 0.72rem var(--mono); letter-spacing: 0.04em; padding: 5px 10px; border-radius: 6px; border: 1px solid #3a1f14; color: #ffd2b8; }
+  .chips span.gpu { border-color: var(--supir); color: var(--supir); }
+  .chips span.arrow { border: none; color: var(--dim); padding: 5px 2px; }
+</style>
+</head>
+<body class="p-supir">
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="img/portfolio/sibarum.svg" alt="">sibarum</a>
+    <nav aria-label="Projects">
+      <a href="pontif.html">Pontif</a>
+      <a href="cott.html">COTT</a>
+      <a href="vexelray-stack.html">VexelRay</a>
+      <span class="here" aria-current="page">SupirVast</span>
+      <a href="atchung.html">Atchung!</a>
+      <a class="opt" href="https://github.com/sibarum">GitHub</a>
+      <a class="opt" href="https://x.com/DoozerDiffuser" rel="me">X</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" aria-labelledby="title">
+  <div class="wrap">
+    <div>
+      <div class="phead">
+        <img src="img/portfolio/supirvast.svg" alt="" width="56" height="56">
+        <div><span class="num">04 · SupirVast</span><span class="kind">A shader and compute IR for Java and GraalVM</span></div>
+      </div>
+      <h1 id="title">Write a kernel once. <em>Run it on both.</em></h1>
+      <p class="lead">SupirVast describes GPU programs as a typed, structured IR called <code>core</code>, and lowers it two ways: to <strong>validated SPIR-V</strong> for any Vulkan GPU, and to an <strong>executable Truffle AST</strong> that GraalVM JIT-compiles on the CPU. Its tests run the same program both ways and assert the results are identical.</p>
+      <ul class="meta" aria-label="Facts">
+        <li>Java 25 · GraalVM Truffle · SPIR-V</li><li>experimental</li><li>113 commits</li><li>Apache-2.0 · CC BY 4.0</li>
+      </ul>
+      <div class="links">
+        <a class="btn primary" href="https://github.com/sibarum/supirvast">SupirVast on GitHub</a>
+        <a class="btn" href="https://github.com/sibarum/supirvast/blob/develop/supir/README.md">The textual form</a>
+        <a class="btn" href="index.html#supirvast">On the portfolio</a>
+      </div>
+    </div>
+
+    <figure class="frame">
+      <div class="bar"><i></i><i></i><i></i><span>shader.supir</span></div>
+<pre class="code"><span class="k">vertex</span> <span class="f">main</span> {
+  <span class="k">out</span> vColor: <span class="t">vec4</span> @loc <span class="n">0</span>
+
+  t0 = <span class="k">convert</span> VertexIndex, <span class="t">f32</span>
+  Position = <span class="t">vec4</span> t0, <span class="n">0.0</span>, <span class="n">0.0</span>, <span class="n">1.0</span>
+  vColor = <span class="t">vec4</span> <span class="n">1.0</span>, <span class="n">0.0</span>, <span class="n">0.0</span>, <span class="n">1.0</span>
+  <span class="k">ret</span>
+}
+
+<span class="k">fragment</span> <span class="f">main</span> {
+  <span class="k">in</span>  vColor: <span class="t">vec4</span> @loc <span class="n">0</span>
+  <span class="k">out</span> fragColor: <span class="t">vec4</span> @loc <span class="n">0</span>
+
+  fragColor = vColor
+  <span class="k">ret</span>
+}</pre>
+      <div class="chips" aria-label="What it lowers to">
+        <span>core IR</span><span class="arrow">→</span><span class="gpu">SPIR-V · spirv-val ✓</span><span class="arrow">→</span><span>GLSL</span><span>HLSL</span><span>Metal</span><span class="arrow">·</span><span>Truffle AST → JVM</span>
+      </div>
+      <figcaption>Supir, the IR as text: one operation per line, every intermediate named. Copied from supir/README.md.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<nav class="jump" aria-label="On this page">
+  <div class="wrap">
+    <ol>
+      <li><a href="#start"><span class="k">01</span><b>Start here</b><span class="d">The README and the textual form</span></a></li>
+      <li><a href="#modules"><span class="k">02</span><b>Modules</b><span class="d">IR, backends, tools, previewer</span></a></li>
+      <li><a href="#design"><span class="k">03</span><b>Design documents</b><span class="d">Exact arithmetic, shadelets, the TODO</span></a></li>
+      <li><a href="#users"><span class="k">04</span><b>Who uses it</b><span class="d">VexelRay, Pontif, the Clifford machine</span></a></li>
+    </ol>
+  </div>
+</nav>
+
+<section class="band" id="start" aria-labelledby="start-title">
+  <div class="wrap">
+    <span class="eyebrow">Start here</span>
+    <h2 id="start-title">Test a shader's logic <em>with no GPU at all.</em></h2>
+    <div class="grid three">
+      <article class="card start">
+        <span class="step">01</span>
+        <span class="tag">The overview</span>
+        <h3><a href="https://github.com/sibarum/supirvast#readme">The README</a></h3>
+        <p>What it does today, from types and structured control flow to atomics, workgroup memory and subgroup operations, and what it could be used for.</p>
+        <span class="path">supirvast/README.md</span>
+      </article>
+      <article class="card start">
+        <span class="step">02</span>
+        <span class="tag">Read and write the IR</span>
+        <h3><a href="https://github.com/sibarum/supirvast/blob/develop/supir/README.md">Supir, the textual form</a></h3>
+        <p>A flat, high-level assembly faithful to the IR's lowered semantics, so a tool that can't reach the in-memory module can round-trip it as text, the way <code>.ll</code> does for LLVM.</p>
+        <span class="path">supir/README.md</span>
+      </article>
+      <article class="card start">
+        <span class="step">03</span>
+        <span class="tag">See it rasterize</span>
+        <h3><a href="https://github.com/sibarum/supirvast/blob/develop/vastir-preview/README.md">vastir-preview</a></h3>
+        <p>A small Vulkan window that renders a model with an exported vertex and fragment pair on live hardware, and can dump a PNG.</p>
+        <span class="path">vastir-preview/README.md</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="modules" aria-labelledby="modules-title">
+  <div class="wrap">
+    <span class="eyebrow">Modules</span>
+    <h2 id="modules-title">Generated from the spec, <em>checked by the official tools.</em></h2>
+    <p class="intro">One repository, <a href="https://github.com/sibarum/supirvast">supirvast</a>, in Maven modules. Every SPIR-V opcode, enum and operand comes from Khronos's machine-readable grammar, and the official SPIR-V tools are fetched from a pinned Vulkan SDK and bundled.</p>
+    <div class="grid three">
+      <article class="card repo">
+        <span class="glyph">IR</span>
+        <span class="tag">The IR and the GPU lowering</span>
+        <h3><a href="https://github.com/sibarum/supirvast/tree/develop/vastir">vastir</a></h3>
+        <p>The <code>core</code> IR, the shared type system, and <code>CoreToSpirv</code> with the SPIR-V binary emitter. No GraalVM dependency.</p>
+        <span class="role">core → SPIR-V</span>
+      </article>
+      <article class="card repo">
+        <span class="glyph">λ</span>
+        <span class="tag">The CPU backend</span>
+        <h3><a href="https://github.com/sibarum/supirvast/tree/develop/vast">vast</a></h3>
+        <p><code>CoreToTruffle</code>: the executable Truffle AST, JIT-compiled by GraalVM.</p>
+        <span class="role">core → Truffle</span>
+      </article>
+      <article class="card repo">
+        <span class="glyph">⚙</span>
+        <span class="tag">Build-time generator</span>
+        <h3><a href="https://github.com/sibarum/supirvast/tree/develop/vastir-codegen">vastir-codegen</a></h3>
+        <p>Emits typed Java from the pinned official SPIR-V grammar, so nothing is transcribed by hand.</p>
+        <span class="role">grammar → Java</span>
+      </article>
+      <article class="card repo">
+        <span class="glyph">≡</span>
+        <span class="tag">Toolchain and the differential harness</span>
+        <h3><a href="https://github.com/sibarum/supirvast/tree/develop/vastir-tools">vastir-tools</a></h3>
+        <p>The bundled SPIR-V tools, Vulkan compute execution, and the CPU-against-GPU harness. <code>PassRunner</code> runs multi-pass programs; <code>TieredKernel</code> runs over exact big integers.</p>
+        <span class="role">CPU = GPU, asserted</span>
+      </article>
+      <article class="card repo">
+        <span class="glyph">S</span>
+        <span class="tag">Textual form</span>
+        <h3><a href="https://github.com/sibarum/supirvast/tree/develop/supir">supir</a></h3>
+        <p>Parse text into a <code>CoreModule</code> and print one back out.</p>
+        <span class="role">text ⇄ core</span>
+      </article>
+      <article class="card repo">
+        <span class="glyph">▲</span>
+        <span class="tag">Previewer</span>
+        <h3><a href="https://github.com/sibarum/supirvast/tree/develop/vastir-preview">vastir-preview</a></h3>
+        <p>The first path in SupirVast that actually rasterizes, on a real GPU.</p>
+        <span class="role">Vulkan window</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="design" aria-labelledby="design-title">
+  <div class="wrap">
+    <span class="eyebrow">Design documents</span>
+    <h2 id="design-title">Where it is going, <em>and what is left to settle.</em></h2>
+    <div class="groups">
+      <div class="group">
+        <h3>Designs <span>docs/</span></h3>
+        <ul class="docs">
+          <li><a href="https://github.com/sibarum/supirvast/blob/develop/docs/exact-arithmetic.md"><b>Exact arithmetic: big integers and big decimals</b><code>exact-arithmetic.md</code><span>Integers of hundreds to millions of bits on the GPU. Design, with steps 1 to 6 of the plan built.</span></a></li>
+          <li><a href="https://github.com/sibarum/supirvast/blob/develop/docs/shadelets.md"><b>Shadelets: an ubershader each application composes</b><code>shadelets.md</code><span>Splitting VexelRay's one fragment statement into parts an application chooses. Design, not built.</span></a></li>
+          <li><a href="https://github.com/sibarum/supirvast/blob/develop/docs/shadelets-legacy.md"><b>Shadelets, the earlier draft</b><code>shadelets-legacy.md</code></a></li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>The work list</h3>
+        <ul class="docs">
+          <li><a href="https://github.com/sibarum/supirvast/blob/develop/TODO.md"><b>TODO</b><code>TODO.md</code><span>What turns the proven skeleton into something you'd write real kernels in, in tiers from P0 to P3 by leverage.</span></a></li>
+          <li><a href="https://github.com/sibarum/supirvast#status"><b>Status</b><code>README.md#status</code><span>Experimental and early: proven end to end, with the current limits listed, such as no SSA phis yet and one-dimensional workgroups.</span></a></li>
+          <li><a href="https://github.com/sibarum/supirvast#building"><b>Building</b><code>README.md#building</code><span>JDK 25, Maven, and a first build that downloads the pinned Vulkan SDK. A GPU is optional.</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="users" aria-labelledby="users-title">
+  <div class="wrap">
+    <span class="eyebrow">Who uses it</span>
+    <h2 id="users-title">Under everything <em>that touches a GPU.</em></h2>
+    <div class="grid three">
+      <article class="card" style="--c:var(--vex)">
+        <span class="tag">VexelRay</span>
+        <h3><a href="vexelray-stack.html">Every VexelRay shader</a></h3>
+        <p>The canvas ubershader that draws boxes, text, images and icons is authored as a vastir AST and lowered to SPIR-V at build time.</p>
+        <span class="path">vexelray-stack.html</span>
+      </article>
+      <article class="card" style="--c:var(--pontif)">
+        <span class="tag">Pontif</span>
+        <h3><a href="https://github.com/sibarum/pontif-framework/blob/develop/docs/gpu-kernels.md">Pontif's <code>on Gpu</code> kernels</a></h3>
+        <p>Compute kernels written in Pontif lower through SupirVast to SPIR-V and run on Vulkan.</p>
+        <span class="path">pontif-framework/docs/gpu-kernels.md</span>
+      </article>
+      <article class="card" style="--c:var(--cott)">
+        <span class="tag">cott-lean · CliffordMachine</span>
+        <h3><a href="https://github.com/sibarum/cott-lean/blob/develop/CliffordMachine/docs/machine.md">The Clifford machine's kernels</a></h3>
+        <p>GPU kernels for a stabilizer simulator, written in SupirVast, following rules proved in Lean.</p>
+        <span class="path">CliffordMachine/docs/machine.md</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<nav class="next" aria-label="Other projects">
+  <div class="wrap">
+    <a class="to" href="vexelray-stack.html" style="--to:var(--vex)"><img src="img/logo.svg" alt=""><span><small>Previous · 03</small><b>VexelRay</b></span></a>
+    <a class="to" href="atchung.html" style="--to:var(--atch)"><img src="img/portfolio/atchung-mark.svg" alt=""><span><small>Next · 05</small><b>Atchung! ElektroQ!</b></span></a>
+  </div>
+</nav>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Designed by James · written with <a href="https://claude.com/claude-code">Claude Code</a> · code Apache-2.0, docs CC BY 4.0</span>
+    <nav aria-label="More">
+      <a href="./">All projects</a>
+      <a href="method.html">How it's made</a>
+      <a href="https://github.com/sibarum">GitHub</a>
+      <a href="https://x.com/DoozerDiffuser" rel="me">@DoozerDiffuser on X</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="analytics.js" defer></script>
+</body>
+</html>

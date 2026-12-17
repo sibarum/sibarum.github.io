@@ -7,6 +7,13 @@
 <meta name="description" content="Designed by James, written by Claude: a programming language whose types are proofs, a number model where 0/0 is a value, a desktop stack drawn on the GPU, a shader IR for GPU and CPU, and transport-agnostic message passing.">
 <meta property="og:title" content="sibarum: designed by James, written by Claude">
 <meta property="og:description" content="Pontif, COTT, VexelRay, SupirVast and Atchung! ElektroQ!: five solo projects, designed by one person and written with Claude Code.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sibarum.github.io/">
+<meta property="og:image" content="https://sibarum.github.io/img/portfolio/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Designed by James. Written by Claude. Five projects, 30 repositories, 4,500+ commits, and a map of how Pontif, COTT, VexelRay, SupirVast and Atchung! build on each other.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/portfolio/sibarum.svg">
 <script>
   // The VexelRay landing page moved to vexelray.html. Links to its old anchors on this page still arrive there.
@@ -155,6 +162,8 @@
   .frame .bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--line); font: 600 0.76rem var(--mono); color: var(--dim); }
   .frame .bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--line-2); display: inline-block; }
   .frame .bar span { margin-left: 8px; }
+  .frame.loop { margin: 0; }
+  .frame.loop figcaption { font-size: 0.8rem; color: var(--dim); padding: 10px 14px 12px; border-top: 1px solid var(--line); }
   .caption { font-size: 0.82rem; color: var(--dim); margin: 12px 2px 0; }
   pre.code { margin: 0; padding: 18px 20px; overflow-x: auto; font-size: 0.84rem; line-height: 1.6; color: #d7dce6; background: #080a0e; }
   pre.code .k { color: #c792ea; } pre.code .t { color: var(--c); } pre.code .c { color: #5e6778; font-style: italic; } pre.code .s { color: #c3e88d; } pre.code .n { color: #f78c6c; } pre.code .f { color: #82aaff; }
@@ -239,6 +248,23 @@
   .bus .dot { fill: var(--atch); filter: drop-shadow(0 0 4px var(--atch)); }
   .bus .wiretxt { font: 700 10px var(--mono); fill: var(--atch); letter-spacing: 0.1em; }
 
+  /* workshop section */
+  .workshop { padding: clamp(72px, 10vw, 128px) 0; border-bottom: 1px solid var(--line); }
+  .workshop h2 { font-size: clamp(2rem, 5vw, 3.4rem); letter-spacing: -0.04em; line-height: 1.02; margin: 18px 0 18px; font-weight: 850; max-width: 22ch; }
+  .workshop .intro { color: #c4cbd8; max-width: 64ch; font-size: 1.08rem; margin: 0 0 40px; }
+  .workshop .grid { display: grid; gap: 14px; }
+  @media (min-width: 720px) { .workshop .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .workshop .grid { grid-template-columns: repeat(3, 1fr); } }
+  .workshop .card { --c: var(--muted); display: flex; flex-direction: column; }
+  .workshop .card p { flex: 1; }
+  .workshop .card .tag { color: var(--c); }
+  .workshop .card .meta-line { margin-top: 14px; font: 600 0.72rem var(--mono); color: var(--dim); letter-spacing: 0.04em; }
+  .workshop .card .meta-line a { color: var(--muted); }
+  .workshop .pic { margin: -20px -20px 16px; border-bottom: 1px solid var(--line-2); border-radius: 12px 12px 0 0; overflow: hidden; background: var(--bg-2); }
+  .workshop .pic img { width: 100%; height: 180px; object-fit: contain; }
+  .workshop .pic.light { background: #fff; }
+  .workshop .pic.strip img { height: auto; padding: 28px 18px; }
+
   /* proofs section */
   .proofs { --c: var(--cott); position: relative; padding: clamp(72px, 10vw, 128px) 0; border-bottom: 1px solid var(--line); overflow: hidden; background:
       linear-gradient(rgba(62,230,160,0.035) 1px, transparent 1px) 0 0 / 32px 32px,
@@ -294,12 +320,13 @@
   <div class="wrap">
     <a class="brand" href="./"><img src="img/portfolio/sibarum.svg" alt="">sibarum</a>
     <nav aria-label="Projects">
-      <a href="https://github.com/sibarum/pontif-framework">Pontif</a>
-      <a href="https://github.com/sibarum/cott-lean">COTT</a>
-      <a href="vexelray.html">VexelRay</a>
-      <a href="https://github.com/sibarum/supirvast">SupirVast</a>
-      <a href="https://github.com/sibarum/atchung">Atchung!</a>
+      <a href="pontif.html">Pontif</a>
+      <a href="cott.html">COTT</a>
+      <a href="vexelray-stack.html">VexelRay</a>
+      <a href="supirvast.html">SupirVast</a>
+      <a href="atchung.html">Atchung!</a>
       <a class="opt" href="https://github.com/sibarum">GitHub</a>
+      <a class="opt" href="https://x.com/DoozerDiffuser" rel="me">X</a>
     </nav>
   </div>
 </header>
@@ -314,8 +341,8 @@
       <h1 id="hero-title"><span class="line"><span class="by">Designed by</span> James.</span><span class="line"><span class="by">Written by</span> <span class="claude">Claude.</span></span></h1>
       <p class="lead">Five projects with one designer and one coding agent: <strong>a programming language whose types are proofs</strong>, <strong>a number system where 0/0 is a value</strong>, <strong>a desktop stack drawn on the GPU</strong>, <strong>a shader IR that runs on the GPU and the CPU</strong>, and <strong>message passing that works the same over any transport</strong>. They build on each other, and every line of code was written with Claude Code.</p>
       <ul class="stats" aria-label="By the numbers">
-        <li><b>2,600+</b><span>commits</span></li>
-        <li><b>17</b><span>repositories</span></li>
+        <li><b>4,500+</b><span>commits</span></li>
+        <li><b>30</b><span>repositories</span></li>
         <li><b>6</b><span>months of work</span></li>
         <li><b>1</b><span>person designing</span></li>
       </ul>
@@ -391,7 +418,7 @@
           <li><b>The docs compile.</b> Every runnable snippet in the README and guide is a test, so the documentation can't drift from the language.</li>
         </ul>
         <ul class="meta" aria-label="Facts">
-          <li>Java 25 · GraalVM Truffle</li><li>pre-1.0, in design</li><li>699 commits</li><li>Apache-2.0 · CC BY 4.0</li>
+          <li>Java 25 · GraalVM Truffle</li><li>pre-1.0, in design</li><li>700+ commits</li><li>Apache-2.0 · CC BY 4.0</li>
         </ul>
         <div class="links">
           <a class="btn primary" href="https://github.com/sibarum/pontif-framework">Pontif on GitHub</a>
@@ -457,7 +484,7 @@
           <li><b>On your desktop.</b> VexelRay's Calculator is a window onto cott-engine.</li>
         </ul>
         <ul class="meta" aria-label="Facts">
-          <li>Lean 4 · Java</li><li>118 commits</li><li>proved in CI daily</li><li>Apache-2.0 · CC BY 4.0</li>
+          <li>Lean 4 · Java</li><li>143 commits</li><li>proved in CI daily</li><li>Apache-2.0 · CC BY 4.0</li>
         </ul>
         <div class="links">
           <a class="btn primary" href="https://github.com/sibarum/cott-lean">cott-lean, the proofs</a>
@@ -531,7 +558,7 @@
           <div class="cmd"><code id="home-install-linux" data-prompt="$ ">curl -fsSL https://sibarum.github.io/install.sh | sh</code><button class="copy" type="button" data-copy="home-install-linux">Copy</button></div>
         </div>
         <ul class="meta" aria-label="Facts">
-          <li>Java 25 · GraalVM Native Image · Vulkan</li><li>14-repo stack</li><li>1,800+ commits</li>
+          <li>Java 25 · GraalVM Native Image · Vulkan</li><li>25-repo stack</li><li>3,400+ commits</li>
         </ul>
         <div class="links">
           <a class="btn primary" href="vexelray.html">The VexelRay page</a>
@@ -545,6 +572,14 @@
           <div class="bar"><i></i><i></i><i></i><span>Vexplore</span></div>
           <img src="img/vexplore-screen.png" width="1440" height="900" alt="Vexplore: a file list in the Downloads folder with a video selected, a hex view of its first bytes, and a Suggestions panel offering to select all videos here and move them." loading="lazy">
         </div>
+        <figure class="frame loop">
+          <div class="bar"><i></i><i></i><i></i><span>Fluid Sim · Water</span></div>
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="img/portfolio/fluid-sim-poster.jpg">
+            <img src="img/portfolio/fluid-sim-loop.webp" width="960" height="559" alt="Fluid Sim running its Water dam break: a column of water, coloured by density, collapses across the box, climbs the far wall and sloshes back, beside the scenario list and the live controls and readouts." loading="lazy">
+          </picture>
+          <figcaption>Seven seconds of the 0.2.0 Fluid Sim, recorded by Ottermate: 65 shots of the running window, played back at the times they were taken.</figcaption>
+        </figure>
         <div class="duo">
           <article class="card">
             <span class="tag">VexelRay GUI</span>
@@ -596,7 +631,7 @@ ok C:\work\after.png 132904 bytes</pre>
           <li><b>Under everything.</b> VexelRay's shaders are compiled to SPIR-V through it at build time, and Pontif's <code>on Gpu</code> kernels lower through it.</li>
         </ul>
         <ul class="meta" aria-label="Facts">
-          <li>Java 25 · GraalVM Truffle · SPIR-V</li><li>experimental</li><li>103 commits</li><li>Apache-2.0 · CC BY 4.0</li>
+          <li>Java 25 · GraalVM Truffle · SPIR-V</li><li>experimental</li><li>113 commits</li><li>Apache-2.0 · CC BY 4.0</li>
         </ul>
         <div class="links">
           <a class="btn primary" href="https://github.com/sibarum/supirvast">SupirVast on GitHub</a>
@@ -679,7 +714,7 @@ ok C:\work\after.png 132904 bytes</pre>
           <li><b>Native-image ready.</b> No reflection anywhere, so the whole stack compiles to a native binary with no reachability configuration.</li>
         </ul>
         <ul class="meta" aria-label="Facts">
-          <li>Java 25 · GraalVM native-image</li><li>TCP · UDS · local</li><li>96 commits</li><li>Apache-2.0 · CC BY 4.0</li>
+          <li>Java 25 · GraalVM native-image</li><li>TCP · UDS · local</li><li>102 commits</li><li>Apache-2.0 · CC BY 4.0</li>
         </ul>
         <div class="links">
           <a class="btn primary" href="https://github.com/sibarum/atchung">Atchung! on GitHub</a>
@@ -836,6 +871,92 @@ ui.<span class="f">drain</span>();                                      <span cl
   </div>
 </section>
 
+<!-- ======================= WORKSHOP ======================= -->
+<!-- Facts come from each repository's README, as the five projects' do. Check them there when they change. -->
+<section class="workshop" id="workshop" aria-labelledby="workshop-title">
+  <div class="wrap">
+    <span class="eyebrow reveal">More from the workshop</span>
+    <h2 id="workshop-title" class="reveal">Twelve more, built along the way.</h2>
+    <p class="intro reveal">Some of these are parts the five projects stand on, some are experiments that grew out of them, and some are just ideas worth building. They are made the same way: one designer, Claude Code writing the code, and checks built into each repository.</p>
+    <div class="grid">
+      <article class="card reveal" style="--c:var(--vex)">
+        <div class="pic strip"><img src="img/portfolio/sdg-marks.png" width="1088" height="188" alt="Seven SDG drawings in a row: the VexelRay mark, a terminal icon, two audio icons, two landscape pictures and a pink file icon." loading="lazy"></div>
+        <span class="tag">Graphics format · C11</span>
+        <h3><a href="https://github.com/sibarum/sdg-signed-distance-graphics">SDG: what SVG is to paths, for distance fields</a></h3>
+        <p>Full-colour art made of distance fields, so one file draws sharp at every size. The engineering goes into the format and the encoder, and the reader stays small: about 1,700 lines of C11 with no dependencies, bit-exact on all 45 conformance cases, with GPU shaders for five targets.</p>
+        <span class="meta-line">SDG 1.3</span>
+      </article>
+      <article class="card reveal" style="--c:var(--warm-1)">
+        <div class="pic light"><img src="img/portfolio/tzel-garden.png" width="800" height="900" alt="A Tzel drawing: a yellow flower in a terracotta pot, a sun, and a snail." loading="lazy"></div>
+        <span class="tag">Drawing language · Python</span>
+        <h3><a href="https://github.com/sibarum/tzel-lattice-graphics">Tzel: drawing for an author who can't see the canvas</a></h3>
+        <p>You draw on a lattice with angles, lengths, arcs and spirals instead of coordinates. At any point you can ask what you've drawn, and the answer comes back as text. The garden above was drawn in one session, and its source still holds every question asked along the way.</p>
+        <span class="meta-line">v0, built to see how far an AI can draw this way</span>
+      </article>
+      <article class="card reveal" style="--c:var(--vex)">
+        <span class="tag">Database · Java</span>
+        <h3><a href="https://github.com/sibarum/vexelray-knowledge-engine">Knowledge Engine: rows, graphs and vectors, one commit</a></h3>
+        <p>A distributed database where graph structure and vectors are indexes over rows, so a row and everything built from it change in one atomic commit. The sequencer is checked line for line against a Lean model of the commit protocol, and a fuzzer checks every query plan against a naive evaluator.</p>
+        <span class="meta-line">two slices done · native image, no reflection</span>
+      </article>
+      <article class="card reveal" style="--c:var(--atch)">
+        <span class="tag">Timing · Java</span>
+        <h3><a href="https://github.com/sibarum/kronometer">Kronometer: time is a value you advance</a></h3>
+        <p>A shred is ordinary Java that says "let 250 milliseconds pass" and resumes with its stack intact. Between two such statements it runs in zero logical time, so timing is exact rather than approximate, and no two shreds can race. ChucK's clock, Vue's graph.</p>
+        <span class="meta-line">VexelRay's animations run on it</span>
+      </article>
+      <article class="card reveal" style="--c:var(--pontif)">
+        <span class="tag">Pontif fork · Java</span>
+        <h3><a href="https://github.com/sibarum/cardinal">Cardinal: an interface that is re-proved, not trusted</a></h3>
+        <p>Pontif's syntax, inference, IR and notary, without the execution layer. Its IR and its service descriptor are isomorphic, so whoever receives a descriptor rebuilds the typed IR from it and re-proves the claims locally, instead of trusting a hand-written schema that has drifted from the code.</p>
+        <span class="meta-line">a research fork</span>
+      </article>
+      <article class="card reveal" style="--c:var(--atch)">
+        <span class="tag">Serialization · Java</span>
+        <h3><a href="https://github.com/sibarum/intrabuf">Intrabuf: codecs that reflect on nothing</a></h3>
+        <p>Annotate a Java record and an annotation processor writes its codec as straight-line reads and writes, so it runs as-is under native image. It makes one promise: the same schema from the same build reads what it wrote. Every other guarantee is opt-in, paid for in bytes or time.</p>
+        <span class="meta-line">and its tiny cousin, <a href="nanobuf-golf.html">Nanobuf, golfed to one line in eight languages</a></span>
+      </article>
+      <article class="card reveal" style="--c:var(--vex)">
+        <span class="tag">Windows presentation · Java</span>
+        <h3><a href="https://github.com/sibarum/dxgi-bridge">dxgi-bridge: resizing that allocates nothing</a></h3>
+        <p>Vulkan draws into an image shared with D3D12, which presents it through a flip-model DXGI swapchain. The buffers are larger than the window, so dragging an edge normally reallocates nothing, which avoids the stalls of seconds that swapchain rebuilds cause on hybrid-GPU laptops.</p>
+        <span class="meta-line">over Panama FFM</span>
+      </article>
+      <article class="card reveal" style="--c:var(--vex)">
+        <span class="tag">Video · Java + C</span>
+        <h3><a href="https://github.com/sibarum/ffmpeg-wrapper">ffmpeg-wrapper: every decoder, no JNI</a></h3>
+        <p>Hand-written Panama downcalls over small C shims, with no JNI, no jextract and no generated code. It plays everything FFmpeg can decode, with H.264, HEVC, AV1 and VP9 on the GPU through Vulkan Video, and it records AV1 in real time from frames as they are drawn.</p>
+        <span class="meta-line">VexelRay's video runs on it</span>
+      </article>
+      <article class="card reveal" style="--c:var(--supir)">
+        <span class="tag">Game engine · Java</span>
+        <h3><a href="https://github.com/sibarum/vexelray-game-engine">A game engine whose worlds are fractals</a></h3>
+        <p>Fractals are shader functions in SupirVast IR, marched in bounded shells and coloured by their own orbit traps. Each has a CPU twin, so what the player collides with is exactly what is drawn. A game is a view, so it runs in a pane of any VexelRay application.</p>
+        <span class="meta-line">early, in design</span>
+      </article>
+      <article class="card reveal" style="--c:var(--vex)">
+        <span class="tag">Distribution · Java</span>
+        <h3><a href="https://github.com/sibarum/vexelray-installer">vexelray-installer: one line to install</a></h3>
+        <p>Turns a native-image executable or an uberjar into install, update, uninstall and diagnose scripts for Windows and Linux, published as a GitHub release. The install lines in the VexelRay section above come from it.</p>
+        <span class="meta-line">a Maven plugin and a CLI</span>
+      </article>
+      <article class="card reveal" style="--c:var(--atch)">
+        <span class="tag">Input · Java</span>
+        <h3><a href="https://github.com/sibarum/tactroller">Tactroller: input with no third party</a></h3>
+        <p>One API for the pointer, the mouse buttons and the keys, bound straight to user32, CoreGraphics and libX11 with Panama. A build compiles only the module for the OS it runs on.</p>
+        <span class="meta-line">Windows · macOS · Linux</span>
+      </article>
+      <article class="card reveal" style="--c:var(--warm-1)">
+        <span class="tag">Agent client · VexelRay</span>
+        <h3><a href="https://github.com/sibarum/vexelray-maistro">Maistro: Claude Code with hands</a></h3>
+        <p>A desktop client for Claude Code that shows the conversation beside a mind map the agent's replies grow, with model, cost and tokens in a stream of their own. Where it is going: one agent running a large project through task agents, with memory kept in files you can audit.</p>
+        <span class="meta-line">in the 0.2.0 suite</span>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- ======================= HOW IT'S MADE ======================= -->
 <section class="method" id="method" aria-labelledby="method-title">
   <div class="wrap">
@@ -848,6 +969,7 @@ ui.<span class="f">drain</span>();                                      <span cl
       <article class="card reveal"><span class="big">Eyes on</span><h3>Claude checks its own windows</h3><p>Ottermate lets a coding agent launch, drive and screenshot the VexelRay windows it built, and see whether they work.</p></article>
       <article class="card reveal"><span class="big">Rules written</span><h3>CLAUDE.md in the repo</h3><p>The framework and the GUI carry the rules the code doesn't show, and every generated VexelRay project starts with its own.</p></article>
     </div>
+    <div class="links reveal" style="--c:var(--warm-1)"><a class="btn primary" href="method.html">How it's made, in full</a></div>
   </div>
 </section>
 
@@ -859,11 +981,13 @@ ui.<span class="f">drain</span>();                                      <span cl
     <nav aria-label="More">
       <a href="vexelray.html">VexelRay</a>
       <a href="technology.html">Technology</a>
+      <a href="method.html">How it's made</a>
       <a href="design.html">Design</a>
       <a href="release-notes.html">Release notes</a>
       <a href="nanobuf-golf.html">Nanobuf golf</a>
       <a href="licenses.html">Licenses</a>
       <a href="https://github.com/sibarum">GitHub</a>
+      <a href="https://x.com/DoozerDiffuser" rel="me">@DoozerDiffuser on X</a>
     </nav>
   </div>
 </footer>

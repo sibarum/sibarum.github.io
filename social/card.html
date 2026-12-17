@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>sibarum social card</title>
+<!-- The source of img/portfolio/og-card.png, the picture a link to the portfolio shows when it is shared.
+     Render it at 1200x630 (see README.md) after the hero's words, numbers or map change. -->
+<style>
+  :root {
+    --bg: #06070a; --bg-2: #0a0c11; --panel: #0f1218; --line: #1c212c; --line-2: #2a3140;
+    --text: #eef1f6; --muted: #9aa3b5; --dim: #5e6778; --warm-1: #ffb38a; --warm-2: #e8794f;
+    --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", "SF Mono", Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); -webkit-font-smoothing: antialiased; position: relative; }
+  body::before { content: ""; position: absolute; right: -180px; top: -260px; width: 900px; height: 900px; background: radial-gradient(closest-side, rgba(139, 92, 246, 0.18), transparent 70%); }
+  body::after { content: ""; position: absolute; left: -200px; bottom: -420px; width: 800px; height: 800px; background: radial-gradient(closest-side, rgba(232, 121, 79, 0.14), transparent 70%); }
+  .card { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 520px; gap: 48px; align-items: center; height: 100%; padding: 0 64px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; font: 700 15px/1 var(--mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  .eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; opacity: 0.6; }
+  h1 { font-size: 84px; line-height: 0.98; letter-spacing: -0.045em; font-weight: 850; margin: 22px 0 30px; }
+  h1 .line { display: block; }
+  h1 .by { color: var(--muted); font-weight: 750; }
+  h1 .claude { background: linear-gradient(100deg, var(--warm-1), var(--warm-2)); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: 0.04em; }
+  .stats { display: flex; gap: 32px; margin: 0; padding: 0; list-style: none; }
+  .stats b { display: block; font-size: 34px; letter-spacing: -0.03em; line-height: 1.1; }
+  .stats span { font-size: 16px; color: var(--muted); }
+  .site { position: absolute; left: 64px; bottom: 34px; font: 600 16px var(--mono); color: var(--dim); letter-spacing: 0.04em; z-index: 1; }
+  .graph { background: linear-gradient(180deg, rgba(20,24,33,0.7), rgba(10,12,17,0.7)); border: 1px solid var(--line-2); border-radius: 18px; padding: 14px; box-shadow: 0 30px 80px -30px rgba(0,0,0,0.8); }
+  .graph svg { display: block; width: 100%; height: auto; }
+  .edge { fill: none; stroke: var(--line-2); stroke-width: 1.6; }
+  .flow { fill: none; stroke-width: 1.8; stroke-dasharray: 3 11; stroke-linecap: round; opacity: 0.9; }
+  .elabel { font: 600 10.5px var(--mono); fill: var(--dim); letter-spacing: 0.04em; }
+  .node rect { fill: var(--panel); stroke: var(--c); stroke-opacity: 0.55; stroke-width: 1.2; }
+  .node .n { font: 700 10px var(--mono); fill: var(--c); letter-spacing: 0.12em; }
+  .node .t { font: 800 15px var(--sans); fill: var(--text); letter-spacing: -0.01em; }
+  .node .s { font: 500 10.5px var(--sans); fill: var(--muted); }
+</style>
+</head>
+<body>
+<div class="card">
+  <div>
+    <span class="eyebrow">Solo projects · 2026</span>
+    <h1><span class="line"><span class="by">Designed by</span> James.</span><span class="line"><span class="by">Written by</span> <span class="claude">Claude.</span></span></h1>
+    <ul class="stats">
+      <li><b>5</b><span>projects</span></li>
+      <li><b>30</b><span>repositories</span></li>
+      <li><b>4,500+</b><span>commits</span></li>
+    </ul>
+  </div>
+  <div class="graph">
+    <svg viewBox="0 0 540 420">
+      <defs><linearGradient id="g-vex" x1="0" x2="1"><stop offset="0" stop-color="#3ee0ff"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>
+      <path class="edge" d="M150 104 C210 140 240 160 270 186"/><path class="flow" stroke="#ffb547" d="M150 104 C210 140 240 160 270 186"/>
+      <path class="edge" d="M96 120 C96 200 96 250 96 300"/><path class="flow" stroke="#ffb547" d="M96 120 C96 200 96 250 96 300"/>
+      <path class="edge" d="M176 95 C300 110 420 170 440 300"/><path class="flow" stroke="#ffb547" d="M176 95 C300 110 420 170 440 300"/>
+      <path class="edge" d="M232 236 C200 270 180 290 160 304"/><path class="flow" stroke="url(#g-vex)" d="M232 236 C200 270 180 290 160 304"/>
+      <path class="edge" d="M308 236 C350 270 380 290 410 304"/><path class="flow" stroke="url(#g-vex)" d="M308 236 C350 270 380 290 410 304"/>
+      <path class="edge" d="M330 186 C370 160 390 140 410 124"/><path class="flow" stroke="url(#g-vex)" d="M330 186 C370 160 390 140 410 124"/>
+      <text class="elabel" x="200" y="134" transform="rotate(30 200 134)">GUI</text>
+      <text class="elabel" x="104" y="214">on Gpu</text>
+      <text class="elabel" x="446" y="262">transports</text>
+      <text class="elabel" x="150" y="270">shaders</text>
+      <text class="elabel" x="356" y="270">events</text>
+      <text class="elabel" x="416" y="160">Calculator</text>
+      <g class="node" style="--c:#ffb547"><rect x="26" y="66" width="150" height="58" rx="12"/><text class="n" x="42" y="86">01</text><text class="t" x="42" y="106">Pontif</text><text class="s" x="98" y="106">language</text></g>
+      <g class="node" style="--c:#3ee6a0"><rect x="364" y="66" width="150" height="58" rx="12"/><text class="n" x="380" y="86">02</text><text class="t" x="380" y="106">COTT</text><text class="s" x="428" y="106">numbers</text></g>
+      <g class="node" style="--c:#3ee0ff"><rect x="190" y="180" width="160" height="58" rx="12"/><text class="n" x="206" y="200">03</text><text class="t" x="206" y="220">VexelRay</text><text class="s" x="282" y="220">desktop</text></g>
+      <g class="node" style="--c:#ff6a3d"><rect x="26" y="300" width="150" height="58" rx="12"/><text class="n" x="42" y="320">04</text><text class="t" x="42" y="340">SupirVast</text><text class="s" x="122" y="340">shaders</text></g>
+      <g class="node" style="--c:#2fd3ff"><rect x="364" y="300" width="150" height="58" rx="12"/><text class="n" x="380" y="320">05</text><text class="t" x="380" y="340">Atchung!</text><text class="s" x="458" y="340">messages</text></g>
+    </svg>
+  </div>
+</div>
+<div class="site">sibarum.github.io</div>
+</body>
+</html>
