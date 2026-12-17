@@ -239,6 +239,32 @@
   .bus .dot { fill: var(--atch); filter: drop-shadow(0 0 4px var(--atch)); }
   .bus .wiretxt { font: 700 10px var(--mono); fill: var(--atch); letter-spacing: 0.1em; }
 
+  /* proofs section */
+  .proofs { --c: var(--cott); position: relative; padding: clamp(72px, 10vw, 128px) 0; border-bottom: 1px solid var(--line); overflow: hidden; background:
+      linear-gradient(rgba(62,230,160,0.035) 1px, transparent 1px) 0 0 / 32px 32px,
+      linear-gradient(90deg, rgba(62,230,160,0.035) 1px, transparent 1px) 0 0 / 32px 32px,
+      var(--bg); }
+  .proofs::before { content: ""; position: absolute; top: -220px; right: -160px; width: 900px; height: 600px; background: radial-gradient(closest-side, rgba(62,230,160,0.13), transparent 72%); pointer-events: none; }
+  .proofs .wrap { position: relative; }
+  .proofs .eyebrow { color: var(--cott); }
+  .proofs h2 { font-size: clamp(2rem, 5vw, 3.4rem); letter-spacing: -0.04em; line-height: 1.02; margin: 18px 0 18px; font-weight: 850; max-width: 20ch; }
+  .proofs h2 em { font-style: normal; color: var(--cott); }
+  .proofs .intro { color: #c4cbd8; max-width: 66ch; font-size: 1.08rem; margin: 0; }
+  .proofs .stats { max-width: none; margin: 36px 0 44px; }
+  .proofs .stats b { color: var(--cott); }
+  .proofs .cols { margin-bottom: 44px; }
+  pre.code.lean { background: #050806; color: #cfe9dc; }
+  pre.code.lean .k { color: #3ee6a0; } pre.code.lean .f { color: #ffffff; font-weight: 700; } pre.code.lean .c { color: #4d7262; }
+  .proofs .grid { display: grid; gap: 14px; }
+  @media (min-width: 720px) { .proofs .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .proofs .grid { grid-template-columns: repeat(3, 1fr); } }
+  .proofs .card { display: flex; flex-direction: column; background: rgba(15,18,24,0.88); }
+  .proofs .card p { flex: 1; }
+  .proofs .card .count { font: 800 1.6rem/1 var(--sans); letter-spacing: -0.03em; color: var(--text); display: block; margin-bottom: 10px; }
+  .proofs .card .count small { font: 600 0.72rem var(--mono); letter-spacing: 0.06em; color: var(--muted); margin-left: 6px; }
+  .proofs .card .meta-line { margin-top: 14px; font: 600 0.72rem var(--mono); color: var(--dim); letter-spacing: 0.04em; }
+  .proofs .card .meta-line a { color: var(--muted); }
+
   /* method section */
   .method { padding: clamp(72px, 10vw, 128px) 0; border-bottom: 1px solid var(--line); background: linear-gradient(180deg, var(--bg-2), var(--bg)); }
   .method h2 { font-size: clamp(2rem, 5vw, 3.4rem); letter-spacing: -0.04em; line-height: 1.02; margin: 18px 0 18px; font-weight: 850; max-width: 20ch; }
@@ -436,6 +462,7 @@
         <div class="links">
           <a class="btn primary" href="https://github.com/sibarum/cott-lean">cott-lean, the proofs</a>
           <a class="btn" href="https://github.com/sibarum/cott-engine">cott-engine, the calculator</a>
+          <a class="btn" href="#proofs">Where the proofs have gone since</a>
         </div>
       </div>
 
@@ -705,6 +732,106 @@ bus.<span class="f">publish</span>(INPUT, event);                       <span cl
 ui.<span class="f">drain</span>();                                      <span class="c">// once per frame, on the render thread</span></pre>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= MATHEMATICS AND PROOFS ======================= -->
+<!-- Facts come from cott-lean's README and each experiment's README. Counts were taken 2026-12-17 (see this repo's README for how). -->
+<section class="proofs" id="proofs" aria-labelledby="proofs-title">
+  <div class="wrap">
+    <span class="eyebrow reveal">Mathematics and formal proof</span>
+    <h2 id="proofs-title" class="reveal">Proved in Lean, <em>not checked on a sample.</em></h2>
+    <p class="intro reveal">cott-lean started as the specification of one number model, COTT's traction. It is now four Lean 4 libraries. Beside the specification, three experiments ask how far an algebra of unreduced integer pairs reaches into physics and quantum computing: spinors and lattice gauge fields, a quantum circuit simulator, and Bell correlations.</p>
+    <ul class="stats reveal" aria-label="cott-lean by the numbers">
+      <li><b>3,400+</b><span>theorems</span></li>
+      <li><b>35,000+</b><span>lines of Lean</span></li>
+      <li><b>4</b><span>Lean libraries</span></li>
+      <li><b>0</b><span>sorry, checked on every push</span></li>
+    </ul>
+
+    <div class="cols">
+      <div class="prose reveal">
+        <p>Every theorem is stated for every case: every pair, every circuit, every number of qubits. When a result needs a large computation, such as the index of a lattice Dirac operator on a 4D torus, a separate program finds a certificate and Lean's kernel checks it. Only that check is trusted.</p>
+        <ul class="points">
+          <li><b>Standard axioms only.</b> On every push, CI walks every declaration in every library, not a chosen list, and fails on any axiom beyond Lean's three. A <code>sorry</code> or a <code>native_decide</code> would fail it.</li>
+          <li><b>Untrusted search, trusted kernel.</b> The certificates come from Java programs in <a href="https://github.com/sibarum/lattice-exact">lattice-exact</a>. Nothing there has to be right for a proof to stand.</li>
+          <li><b>Proof kept apart from interpretation.</b> Each experiment's README lists only what is proved. Interpretation goes in a working note, labelled as such. Where a result is textbook physics, the README says so, and says when it predicts nothing new.</li>
+          <li><b>Proofs as specifications.</b> cott-engine cites the declaration behind each operation it implements. The Clifford machine's GPU kernels, written in <a href="#supirvast">SupirVast</a>, follow rules proved here.</li>
+        </ul>
+        <div class="links">
+          <a class="btn primary" href="https://github.com/sibarum/cott-lean">cott-lean on GitHub</a>
+          <a class="btn" href="https://github.com/sibarum/cott-lean/blob/develop/docs/not-covered.md">What isn't proved yet</a>
+        </div>
+      </div>
+
+      <div class="stack reveal">
+        <div class="frame">
+          <div class="bar"><i></i><i></i><i></i><span>cott-lean · this week</span></div>
+<pre class="code lean"><span class="c">-- CliffordMachine/Hilbert.lean
+-- The stabilizer tableau gives every list of outcomes the
+-- same probability as all 2ⁿ amplitudes under Born's rule.</span>
+<span class="k">theorem</span> <span class="f">born_eq_machine</span> (C : <span class="t">Circuit</span> n) (s : <span class="t">List</span> (<span class="t">ZMod</span> <span class="n">2</span>)) :
+    born C ket0 s = machine C init s
+
+<span class="c">-- BellCorrelations/Bell.lean
+-- A correlation linear in each setting, −1 at equal settings
+-- and never larger than 1, has to be the singlet's cosine.</span>
+<span class="k">theorem</span> <span class="f">cosine_of_linear</span> (m n p q : <span class="t">ℝ</span>) (same : ∀ a, linear m n p q a a = <span class="n">-1</span>)
+    (le : ∀ a b, |linear m n p q a b| ≤ <span class="n">1</span>) (a b : <span class="t">ℝ</span>) :
+    linear m n p q a b = -cos (a - b)
+
+<span class="c">-- … and a record of one half weakens the violation, with no threshold.</span>
+<span class="k">theorem</span> <span class="f">recorded_chsh_le</span> (t a a' b b' : <span class="t">ℝ</span>) :
+    recordedS t a a' b b' ^ <span class="n">2</span> ≤ <span class="n">8</span> - <span class="n">4</span> * sin t ^ <span class="n">2</span></pre>
+        </div>
+        <p class="caption">Three statements from this week, copied from cott-lean with their proofs left out.</p>
+      </div>
+    </div>
+
+    <div class="grid">
+      <article class="card reveal" style="--c:var(--cott)">
+        <span class="tag">The specification · CottLean</span>
+        <span class="count">1,737<small>theorems</small></span>
+        <h3><a href="https://github.com/sibarum/cott-lean#what-it-shows">Traction: one unreduced pair, many arithmetics</a></h3>
+        <p>Six readings of one pair, every quadratic ring on one carrier, and inverses that keep their norm as a residue. New in December: which of those products are Clifford algebras. Over ℤ, with nothing quotiented, <code>⊗</code> is Cl(0,1), <code>⊚</code> is Cl(1,0) and fraction <code>+</code> is Cl(0,0,1).</p>
+        <span class="meta-line">cited by cott-engine, the calculator</span>
+      </article>
+      <article class="card reveal" style="--c:var(--vex-2)">
+        <span class="tag">Experiment · AlgebraicPhysics</span>
+        <span class="count">1,146<small>theorems</small></span>
+        <h3><a href="https://github.com/sibarum/cott-lean/blob/develop/AlgebraicPhysics/docs/tessarines.md">From tessarines to an exact overlap index</a></h3>
+        <p>Fifteen stages, all in integers. A tessarine is a 2-spinor, then come Weyl spinors, the Clifford relation, Lorentz covariance and lattice gauge fields. At the end, the overlap index in 2D and 4D gauge fields is computed exactly. On the charge side, the <code>3(B − L)</code> label behind quark charges in thirds is derived from anomaly cancellation and mass instead of being read from a table.</p>
+        <span class="meta-line">4D index from 144-dimensional certificates · <a href="https://github.com/sibarum/cott-lean/blob/develop/AlgebraicPhysics/docs/charges.md">where 3(B − L) comes from</a></span>
+      </article>
+      <article class="card reveal" style="--c:var(--supir)">
+        <span class="tag">Experiment · CliffordMachine</span>
+        <span class="count">458<small>theorems</small></span>
+        <h3><a href="https://github.com/sibarum/cott-lean/blob/develop/CliffordMachine/docs/representation.md">A quantum simulator proved against the state vector</a></h3>
+        <p>A stabilizer tableau, proved as the specification for GPU kernels for any number of qubits. It is also proved equal to the textbook simulator that keeps all 2ⁿ amplitudes, adaptive circuits included. The Walsh–Hadamard transform is read off the tableau, H₂ is solved, and H₄ is certified.</p>
+        <span class="meta-line">kernels in SupirVast, on the GPU</span>
+      </article>
+      <article class="card reveal" style="--c:var(--atch)">
+        <span class="tag">Experiment · BellCorrelations</span>
+        <span class="count">63<small>theorems</small></span>
+        <h3><a href="https://github.com/sibarum/cott-lean/blob/develop/BellCorrelations/README.md">What forces the cosine, and what weakens it</a></h3>
+        <p>Why an entangled pair of spins correlates as <code>−cos(a − b)</code>. The size of the Bell violation comes from the part of two settings' product that doesn't commute. A record of one half weakens the violation with no threshold, and the record gains exactly what the pair loses. Entanglement swapping, where two pairs joined at one point leave a full-strength pair between ends that never met, is proved too.</p>
+        <span class="meta-line">standard quantum mechanics, proved</span>
+      </article>
+      <article class="card reveal" style="--c:var(--pontif)">
+        <span class="tag">Certificates · lattice-exact</span>
+        <span class="count">6 s<small>down from 214</small></span>
+        <h3><a href="https://github.com/sibarum/lattice-exact">The untrusted half of the index proofs</a></h3>
+        <p>The Java programs that find the index certificates. They build the lattice Dirac operator over ℤ[ζ₁₂], find a basis orthogonal for it, and write the result out as Lean. Their output is treated as untrusted data. Fraction-free elimination now writes a 288-vector 4D certificate in 6 seconds instead of 214, identical byte for byte.</p>
+        <span class="meta-line">the toy that shows the results is planned, not started</span>
+      </article>
+      <article class="card reveal" style="--c:var(--vex)">
+        <span class="tag">Beyond COTT · Knowledge Engine</span>
+        <span class="count">223<small>theorems</small></span>
+        <h3><a href="https://github.com/sibarum/vexelray-knowledge-engine/blob/develop/proofs/README.md">A database's commit protocol, proved</a></h3>
+        <p>The commit protocol and clock bounds of the Knowledge Engine, proved in Lean, with an executable model beside them. The Java sequencer is tested line for line against that model, so the code that runs follows the protocol that was proved.</p>
+        <span class="meta-line">in vexelray-knowledge-engine</span>
+      </article>
     </div>
   </div>
 </section>
