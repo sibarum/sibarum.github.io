@@ -179,15 +179,16 @@
   .shot img { width: 100%; height: 100%; object-fit: contain; }
   .shot[hidden] { display: none; }
 
-  /* terminal (COTT) */
-  .term { background: #050806; padding: 18px 20px 20px; font: 0.86rem/1.62 var(--mono); color: #cfe9dc; overflow-x: auto; white-space: pre; }
-  .term .p { color: var(--cott); font-weight: 700; }
-  .term .v { color: #ffffff; font-weight: 700; }
-  .term .r { color: #6f8f80; }
-  .term .q { color: #3c5a4c; }
-  .term .cur { display: inline-block; width: 0.6em; height: 1.1em; vertical-align: -0.2em; background: var(--cott); animation: blink 1.1s steps(1) infinite; }
-  @keyframes blink { 50% { opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) { .term .cur { animation: none; } }
+  /* the map of cott-lean (COTT) */
+  .cmap svg { display: block; width: 100%; height: auto; background: #050806; }
+  .cmap .box { fill: #0b1510; stroke: #1d3a2d; stroke-width: 1.2; }
+  .cmap .spec { fill: #08241a; stroke: var(--cott); stroke-width: 1.4; }
+  .cmap .lbl { font: 700 13px var(--sans); fill: var(--text); }
+  .cmap .sub { font: 500 10.5px var(--mono); fill: #7fa595; }
+  .cmap .wire { fill: none; stroke: var(--cott); stroke-width: 1.4; stroke-opacity: 0.35; }
+  .cmap .pulse { fill: none; stroke: var(--cott); stroke-width: 2; stroke-dasharray: 2 14; stroke-linecap: round; animation: flow 1.6s linear infinite; }
+  .cmap .elbl { font: 700 10px var(--mono); fill: var(--cott); letter-spacing: 0.06em; }
+  @media (prefers-reduced-motion: reduce) { .cmap .pulse { animation: none; } }
   .readings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border-top: 1px solid var(--line); }
   .readings div { background: var(--panel); padding: 12px 14px; }
   .readings code { display: block; font-size: 0.9rem; color: var(--text); }
@@ -392,7 +393,7 @@
   <div class="wrap">
     <ol>
       <li style="--c:var(--pontif)"><a href="#pontif"><img src="img/portfolio/pontif.svg" alt=""><span class="k">01</span><b>Pontif</b><span>A language whose declared types are claims the compiler proves.</span></a></li>
-      <li style="--c:var(--cott)"><a href="#cott"><img src="img/portfolio/cott.svg" alt=""><span class="k">02</span><b>COTT</b><span>Traction: numbers as unreduced pairs, proved in Lean 4.</span></a></li>
+      <li style="--c:var(--cott)"><a href="#cott"><img src="img/portfolio/cott.svg" alt=""><span class="k">02</span><b>COTT</b><span>Exact arithmetic on unreduced pairs, proved in Lean 4.</span></a></li>
       <li style="--c:var(--vex)"><a href="#vexelray"><img src="img/logo.svg" alt=""><span class="k">03</span><b>VexelRay</b><span>Seven desktop applications drawn live on the GPU.</span></a></li>
       <li style="--c:var(--supir)"><a href="#supirvast"><img src="img/portfolio/supirvast.svg" alt=""><span class="k">04</span><b>SupirVast</b><span>One shader IR: SPIR-V on the GPU, Truffle on the CPU.</span></a></li>
       <li style="--c:var(--atch)"><a href="#atchung"><img src="img/portfolio/atchung-mark.svg" alt=""><span class="k">05</span><b>Atchung! ElektroQ!</b><span>An in-process bus, and typed messages across any wire.</span></a></li>
@@ -471,52 +472,67 @@
   <div class="wrap">
     <div class="phead reveal">
       <img class="mark" src="img/portfolio/cott.svg" alt="" width="64" height="64">
-      <div><span class="num">02 · COTT</span><span class="kind">Traction, a number model: a Lean 4 specification and the calculator that implements it</span></div>
+      <div><span class="num">02 · COTT</span><span class="kind">Exact arithmetic on unreduced pairs, formalized in Lean 4, from number theory to lattice gauge fields</span></div>
     </div>
     <div class="cols flip">
       <div class="prose reveal">
         <h2 id="cott-title" class="sr">COTT</h2>
-        <p class="pitch">A calculator that divides by zero, and <em>a proof that it may</em>.</p>
-        <p>In traction, a value is a pair <code>(p, q)</code> that is <strong>never reduced</strong>. <code>Q(1, 2)</code> and <code>Q(2, 4)</code> are different values, <code>q = 0</code> is allowed, and <code>0/0</code> is a value like any other. The same pair can be read as a complex number, a difference, a sum, a ratio, a product or a logarithm. Each reading has its own arithmetic, and moving between them is always an explicit conversion.</p>
-        <p>The ratio is an angle. <code>p/q = tan(arg(q + ip))</code> is proved for every pair, so a zero denominator is a direction rather than an error: <code>Q(1, 0)</code> points straight up, at 90°, and the calculator reads its ratio as <code>ω</code>.</p>
-        <p>Because nothing is divided away, nothing is lost. An inverse returns to 1 with its norm kept as a residue, failing exactly where the product loses information, and <code>x − x</code> remembers what cancelled.</p>
+        <p class="pitch">Nothing divided away, and <em>everything proved</em>.</p>
+        <p>COTT keeps a number as the pair of integers it came from, <code>T(p,&nbsp;q)</code>, and <strong>never cancels the common factor</strong>: <code>T(1, 2)</code> and <code>T(2, 4)</code> are different values. What ordinary arithmetic divides away (a determinant, a norm, the residue of a cancellation) stays in the coordinates, where it can be reasoned about.</p>
+        <p>On that one carrier, cott-lean proves that a single product gives every quadratic ring over ℤ with no quotient, that each inverse returns to 1 scaled by its norm and fails exactly where information is lost, and which of those products are Clifford algebras.</p>
+        <p>The same discipline then goes where exact integer arithmetic is rarely taken: spinors and Lorentz covariance, lattice gauge fields with an overlap index computed exactly in 4D, a quantum circuit simulator proved against the full state vector, and Bell correlations. <a href="#proofs">Mathematics and formal proof</a>, below, has the results.</p>
         <ul class="points">
-          <li><b>cott-lean is the specification.</b> Every theorem holds for every pair, none is checked on a sample, and CI checks that every declaration uses only Lean's standard axioms.</li>
-          <li><b>cott-engine implements it, and cites it.</b> Every operation names the Lean definition it implements, and every test names the theorem it states. A citation to a renamed or missing declaration fails the build.</li>
-          <li><b>Classical where it is classical.</b> The pages say which parts are textbook (ℤ[i], wheels, Möbius maps) and which are new: one unreduced carrier for all of them.</li>
-          <li><b>On your desktop.</b> VexelRay's Calculator is a window onto cott-engine.</li>
+          <li><b>Proved for every case.</b> 3,400+ theorems across four Lean 4 libraries, none checked on a sample. CI checks that every declaration uses only Lean's standard axioms.</li>
+          <li><b>Trusted kernel, untrusted search.</b> Large computations are found outside Lean by lattice-exact and checked inside it, so only the kernel's check has to be right.</li>
+          <li><b>Classical where it is classical.</b> The pages say which parts are textbook (ℤ[i], wheels, Möbius maps, the physics) and which are new: one unreduced carrier for all of them.</li>
+          <li><b>It began as a calculator.</b> cott-engine divides by zero and gives <code>0/0</code> a value. It implements the specification and cites each declaration by name, and a stale citation fails its build. VexelRay's Calculator is a window onto it.</li>
         </ul>
         <ul class="meta" aria-label="Facts">
-          <li>Lean 4 · Java</li><li>143 commits</li><li>proved in CI daily</li><li>Apache-2.0 · CC BY 4.0</li>
+          <li>Lean 4 · Java</li><li>3,400+ theorems</li><li>143 commits</li><li>Apache-2.0 · CC BY 4.0</li>
         </ul>
         <div class="links">
           <a class="btn primary" href="cott.html">Everything about COTT</a>
           <a class="btn" href="https://github.com/sibarum/cott-lean">cott-lean, the proofs</a>
           <a class="btn" href="https://github.com/sibarum/cott-engine">cott-engine, the calculator</a>
-          <a class="btn" href="#proofs">Where the proofs have gone since</a>
+          <a class="btn" href="#proofs">The results</a>
         </div>
       </div>
 
       <div class="stack reveal">
-        <div class="frame">
-          <div class="bar"><i></i><i></i><i></i><span>cott-engine</span></div>
-<div class="term" role="img" aria-label="A cott-engine session: 1/2 plus (4 + 3i) gives C(3, Q(9, 2)), read as 9/2 + 3i; Q(1, 0) is a value whose ratio is omega; P(2, 3) + P(1, 5) gives a nested pair worth 11."><span class="p">&gt;</span> 1/2 + (4 + 3i)
-<span class="v">= C(3, Q(9, 2))</span>
-<span class="r">    rung       exact
-    value      9/2 + 3i      <span class="q">(quotient)</span>
-    norm       117/4         <span class="q">(up to invariant)</span>
-    cott-lean  Nested/Point: C of Q</span>
-<span class="p">&gt;</span> Q(1, 0)
-<span class="v">= Q(1, 0)</span>
-<span class="r">    ratio      ω             <span class="q">(quotient)</span>
-    classical  undefined     <span class="q">(quotient)</span>
-    angle      90°           <span class="q">(up to error)</span>
-    cott-lean  T/Unquotiented and T/PairAlgebras</span>
-<span class="p">&gt;</span> P(2, 3) + P(1, 5)
-<span class="v">= S(P(2, 3), P(1, 5))</span>
-<span class="r">    value      11            <span class="q">(quotient)</span>
-    cott-lean  no file covers this nesting</span>
-<span class="p">&gt;</span> <span class="cur"></span></div>
+        <div class="frame cmap">
+          <div class="bar"><i></i><i></i><i></i><span>cott-lean · how the libraries fit</span></div>
+          <svg viewBox="0 0 520 352" role="img" aria-labelledby="cmap-title">
+            <title id="cmap-title">The map of cott-lean. Three experiments, AlgebraicPhysics with 1,146 theorems, CliffordMachine with 458 and BellCorrelations with 63, build on the specification, CottLean, with 1,737. CliffordMachine's kernels run on the GPU in SupirVast. lattice-exact supplies certificates that Lean's kernel checks for AlgebraicPhysics, and cott-engine, the calculator, cites CottLean by name.</title>
+            <text class="elbl" x="260" y="22" text-anchor="middle">GPU KERNELS IN SUPIRVAST</text>
+            <path class="wire" d="M260 28 V44"/>
+            <rect class="box" x="20" y="44" width="150" height="64" rx="10"/>
+            <text class="lbl" x="34" y="71">AlgebraicPhysics</text>
+            <text class="sub" x="34" y="92">1,146 theorems</text>
+            <rect class="box" x="185" y="44" width="150" height="64" rx="10"/>
+            <text class="lbl" x="199" y="71">CliffordMachine</text>
+            <text class="sub" x="199" y="92">458 theorems</text>
+            <rect class="box" x="350" y="44" width="150" height="64" rx="10"/>
+            <text class="lbl" x="364" y="71">BellCorrelations</text>
+            <text class="sub" x="364" y="92">63 theorems</text>
+            <path class="wire" d="M95 108 V164 M260 108 V164 M425 108 V164"/>
+            <path class="pulse" d="M95 164 V108 M260 164 V108 M425 164 V108"/>
+            <text class="sub" x="268" y="140">built on</text>
+            <rect class="spec" x="20" y="164" width="480" height="72" rx="12"/>
+            <text class="lbl" x="36" y="193">CottLean · the specification</text>
+            <text class="sub" x="36" y="216">1,737 theorems · every quadratic ring on one carrier</text>
+            <rect class="box" x="20" y="282" width="230" height="56" rx="10"/>
+            <text class="lbl" x="34" y="306">lattice-exact</text>
+            <text class="sub" x="34" y="325">finds the index certificates</text>
+            <rect class="box" x="270" y="282" width="230" height="56" rx="10"/>
+            <text class="lbl" x="284" y="306">cott-engine</text>
+            <text class="sub" x="284" y="325">the calculator</text>
+            <path class="wire" d="M20 310 H8 V76 H20"/>
+            <path class="pulse" d="M20 310 H8 V76 H20"/>
+            <path class="wire" d="M385 282 V236"/>
+            <path class="pulse" d="M385 282 V236"/>
+            <text class="elbl" x="393" y="264">CITES BY NAME</text>
+            <text class="elbl" x="34" y="264">CERTIFICATES, KERNEL-CHECKED</text>
+          </svg>
           <div class="readings" aria-label="Readings of one pair">
             <div><code>C(p,q)</code><span>q + ip, complex</span></div>
             <div><code>D(p,q)</code><span>q − p, difference</span></div>
@@ -526,7 +542,7 @@
             <div><code>L(p,q)</code><span>log scale and turn</span></div>
           </div>
         </div>
-        <p class="caption">Lines from the cott-engine README, trimmed. Every answer says which cott-lean file covers it, or that none does.</p>
+        <p class="caption">How cott-lean's libraries fit, with theorem counts from 2026-12-17. Below the map, the six readings of one pair, each with an arithmetic of its own.</p>
       </div>
     </div>
   </div>
