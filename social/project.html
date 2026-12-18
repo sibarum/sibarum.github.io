@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>sibarum project card</title>
+<!-- The source of img/portfolio/og-<project>.png, the picture a shared link to a project's landing page shows.
+     Pick the project with the query string: project.html?p=pontif (or cott, vex, supir, atch).
+     Render each at 1200x630 (see README.md) after its words or numbers change. -->
+<style>
+  :root {
+    --bg: #06070a; --panel: #0f1218; --line: #1c212c; --line-2: #2a3140;
+    --text: #eef1f6; --muted: #9aa3b5; --dim: #5e6778;
+    --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", "SF Mono", Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); -webkit-font-smoothing: antialiased; position: relative; }
+  body::before { content: ""; position: absolute; inset: 0; background: var(--motif); -webkit-mask-image: radial-gradient(ellipse at 80% 40%, #000 15%, transparent 70%); mask-image: radial-gradient(ellipse at 80% 40%, #000 15%, transparent 70%); }
+  body::after { content: ""; position: absolute; right: -200px; top: -300px; width: 1000px; height: 900px; background: radial-gradient(closest-side, var(--glow), transparent 70%); }
+  .card { position: relative; z-index: 1; height: 100%; padding: 70px 72px; display: flex; flex-direction: column; }
+  .head { display: flex; align-items: center; gap: 22px; }
+  .head img { width: 84px; height: 84px; border-radius: 18px; }
+  .num { display: block; font: 700 18px var(--mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--c); }
+  .kind { display: block; font-size: 22px; color: var(--muted); margin-top: 4px; }
+  h1 { font-size: 92px; line-height: 0.98; letter-spacing: -0.045em; font-weight: 850; margin: 44px 0 0; max-width: 15ch; }
+  h1 em { font-style: normal; color: var(--c); }
+  .vex h1 em { background: linear-gradient(100deg, #3ee0ff, #2563eb 55%, #8b5cf6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: end; }
+  .meta { display: flex; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .meta li { font: 600 17px var(--mono); color: var(--muted); border: 1px solid var(--line-2); border-radius: 999px; padding: 7px 16px; background: rgba(15,18,24,0.7); }
+  .site { font: 600 18px var(--mono); color: var(--dim); letter-spacing: 0.04em; }
+  .site b { color: var(--c); font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="head">
+    <img id="mark" alt="">
+    <div><span class="num" id="num"></span><span class="kind" id="kind"></span></div>
+  </div>
+  <h1 id="title"></h1>
+  <div class="foot">
+    <ul class="meta" id="meta"></ul>
+    <span class="site">sibarum.github.io/<b id="page"></b></span>
+  </div>
+</div>
+<script>
+  // The words come from each landing page's hero; keep them in step with it.
+  var P = {
+    pontif: { c: "#ffb547", glow: "rgba(255,181,71,0.22)", mark: "../img/portfolio/pontif.svg", num: "01 · Pontif", kind: "A programming language on GraalVM Truffle",
+      title: "Types that are <em>claims the compiler proves.</em>", meta: ["Java 25 · Truffle", "no SMT solver", "700+ commits"], page: "pontif.html",
+      motif: "repeating-linear-gradient(180deg, transparent 0 33px, rgba(255,181,71,0.06) 33px 34px)" },
+    cott: { c: "#3ee6a0", glow: "rgba(62,230,160,0.18)", mark: "../img/portfolio/cott.svg", num: "02 · COTT", kind: "Traction: a Lean 4 specification and its calculator",
+      title: "Divide by zero, <em>and prove you may.</em>", meta: ["Lean 4 · Java", "3,400+ theorems", "0 sorry"], page: "cott.html",
+      motif: "linear-gradient(rgba(62,230,160,0.07) 1px, transparent 1px) 0 0 / 36px 36px, linear-gradient(90deg, rgba(62,230,160,0.07) 1px, transparent 1px) 0 0 / 36px 36px" },
+    vex: { c: "#3ee0ff", glow: "rgba(62,224,255,0.16)", mark: "../img/logo.svg", num: "03 · VexelRay", kind: "Engine, GUI, framework and applications, for Windows and Linux",
+      title: "A desktop, <em>drawn live on the GPU.</em>", meta: ["Vulkan · Native Image", "25-repo stack", "3,400+ commits"], page: "vexelray-stack.html",
+      motif: "repeating-radial-gradient(circle at 82% 40%, transparent 0 40px, rgba(62,224,255,0.08) 40px 41px, transparent 41px 82px, rgba(139,92,246,0.08) 82px 83px)" },
+    supir: { c: "#ff6a3d", glow: "rgba(255,106,61,0.18)", mark: "../img/portfolio/supirvast.svg", num: "04 · SupirVast", kind: "A shader and compute IR for Java and GraalVM",
+      title: "Write a kernel once. <em>Run it on both.</em>", meta: ["SPIR-V · Truffle", "GPU = CPU, asserted", "113 commits"], page: "supirvast.html",
+      motif: "repeating-linear-gradient(135deg, transparent 0 16px, rgba(255,106,61,0.07) 16px 17px)" },
+    atch: { c: "#2fd3ff", glow: "rgba(47,211,255,0.16)", mark: "../img/portfolio/atchung-mark.svg", num: "05 · Atchung! ElektroQ!", kind: "Transport-agnostic message passing for the JVM",
+      title: "Something happened, <em>here or across the wire.</em>", meta: ["in process · TCP · UDS", "no reflection", "102 commits"], page: "atchung.html",
+      motif: "radial-gradient(circle, rgba(47,211,255,0.2) 1.5px, transparent 2px) 0 0 / 30px 30px" }
+  };
+  var key = new URLSearchParams(location.search).get("p") || "pontif", p = P[key];
+  var s = document.documentElement.style;
+  s.setProperty("--c", p.c); s.setProperty("--glow", p.glow); s.setProperty("--motif", p.motif);
+  document.body.className = key;
+  document.getElementById("mark").src = p.mark;
+  document.getElementById("num").textContent = p.num;
+  document.getElementById("kind").textContent = p.kind;
+  document.getElementById("title").innerHTML = p.title;
+  document.getElementById("page").textContent = p.page;
+  document.getElementById("meta").innerHTML = p.meta.map(function (m) { return "<li>" + m + "</li>"; }).join("");
+</script>
+</body>
+</html>
