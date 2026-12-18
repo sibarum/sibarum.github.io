@@ -630,12 +630,13 @@ ok C:\work\after.png 132904 bytes</pre>
         <p>Its test suite lowers the same program both ways, runs one on real hardware and the other on the JVM, and asserts the results are identical. So a shader's logic can be unit-tested with ordinary assertions, with no GPU, driver or capture tool, and then the identical IR ships to the GPU.</p>
         <ul class="points">
           <li><b>Generated from the spec.</b> Every SPIR-V opcode, enum and operand comes from Khronos's machine-readable grammar, not a hand transcription.</li>
-          <li><b>Real GPU features.</b> Structured control flow, atomics, workgroup memory and barriers, and subgroup reductions, scans, shuffles and votes, all on both backends.</li>
+          <li><b>Real GPU features.</b> Integers from 8 to 64 bits, structured control flow, atomics, workgroup memory and barriers, and subgroup reductions, scans, shuffles and votes, all on both backends.</li>
+          <li><b>Exact arithmetic.</b> Big integers and decimals inside a kernel, widened only where a number needs it, and checked against <code>BigInteger</code> and <code>BigDecimal</code>.</li>
           <li><b>Tooling included.</b> <code>spirv-val</code>, <code>spirv-opt</code>, <code>spirv-cross</code> and friends are fetched from a pinned Vulkan SDK and bundled.</li>
           <li><b>Under everything.</b> VexelRay's shaders are compiled to SPIR-V through it at build time, and Pontif's <code>on Gpu</code> kernels lower through it.</li>
         </ul>
         <ul class="meta" aria-label="Facts">
-          <li>Java 25 · GraalVM Truffle · SPIR-V</li><li>experimental</li><li>113 commits</li><li>Apache-2.0 · CC BY 4.0</li>
+          <li>Java 25 · GraalVM Truffle · SPIR-V</li><li>experimental</li><li>130 commits</li><li>Apache-2.0 · CC BY 4.0</li>
         </ul>
         <div class="links">
           <a class="btn primary" href="supirvast.html">Everything about SupirVast</a>

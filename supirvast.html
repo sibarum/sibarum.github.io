@@ -53,7 +53,7 @@
       <h1 id="title">Write a kernel once. <em>Run it on both.</em></h1>
       <p class="lead">SupirVast describes GPU programs as a typed, structured IR called <code>core</code>, and lowers it two ways: to <strong>validated SPIR-V</strong> for any Vulkan GPU, and to an <strong>executable Truffle AST</strong> that GraalVM JIT-compiles on the CPU. Its tests run the same program both ways and assert the results are identical.</p>
       <ul class="meta" aria-label="Facts">
-        <li>Java 25 · GraalVM Truffle · SPIR-V</li><li>experimental</li><li>113 commits</li><li>Apache-2.0 · CC BY 4.0</li>
+        <li>Java 25 · GraalVM Truffle · SPIR-V</li><li>experimental</li><li>130 commits</li><li>Apache-2.0 · CC BY 4.0</li>
       </ul>
       <div class="links">
         <a class="btn primary" href="https://github.com/sibarum/supirvast">SupirVast on GitHub</a>
@@ -92,9 +92,10 @@
   <div class="wrap">
     <ol>
       <li><a href="#start"><span class="k">01</span><b>Start here</b><span class="d">The README and the textual form</span></a></li>
-      <li><a href="#modules"><span class="k">02</span><b>Modules</b><span class="d">IR, backends, tools, previewer</span></a></li>
-      <li><a href="#design"><span class="k">03</span><b>Design documents</b><span class="d">Exact arithmetic, shadelets, the TODO</span></a></li>
-      <li><a href="#users"><span class="k">04</span><b>Who uses it</b><span class="d">VexelRay, Pontif, the Clifford machine</span></a></li>
+      <li><a href="#kernels"><span class="k">02</span><b>What a kernel can be</b><span class="d">Numbers, control flow, graphics, exact arithmetic</span></a></li>
+      <li><a href="#modules"><span class="k">03</span><b>Modules</b><span class="d">IR, backends, tools, previewer</span></a></li>
+      <li><a href="#design"><span class="k">04</span><b>Design documents</b><span class="d">Exact arithmetic, shadelets, the TODO</span></a></li>
+      <li><a href="#users"><span class="k">05</span><b>Who uses it</b><span class="d">VexelRay, Pontif, the Clifford machine</span></a></li>
     </ol>
   </div>
 </nav>
@@ -129,7 +130,53 @@
   </div>
 </section>
 
-<section class="band alt" id="modules" aria-labelledby="modules-title">
+<section class="band alt" id="kernels" aria-labelledby="kernels-title">
+  <div class="wrap">
+    <span class="eyebrow">What a kernel can be</span>
+    <h2 id="kernels-title">Far more than a vector add, <em>and every step checked on both.</em></h2>
+    <p class="intro">Each feature below landed with a differential test: the same kernel run on the CPU and on a real GPU, the results compared with each other and, where Java has one, with a reference such as <code>long</code>, <code>BigInteger</code> or <code>BigDecimal</code>.</p>
+    <div class="grid three">
+      <article class="card">
+        <span class="tag">Numbers</span>
+        <h3><a href="https://github.com/sibarum/supirvast/blob/develop/TODO.md">Every width, signed or not</a></h3>
+        <p>Integers of 8, 16, 32 and 64 bits, signed and unsigned, wrapping the same way on both. <code>f32</code> rounded as the GPU rounds it, bit for bit, and <code>f64</code>. Vectors, matrices, conversions and bitcasts. Signed modulo of negative numbers, and shifts by the full width or more, give the same answer on both.</p>
+        <span class="path">TODO.md · Relax 32-bit-only</span>
+      </article>
+      <article class="card">
+        <span class="tag">Operators</span>
+        <h3><a href="https://github.com/sibarum/supirvast/blob/develop/supir/README.md">Carries, high words and bits</a></h3>
+        <p>Beyond arithmetic, bitwise and comparison: the high word of a product, add with carry and subtract with borrow (<code>mulhi addc subb</code>), finding and counting bits (<code>msb lsb bitcount</code>), and the GLSL.std.450 math library.</p>
+        <span class="path">supir/README.md</span>
+      </article>
+      <article class="card">
+        <span class="tag">Control flow</span>
+        <h3><a href="https://github.com/sibarum/supirvast/blob/develop/TODO.md">Structured, and merged where it pays</a></h3>
+        <p>Structured <code>if</code> and <code>while</code>, early returns, functions with parameters and calls, and <code>select</code>. A rewrite merges the two sides of a divergent <code>if</code> into one sequence, so what they share runs once.</p>
+        <span class="path">vastir.opt.BranchFusion</span>
+      </article>
+      <article class="card">
+        <span class="tag">Parallel work</span>
+        <h3><a href="https://github.com/sibarum/supirvast#what-it-does-today">Atomics, workgroups, subgroups</a></h3>
+        <p>Atomics on buffers and workgroup memory, barriers checked to sit in uniform control flow, and subgroup reductions, scans, shuffles and votes. A multi-pass program, such as the counting sort on the device, is data that <code>PassRunner</code> runs on either backend.</p>
+        <span class="path">README.md#what-it-does-today</span>
+      </article>
+      <article class="card">
+        <span class="tag">Graphics</span>
+        <h3><a href="https://github.com/sibarum/supirvast/blob/develop/vastir-preview/README.md">Vertex and fragment shaders</a></h3>
+        <p>Vertex attributes, varyings that can be flat, 2D and cube textures sampled at a chosen level of detail, matrices and push constants, and a fragment's own depth. Enough for VexelRay's canvas, ray-marched fractals and PBR.</p>
+        <span class="path">vastir-preview · vastir-pbr</span>
+      </article>
+      <article class="card">
+        <span class="tag">Exact arithmetic · new</span>
+        <h3><a href="https://github.com/sibarum/supirvast/blob/develop/docs/exact-arithmetic.md">Big integers and decimals on the GPU</a></h3>
+        <p>Integers of thousands of bits, one to a lane: multiply, divide, GCD, and exact sums across a subgroup. <code>TieredKernel</code> runs again, wider, only the numbers that outgrow a width. Decimals round as <code>BigDecimal</code> does, in all eight modes. A trial on lattice-exact built its largest certificate in about 0.3 s with the GPU, against 4.2 s on every CPU thread.</p>
+        <span class="path">vastir.exact · docs/exact-arithmetic.md</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="modules" aria-labelledby="modules-title">
   <div class="wrap">
     <span class="eyebrow">Modules</span>
     <h2 id="modules-title">Generated from the spec, <em>checked by the official tools.</em></h2>
@@ -139,7 +186,7 @@
         <span class="glyph">IR</span>
         <span class="tag">The IR and the GPU lowering</span>
         <h3><a href="https://github.com/sibarum/supirvast/tree/develop/vastir">vastir</a></h3>
-        <p>The <code>core</code> IR, the shared type system, and <code>CoreToSpirv</code> with the SPIR-V binary emitter. No GraalVM dependency.</p>
+        <p>The <code>core</code> IR, the shared type system, and <code>CoreToSpirv</code> with the SPIR-V binary emitter. <code>vastir.exact</code>, a layer above <code>core</code>, writes big integers and decimals into a kernel. No GraalVM dependency.</p>
         <span class="role">core → SPIR-V</span>
       </article>
       <article class="card repo">
@@ -181,7 +228,7 @@
   </div>
 </section>
 
-<section class="band" id="design" aria-labelledby="design-title">
+<section class="band alt" id="design" aria-labelledby="design-title">
   <div class="wrap">
     <span class="eyebrow">Design documents</span>
     <h2 id="design-title">Where it is going, <em>and what is left to settle.</em></h2>
@@ -189,7 +236,7 @@
       <div class="group">
         <h3>Designs <span>docs/</span></h3>
         <ul class="docs">
-          <li><a href="https://github.com/sibarum/supirvast/blob/develop/docs/exact-arithmetic.md"><b>Exact arithmetic: big integers and big decimals</b><code>exact-arithmetic.md</code><span>Integers of hundreds to millions of bits on the GPU. Design, with steps 1 to 6 of the plan built.</span></a></li>
+          <li><a href="https://github.com/sibarum/supirvast/blob/develop/docs/exact-arithmetic.md"><b>Exact arithmetic: big integers and big decimals</b><code>exact-arithmetic.md</code><span>Integers of hundreds to millions of bits, and decimals, on the GPU. Steps 1 to 6, 8 and 11 of the plan are built: the integers with division and subgroup sums, and decimals in every rounding mode. Measured against <code>BigInteger</code> and <code>BigDecimal</code>.</span></a></li>
           <li><a href="https://github.com/sibarum/supirvast/blob/develop/docs/shadelets.md"><b>Shadelets: an ubershader each application composes</b><code>shadelets.md</code><span>Splitting VexelRay's one fragment statement into parts an application chooses. Design, not built.</span></a></li>
           <li><a href="https://github.com/sibarum/supirvast/blob/develop/docs/shadelets-legacy.md"><b>Shadelets, the earlier draft</b><code>shadelets-legacy.md</code></a></li>
         </ul>
@@ -206,7 +253,7 @@
   </div>
 </section>
 
-<section class="band alt" id="users" aria-labelledby="users-title">
+<section class="band" id="users" aria-labelledby="users-title">
   <div class="wrap">
     <span class="eyebrow">Who uses it</span>
     <h2 id="users-title">Under everything <em>that touches a GPU.</em></h2>
