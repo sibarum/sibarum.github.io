@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intrabuf: codecs that reflect on nothing · sibarum</title>
+<meta name="description" content="Intrabuf: serialization for data that stays inside your own system. An annotation processor writes each Java record's codec as straight-line reads and writes, with a text form, compatibility you configure, and nanobuf, its one-line cousin for shells.">
+<meta property="og:title" content="Intrabuf: one promise, everything else configured">
+<meta property="og:description" content="Generated codecs with no reflection, an 8-byte header, a text form for people, and guarantees you opt into. And nanobuf, read and written in one line of shell.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sibarum.github.io/intrabuf.html">
+<meta property="og:image" content="https://sibarum.github.io/img/portfolio/og-intrabuf.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/portfolio/intrabuf.svg">
+<link rel="stylesheet" href="project.css">
+<!-- Its facts come from intrabuf's README and docs, and from intrabuf-nanobuf's and intrabuf-nanotemplate's READMEs, on develop. Check them there when they change. The hero's 63 bytes and the text payload are what intrabuf-example's WriteSamples writes for SensorReading and Customer. -->
+<style>
+  .split { display: grid; gap: 32px; align-items: start; }
+  .split > * { min-width: 0; }
+  @media (min-width: 1000px) { .split { grid-template-columns: 1fr 1.2fr; gap: 56px; } }
+  .prose { color: #c4cbd8; font-size: 1.04rem; max-width: 60ch; }
+  .prose p { margin: 0 0 16px; }
+  .prose strong { color: var(--text); font-weight: 600; }
+  .note { color: var(--dim); font-size: 0.84rem; margin: 10px 0 0; }
+  .frame.code { margin-top: 14px; }
+  .hexgrid { display: grid; grid-template-columns: repeat(16, 1fr); gap: 4px; padding: 18px 18px 8px; }
+  .hexgrid span { font: 700 clamp(0.62rem, 1.3vw, 0.8rem) var(--mono); text-align: center; padding: 6px 0; border-radius: 3px; background: rgba(255,255,255,0.03); color: var(--dim); }
+  .hexgrid .h { background: rgba(37,99,235,0.25); color: #bcd0ff; }
+  .hexgrid .n { background: rgba(182,242,60,0.2); color: var(--ibuf); }
+  .hexgrid .v { background: rgba(62,224,255,0.16); color: #3ee0ff; }
+  .hexgrid .f { background: rgba(139,92,246,0.22); color: #d4c4ff; }
+  .fields { list-style: none; margin: 0; padding: 6px 18px 16px; display: flex; flex-wrap: wrap; gap: 6px 16px; font: 600 0.74rem var(--mono); color: var(--muted); }
+  .fields i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .fields b { color: var(--text); font-weight: 700; }
+  .table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 8px; }
+  .table th, .table td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .table th { font: 700 0.7rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); }
+  .table td { color: var(--muted); }
+  .table td:first-child { color: var(--text); }
+  .table td.n { font-family: var(--mono); text-align: right; white-space: nowrap; }
+  .table th.n { text-align: right; }
+  .table td b { color: var(--c); }
+  .state { font: 700 0.7rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+  .state.yes { color: var(--c); }
+  .state.part { color: #3ee0ff; }
+  .state.plan { color: var(--dim); }
+  .scroll { overflow-x: auto; }
+  pre.out { margin: 0; padding: 18px 20px; overflow-x: auto; font-size: 0.8rem; line-height: 1.6; color: #c4cbd8; background: #080a0e; }
+  pre.out .c { color: var(--dim); }
+  pre.out .t { color: var(--c); }
+  .band .grid + .split { margin-top: 48px; }
+</style>
+</head>
+<body class="p-ibuf">
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="img/portfolio/sibarum.svg" alt="">sibarum</a>
+    <nav aria-label="Projects">
+      <a href="pontif.html">Pontif</a>
+      <a href="cott.html">COTT</a>
+      <a href="vexelray-stack.html">VexelRay</a>
+      <a href="supirvast.html">SupirVast</a>
+      <a href="atchung.html">Atchung!</a>
+      <a href="sdg.html">SDG</a>
+      <span class="here" aria-current="page">Intrabuf</span>
+      <a class="opt" href="https://github.com/sibarum">GitHub</a>
+      <a class="opt" href="https://x.com/DoozerDiffuser" rel="me">X</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" aria-labelledby="title">
+  <div class="wrap">
+    <div>
+      <div class="phead">
+        <img src="img/portfolio/intrabuf.svg" alt="" width="56" height="56">
+        <div><span class="num">From the workshop · Intrabuf</span><span class="kind">Serialization for data that stays inside your own system</span></div>
+      </div>
+      <h1 id="title">One promise. <em>The rest is configured.</em></h1>
+      <p class="lead">Annotate a Java record, and <strong>Intrabuf</strong>'s annotation processor writes its codec as <strong>straight-line reads and writes</strong>. Nothing reflects at runtime, so it works as it is under GraalVM native image. It promises one thing: <strong>the same version of the same schema, from the same build, reads what it wrote.</strong> Every other guarantee is one you ask for, and pay for in bytes or time.</p>
+      <ul class="meta" aria-label="Facts">
+        <li>Java · annotation processor</li><li>no reflection</li><li>8 B header</li><li>binary or text</li><li>Apache-2.0 · CC BY 4.0</li>
+      </ul>
+      <div class="links">
+        <a class="btn primary" href="https://github.com/sibarum/intrabuf">Intrabuf on GitHub</a>
+        <a class="btn" href="https://github.com/sibarum/intrabuf/blob/develop/docs/wire-format.md">Read the wire format</a>
+        <a class="btn" href="index.html#workshop">On the portfolio</a>
+      </div>
+    </div>
+
+    <figure class="frame">
+      <div class="bar"><i></i><i></i><i></i><span>reading.ib · 63 bytes</span></div>
+      <div class="hexgrid" role="img" aria-label="The 63 bytes of a SensorReading payload: a 12-byte header, a 1-byte bitset, a 16-byte UUID, a 9-byte instant, a 4-byte fixed int, an 8-byte double, and a list of three floats with its count.">
+          <span class="h" title="header">b1</span><span class="h" title="header">03</span><span class="h" title="header">a3</span><span class="h" title="header">b8</span><span class="h" title="header">6b</span><span class="h" title="header">b4</span><span class="h" title="header">01</span><span class="h" title="header">00</span><span class="h" title="header">68</span><span class="h" title="header">28</span><span class="h" title="header">d5</span><span class="h" title="header">23</span><span class="n" title="bitset (calibrated: present, true)">03</span><span class="f" title="device, a UUID">d1</span><span class="f" title="device, a UUID">11</span><span class="f" title="device, a UUID">c0</span>
+          <span class="f" title="device, a UUID">9d</span><span class="f" title="device, a UUID">40</span><span class="f" title="device, a UUID">48</span><span class="f" title="device, a UUID">44</span><span class="f" title="device, a UUID">7d</span><span class="f" title="device, a UUID">d2</span><span class="f" title="device, a UUID">fa</span><span class="f" title="device, a UUID">74</span><span class="f" title="device, a UUID">ce</span><span class="f" title="device, a UUID">fd</span><span class="f" title="device, a UUID">5f</span><span class="f" title="device, a UUID">45</span><span class="f" title="device, a UUID">b2</span><span class="v" title="at, seconds as a zigzag varint">80</span><span class="v" title="at, seconds as a zigzag varint">c5</span><span class="v" title="at, seconds as a zigzag varint">9c</span>
+          <span class="v" title="at, seconds as a zigzag varint">ac</span><span class="v" title="at, seconds as a zigzag varint">0d</span><span class="v" title="at, nanoseconds as a varint">80</span><span class="v" title="at, nanoseconds as a varint">e5</span><span class="v" title="at, nanoseconds as a varint">9a</span><span class="v" title="at, nanoseconds as a varint">77</span><span class="f" title="sequence, fixed32">ef</span><span class="f" title="sequence, fixed32">03</span><span class="f" title="sequence, fixed32">00</span><span class="f" title="sequence, fixed32">00</span><span class="f" title="celsius, float64">00</span><span class="f" title="celsius, float64">00</span><span class="f" title="celsius, float64">00</span><span class="f" title="celsius, float64">00</span><span class="f" title="celsius, float64">00</span><span class="f" title="celsius, float64">80</span>
+          <span class="f" title="celsius, float64">35</span><span class="f" title="celsius, float64">40</span><span class="v" title="samples, the count">03</span><span class="f" title="samples, three float32">33</span><span class="f" title="samples, three float32">33</span><span class="f" title="samples, three float32">ab</span><span class="f" title="samples, three float32">41</span><span class="f" title="samples, three float32">00</span><span class="f" title="samples, three float32">00</span><span class="f" title="samples, three float32">ac</span><span class="f" title="samples, three float32">41</span><span class="f" title="samples, three float32">cd</span><span class="f" title="samples, three float32">cc</span><span class="f" title="samples, three float32">ac</span><span class="f" title="samples, three float32">41</span>
+      </div>
+      <ul class="fields" aria-hidden="true">
+        <li><i style="background:#2563eb"></i><b>12</b> header</li>
+        <li><i style="background:#b6f23c"></i><b>1</b> bitset</li>
+        <li><i style="background:#8b5cf6"></i><b>16</b> device</li>
+        <li><i style="background:#3ee0ff"></i><b>9</b> at</li>
+        <li><i style="background:#8b5cf6"></i><b>4</b> sequence</li>
+        <li><i style="background:#8b5cf6"></i><b>8</b> celsius</li>
+        <li><i style="background:#3ee0ff"></i><b>1</b> + <b>12</b> samples</li>
+        <li><b>0</b> calibrated: it's a bit</li>
+      </ul>
+      <figcaption>A real payload, byte for byte: <code>SensorReading</code> from <code>intrabuf-example</code>, a STRICT schema from a snapshot build, as its generated codec writes it. No tags and no names: fields go by position.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<nav class="jump" aria-label="On this page">
+  <div class="wrap">
+    <ol>
+      <li><a href="#intra"><span class="k">01</span><b>Design: intra</b><span class="d">One promise, the rest declared</span></a></li>
+      <li><a href="#generated"><span class="k">02</span><b>What gets generated</b><span class="d">Straight-line codecs</span></a></li>
+      <li><a href="#versions"><span class="k">03</span><b>Versions</b><span class="d">Modes, promotions, endpoints</span></a></li>
+      <li><a href="#readable"><span class="k">04</span><b>Readable</b><span class="d">The text form and the CLI</span></a></li>
+      <li><a href="#nano"><span class="k">05</span><b>Nanobuf</b><span class="d">One line of shell</span></a></li>
+      <li><a href="#used"><span class="k">06</span><b>Where it's used</b><span class="d">Across the stack</span></a></li>
+      <li><a href="#docs"><span class="k">07</span><b>Documents</b><span class="d">Specs and proposals</span></a></li>
+    </ol>
+  </div>
+</nav>
+
+<section class="band" id="intra" aria-labelledby="intra-title">
+  <div class="wrap">
+    <span class="eyebrow">Design: intra</span>
+    <h2 id="intra-title">Both ends are yours. <em>Ask for what you need.</em></h2>
+    <div class="split">
+      <div class="prose">
+        <p>Intrabuf carries data between the components of one system, written by the same people and built together. It isn't a format for strangers. The payloads are trusted, so whatever a reader checks, it checks to <strong>catch mistakes, not attacks</strong>.</p>
+        <p>It starts from strict equality, the way 2/4 and 1/2 are different until you choose to identify them. A payload is readable by exactly the schema version and build that wrote it, and nothing more is assumed. From there you <strong>declare invariants</strong>, and the rest follows: "older payloads stay readable" gives you BACKWARD, and "every blob arrives before the rows that use it" gives you a reader that builds each record the moment it arrives.</p>
+        <p>That is also what lets a schema <strong>trade checks for speed</strong>: when it says a fact will be on the wire, a reader may rely on it without looking. It is designed to be optimized beyond sanity.</p>
+      </div>
+      <div class="scroll">
+        <table class="table">
+          <thead><tr><th>Configured</th><th>What it buys</th><th>Today</th></tr></thead>
+          <tbody>
+            <tr><td>Compat mode</td><td>Newer readers of older payloads, and older readers of newer ones</td><td><span class="state yes">yes</span></td></tr>
+            <tr><td>Snapshot builds</td><td>Drift caught while version numbers stand still</td><td><span class="state yes">yes</span></td></tr>
+            <tr><td>Promotions, endpoints</td><td>Older majors read through declared promotions; peers agree before sending</td><td><span class="state yes">yes</span></td></tr>
+            <tr><td>Your own header</td><td>Intrabuf's facts in your frame instead of in front of it</td><td><span class="state yes">yes</span></td></tr>
+            <tr><td>Binary or text</td><td>A person can read or write any message</td><td><span class="state yes">yes</span></td></tr>
+            <tr><td>Bundles</td><td>Many messages of planned kinds in one payload</td><td><span class="state part">as a text log</span></td></tr>
+            <tr><td>Collected bundles</td><td>A bundle whose members the build finds, so any library can add a kind</td><td><span class="state plan">proposed</span></td></tr>
+            <tr><td>Ordering profiles</td><td>A receiver that stream-parses gets rows in the order it needs</td><td><span class="state plan">planned</span></td></tr>
+            <tr><td>Hints</td><td>Lengths and counts out of band, advisory or relied on</td><td><span class="state plan">planned</span></td></tr>
+            <tr><td>Shared blobs, size caps</td><td>One blob for many rows; bounded memory</td><td><span class="state plan">planned</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="generated" aria-labelledby="generated-title">
+  <div class="wrap">
+    <span class="eyebrow">What gets generated</span>
+    <h2 id="generated-title">A record in, <em>a codec out.</em></h2>
+    <div class="split">
+      <div>
+        <p class="prose">For <code>com.acme.Customer</code> the processor writes <code>CustomerIntrabuf</code>: a singleton <code>CODEC</code>, <code>toBytes</code> and <code>fromBytes</code>, <code>toText</code> and <code>fromText</code>, and the schema's facts as compile-time constants. Each body method is one local per field, a bitset built from constant masks, then one reader or writer call per value. A decode whose header matches the codec's byte for byte <strong>skips the compatibility checks entirely</strong>.</p>
+        <figure class="frame code">
+          <div class="bar"><i></i><i></i><i></i><span>Customer.java</span></div>
+<pre class="code"><span class="t">@IntrabufMessage</span>(name = <span class="s">"example.Customer"</span>, minor = <span class="n">2</span>, compat = <span class="t">Compat</span>.BACKWARD)
+<span class="k">public record</span> <span class="t">Customer</span>(
+        <span class="k">long</span> id,
+        <span class="t">@Field</span>(nonNull = <span class="k">true</span>) <span class="t">String</span> name,
+        <span class="t">String</span> email,
+        <span class="k">boolean</span> active,
+        <span class="t">Address</span> home,
+        <span class="t">@Field</span>(nonNull = <span class="k">true</span>) <span class="t">List</span>&lt;<span class="t">String</span>&gt; tags,
+        <span class="t">@Field</span>(since = <span class="n">1</span>) <span class="t">Optional</span>&lt;<span class="t">String</span>&gt; nickname,
+        <span class="t">@Field</span>(since = <span class="n">2</span>, nonNull = <span class="k">true</span>) <span class="t">Map</span>&lt;<span class="t">String</span>, <span class="t">Integer</span>&gt; loyaltyPoints) {
+}
+
+<span class="k">byte</span>[] payload = <span class="t">CustomerIntrabuf</span>.<span class="f">toBytes</span>(customer);
+<span class="t">Customer</span> back  = <span class="t">CustomerIntrabuf</span>.<span class="f">fromBytes</span>(payload);</pre>
+        </figure>
+      </div>
+      <div>
+        <h3 style="margin:0 0 6px;font-size:1.2rem">Small, because nothing is spelled out</h3>
+        <p class="prose" style="font-size:0.96rem">Fields are positional, so a payload carries no tags and no field names. Integers are zigzag varints unless a field asks to be fixed. Nulls and booleans share one bitset, so a <code>Boolean</code> costs a bit or two and no bytes. The annotations have CLASS retention: a record compiled in another module can be nested and its schema read from the jar, but they are never loaded at runtime.</p>
+        <div class="scroll">
+          <table class="table">
+            <thead><tr><th>Message</th><th class="n">Size</th><th class="n">Encode</th><th class="n">Decode</th></tr></thead>
+            <tbody>
+              <tr><td><code>SensorReading</code></td><td class="n">63 B</td><td class="n"><b>~14 ns</b></td><td class="n"><b>~12 ns</b></td></tr>
+              <tr><td><code>Customer</code></td><td class="n">116 B</td><td class="n">~64 ns</td><td class="n">~86 ns</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">On a warm JVM, from a quick loop rather than JMH, so read them as orders of magnitude. From the repository's README.</p>
+        <h3 style="margin:28px 0 6px;font-size:1.2rem">Types</h3>
+        <p class="prose" style="font-size:0.96rem">Primitives and their boxes, <code>String</code>, <code>byte[]</code>, <code>UUID</code>, <code>Instant</code>, enums, other messages (recursion allowed), <code>List</code>, <code>Set</code> and <code>Map</code> of any of those, nested freely, and <code>Optional</code> as a field's outermost type. Records only, for now: no sealed interfaces yet.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="versions" aria-labelledby="versions-title">
+  <div class="wrap">
+    <span class="eyebrow">Versions</span>
+    <h2 id="versions-title">A version is a type. <em>A promotion says how to get there.</em></h2>
+    <p class="intro">Every payload starts with a header: magic and wire version, flags, schema id, major, minor, and a structural fingerprint where one is needed. A reader decides from the header alone whether it can decode the body, and a refusal says why.</p>
+    <div class="grid four">
+      <article class="card start">
+        <span class="step">12 B</span>
+        <span class="tag">The default</span>
+        <h3>STRICT</h3>
+        <p>Minor and fingerprint must both match. Smallest and fastest. If someone changes a STRICT schema and forgets to bump its version, the fingerprint catches it.</p>
+        <span class="path">FINGERPRINT_MISMATCH</span>
+      </article>
+      <article class="card start">
+        <span class="step">8 B</span>
+        <span class="tag">Older payloads</span>
+        <h3>BACKWARD</h3>
+        <p>Newer readers decode older payloads, and fields the writer predates get defaults. Add a field at the end with <code>since</code> and bump the minor.</p>
+        <span class="path">NEWER_MINOR</span>
+      </article>
+      <article class="card start">
+        <span class="step">8 B</span>
+        <span class="tag">Both ways</span>
+        <h3>FULL</h3>
+        <p>BACKWARD, and older readers also decode newer payloads, skipping the fields they don't know. A message may hold only messages at least as tolerant as itself.</p>
+        <span class="path">checked at compile time</span>
+      </article>
+      <article class="card start">
+        <span class="step">12 B</span>
+        <span class="tag">Dev builds</span>
+        <h3>Snapshot</h3>
+        <p>A dev build's version numbers stand still while its schemas move. So a snapshot always writes the fingerprint, and a structure that differs is refused whatever its versions say.</p>
+        <span class="path">SNAPSHOT_DRIFT</span>
+      </article>
+    </div>
+
+    <div class="split">
+      <div>
+        <h3 style="margin:0 0 6px;font-size:1.2rem">Across a major, by promotion</h3>
+        <p class="prose" style="font-size:0.96rem">Removing, reordering or retyping a field is a major bump. A newer major reads older ones only through promotions you declare: keep the old major's last release as a record under another name, and give the new one a <code>@Promote</code> method from it. Promotions chain, one way and one step at a time, and the processor checks the chain at compile time. Like Julia's <code>promote_rule</code>, it is a rule the program states, never one the runtime guesses.</p>
+        <figure class="frame code">
+          <div class="bar"><i></i><i></i><i></i><span>Customer.java, major 2</span></div>
+<pre class="code"><span class="t">@IntrabufMessage</span>(name = <span class="s">"example.Customer"</span>, major = <span class="n">2</span>, minor = <span class="n">1</span>,
+        compat = <span class="t">Compat</span>.BACKWARD, oldest = <span class="s">"1.0"</span>)
+<span class="k">public record</span> <span class="t">Customer</span>(<span class="k">long</span> id, <span class="t">String</span> first, <span class="t">String</span> last,
+        <span class="t">@Field</span>(since = <span class="n">1</span>, nonNull = <span class="k">true</span>) <span class="t">String</span> display) {
+
+    <span class="t">@Promote</span>
+    <span class="k">static</span> <span class="t">Customer</span> <span class="f">from</span>(<span class="t">CustomerV1</span> old) {
+        <span class="t">String</span>[] n = old.<span class="f">name</span>().<span class="f">split</span>(<span class="s">" "</span>, <span class="n">2</span>);
+        <span class="k">return</span> <span class="t">CustomerIntrabuf</span>.<span class="f">at2_0</span>(old.<span class="f">id</span>(), n[<span class="n">0</span>], n[<span class="n">1</span>]);
+    }
+}</pre>
+        </figure>
+      </div>
+      <div>
+        <h3 style="margin:0 0 6px;font-size:1.2rem">Endpoints: agree before sending</h3>
+        <p class="prose" style="font-size:0.96rem">An endpoint declares what goes each way between two components. The peers exchange what their builds read and write, and <code>Agreement.of</code>, a pure function of the two, gives both the same verdict for every schema in both directions. A mismatch fails on both sides with one table of what is missing: a promotion, a deploy of the reader first, a version to reach.</p>
+        <figure class="frame code">
+          <div class="bar"><i></i><i></i><i></i><span>Orders.java</span></div>
+<pre class="code"><span class="t">@IntrabufEndpoint</span>(name = <span class="s">"app.Orders"</span>, oldestPeer = <span class="s">"1.4.0"</span>,
+        requests = {<span class="t">PlaceOrder</span>.<span class="k">class</span>, <span class="t">CancelOrder</span>.<span class="k">class</span>},
+        responses = <span class="t">OrderPlaced</span>.<span class="k">class</span>, optional = <span class="t">CancelOrder</span>.<span class="k">class</span>)
+<span class="k">interface</span> <span class="t">Orders</span> { }
+
+<span class="f">send</span>(<span class="t">Hello</span>.<span class="f">encode</span>(<span class="t">OrdersIntrabuf</span>.<span class="f">client</span>()));
+<span class="t">Agreement</span> a = <span class="t">Agreement</span>.<span class="f">of</span>(<span class="t">OrdersIntrabuf</span>.<span class="f">client</span>(),
+        <span class="t">Hello</span>.<span class="f">decode</span>(<span class="f">receive</span>())).<span class="f">require</span>();</pre>
+        </figure>
+        <p class="note">With <code>oldestPeer</code> and the module's frozen history, the build runs the same agreement against every release since, and fails if this one couldn't talk to it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="readable" aria-labelledby="readable-title">
+  <div class="wrap">
+    <span class="eyebrow">Readable</span>
+    <h2 id="readable-title">Every message, <em>also for people.</em></h2>
+    <div class="split">
+      <div>
+        <p class="prose">Every codec writes and reads a second format, meant for people. <code>fromBytes</code> tells the two apart by their first bytes, so a peer can send any one message as text, to debug a conversation or because someone wrote it by hand, and the receiver needs <strong>no switch, flag or second code path</strong>.</p>
+        <p class="prose">The first line carries the binary header's facts, and the same compatibility checks run on them. Then each message type is a CSV table, nested ones referred to by number. Column names are checked against the schema, and every row must be referred to exactly once, so a hand-edited payload fails with the line and the column at fault.</p>
+        <figure class="frame code">
+          <div class="bar"><i></i><i></i><i></i><span>customer.txt</span></div>
+<pre class="out"><span class="c">#intrabuf 1 example.Customer 1.2 BACKWARD id=0x313ffe3a fp=0xe95fde79 snapshot</span>
+<span class="t">id,name,email,active,favoriteColor,home,tags,nickname,loyaltyPoints</span>
+42,Ada Lovelace,ada@example.com,true,GREEN,&amp;1,[vip,early-adopter],Ada,{2025=1200}
+
+<span class="c">#message example.Address 1.1</span>
+<span class="t">&amp;,street,city,postcode,unit</span>
+&amp;1,12 St James's Square,London,SW1Y 4JH,</pre>
+        </figure>
+      </div>
+      <div>
+        <h3 style="margin:0 0 6px;font-size:1.2rem">The inspector</h3>
+        <p class="prose" style="font-size:0.96rem">Every build writes a manifest of the schemas it can write, deterministic so it can be committed and diffed. <code>intrabuf</code>, a native executable, reads payloads against any number of manifests and picks the version each was written with.</p>
+        <figure class="frame code">
+          <div class="bar"><i></i><i></i><i></i><span>intrabuf decode</span></div>
+<pre class="out"><span class="t">$ intrabuf decode -m app.jar customer.ib</span>
+<span class="c"># example.Customer v1.2 BACKWARD from a SNAPSHOT build, fingerprint 0xe95fde79; 116 bytes (header 12)
+# decoded with sibarum.intrabuf.example.Customer v1.2 from build 0.1.0-SNAPSHOT (fingerprint matches)</span>
+example.Customer @minor 2 {
+  id: 42
+  name: "Ada Lovelace"
+  email: "ada@example.com"
+  active: true
+  favoriteColor: GREEN
+  home: example.Address @minor 1 { … }
+  tags: ["vip", "early-adopter"]
+  nickname: "Ada"
+  loyaltyPoints: {"2025" =&gt; 1200}
+}</pre>
+        </figure>
+        <p class="note"><code>decode</code>, <code>text</code>, <code>header</code>, <code>schemas</code>, <code>schema</code> and <code>freeze</code>, as a tree or as JSON. The decoder behind it is in the runtime, and the tests hold it to agreeing with the generated codecs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="nano" aria-labelledby="nano-title">
+  <div class="wrap">
+    <span class="eyebrow">Nanobuf and nanotemplate</span>
+    <h2 id="nano-title">Where there are no libraries, <em>one line of shell.</em></h2>
+    <div class="split">
+      <div class="prose">
+        <p><strong>Nanobuf</strong> is intrabuf's cut-down sibling for scripts: flat rows, fields split on one control byte and records on another, with no quoting, no escaping and no nesting. There is nothing to parse, so <strong>a reader or a writer fits on one line</strong> of the shell you already have.</p>
+        <p>The price is two edge cases, left in on purpose. A value can't hold the two separators or NUL, and the writers refuse one rather than write a file that would be misread. And line-ending conversion may change a line break inside a value, but never how the file parses.</p>
+        <p><strong>Nanotemplate</strong> does the same for the files scripts write out: a template that names its own escape character and delimiters, filled in by one line. Every line is run in its real shell and held to a reference implementation.</p>
+        <div class="links" style="margin-top:22px"><a class="btn primary" href="nanobuf-golf.html">Nanobuf, golfed in eight languages</a></div>
+      </div>
+      <div>
+        <div class="scroll">
+          <table class="table">
+            <thead><tr><th>Line</th><th>Shell</th><th class="n">Bytes</th></tr></thead>
+            <tbody>
+              <tr><td><code>read.sh</code></td><td>POSIX <code>sh</code>, via awk</td><td class="n"><b>271</b></td></tr>
+              <tr><td><code>write.sh</code></td><td>POSIX <code>sh</code></td><td class="n"><b>193</b></td></tr>
+              <tr><td><code>read.bash</code></td><td>Bash 3.2 and later</td><td class="n"><b>294</b></td></tr>
+              <tr><td><code>write.bash</code></td><td>Bash 3.2 and later, Zsh</td><td class="n"><b>176</b></td></tr>
+              <tr><td><code>read.zsh</code></td><td>Zsh</td><td class="n"><b>305</b></td></tr>
+              <tr><td><code>read.ps1</code></td><td>PowerShell 5.1 and 7</td><td class="n"><b>367</b></td></tr>
+              <tr><td><code>write.ps1</code></td><td>PowerShell 5.1 and 7</td><td class="n"><b>326</b></td></tr>
+              <tr><td><code>fill.sh</code></td><td>Nanotemplate: POSIX <code>sh</code>, Zsh</td><td class="n">739</td></tr>
+              <tr><td><code>fill.bash</code></td><td>Nanotemplate: Bash 3.2 and later</td><td class="n">585</td></tr>
+              <tr><td><code>fill.ps1</code></td><td>Nanotemplate: PowerShell 5.1 and 7</td><td class="n">665</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">From <a href="https://github.com/sibarum/intrabuf/tree/develop/intrabuf-nanobuf" style="color:var(--muted)">intrabuf-nanobuf</a> and <a href="https://github.com/sibarum/intrabuf/tree/develop/intrabuf-nanotemplate" style="color:var(--muted)">intrabuf-nanotemplate</a>. The Zsh lines are not yet tested in Zsh: there is none on the development host.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="used" aria-labelledby="used-title">
+  <div class="wrap">
+    <span class="eyebrow">Where it's used</span>
+    <h2 id="used-title">The VexelRay stack <em>talks in it.</em></h2>
+    <p class="intro">Intrabuf is part of the <a href="vexelray-stack.html">VexelRay stack</a>. It is how the stack's parts talk to each other, and how they write their own files.</p>
+    <div class="grid three">
+      <article class="card repo">
+        <span class="glyph"><img src="img/logo.svg" alt=""></span>
+        <span class="tag">Programs</span>
+        <h3><a href="https://github.com/sibarum/vexelray-runtime">vexelray-runtime</a></h3>
+        <p>How a VexelRay program is put together and talks to other programs. Its messages are intrabuf records, so the same type travels over a link with no DTO layer.</p>
+        <span class="role">links between programs</span>
+      </article>
+      <article class="card repo">
+        <span class="glyph"><img src="img/logo.svg" alt=""></span>
+        <span class="tag">Assets</span>
+        <h3><a href="https://github.com/sibarum/vexelray-codec">vexelray-codec</a></h3>
+        <p>The stack's own asset file, <code>.vxa</code>: meshes, volumes, textures and distance fields in one intrabuf payload. Every schema is FULL, so files outlive the build that wrote them, both ways.</p>
+        <span class="role">.vxa, binary or text</span>
+      </article>
+      <article class="card repo">
+        <span class="glyph"><img src="img/portfolio/sdg.svg" alt=""></span>
+        <span class="tag">Drawings</span>
+        <h3><a href="sdg.html">SDG</a></h3>
+        <p>A compiled drawing, <code>.sdgb</code>, is one intrabuf payload, for an application to load what it built or shipped. Every message in it is FULL.</p>
+        <span class="role">.sdgb</span>
+      </article>
+      <article class="card repo">
+        <span class="glyph"><img src="img/inspector.png" alt=""></span>
+        <span class="tag">Tooling</span>
+        <h3><a href="https://github.com/sibarum/vexelray-gui">The Inspector's link</a></h3>
+        <p>A running window's recorder rows, loop snapshots and read-only queries, as typed intrabuf records over an <a href="atchung.html">elektro-Q</a> conduit.</p>
+        <span class="role">vexelray-gui-inspector-link</span>
+      </article>
+      <article class="card repo">
+        <span class="glyph"><img src="img/maistro.png" alt=""></span>
+        <span class="tag">An application</span>
+        <h3><a href="https://github.com/sibarum/vexelray-maistro">Maistro</a></h3>
+        <p>What the host and its clients say to each other: commands down, events up, and what a host asks a running window.</p>
+        <span class="role">wire/</span>
+      </article>
+      <article class="card repo">
+        <span class="glyph">⌗</span>
+        <span class="tag">A database</span>
+        <h3><a href="https://github.com/sibarum/vexelray-knowledge-engine">Knowledge Engine</a></h3>
+        <p>Its frame header is an intrabuf header, and its protocol messages are to be intrabuf records, each schema change checked for compatibility like one.</p>
+        <span class="role">knowledge-wire</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="docs" aria-labelledby="docs-title">
+  <div class="wrap">
+    <span class="eyebrow">Documents</span>
+    <h2 id="docs-title">The formats, <em>and what comes next.</em></h2>
+    <div class="groups">
+      <div class="group">
+        <h3>Specified <span>intrabuf/docs/</span></h3>
+        <ul class="docs">
+          <li><a href="https://github.com/sibarum/intrabuf#readme"><b>Intrabuf</b><code>README.md</code><span>The design, setup, the header's checks, evolving a schema, what gets generated, the CLI, the text format and bundles.</span></a></li>
+          <li><a href="https://github.com/sibarum/intrabuf/blob/develop/docs/wire-format.md"><b>Wire format, version 1</b><code>docs/wire-format.md</code><span>The header, the bitset, every type's encoding, nested messages, fingerprints and the compatibility decision.</span></a></li>
+          <li><a href="https://github.com/sibarum/intrabuf/blob/develop/docs/text-format.md"><b>Text format, version 1</b><code>docs/text-format.md</code><span>The facts line, tables, cells, strings, application headers and logs.</span></a></li>
+          <li><a href="https://github.com/sibarum/intrabuf/blob/develop/docs/promotion.md"><b>Promotions and endpoints</b><code>docs/promotion.md</code><span>Versions as types, promotions across a major, what the build knows of the past, and the handshake. Implemented.</span></a></li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>Proposed <span>intrabuf/docs/</span></h3>
+        <ul class="docs">
+          <li><a href="https://github.com/sibarum/intrabuf/blob/develop/docs/bundle-format.md"><b>Bundles</b><code>docs/bundle-format.md</code><span>Many messages in one payload. The text log is built; the binary body, ordering profiles, hints, blobs and archives are a design.</span></a></li>
+          <li><a href="https://github.com/sibarum/intrabuf/blob/develop/docs/nanobuf.md"><b>Nanobuf, version 1</b><code>docs/nanobuf.md</code><span>The format whose reader and writer fit on one line, what it trades for that, and its intrabuf schemas.</span></a></li>
+          <li><a href="https://github.com/sibarum/intrabuf/blob/develop/docs/nanotemplate.md"><b>Nanotemplate, version 1</b><code>docs/nanotemplate.md</code><span>A template format that names its own escape and delimiters, filled in by one line of shell.</span></a></li>
+          <li><a href="https://github.com/sibarum/intrabuf/blob/develop/docs/nanobuf-adoption.md"><b>Replacing JSON with nanobuf</b><code>docs/nanobuf-adoption.md</code><span>An analysis: every JSON file from preflight to a finished install, and the order to replace them in.</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="next" aria-label="Other projects">
+  <div class="wrap">
+    <a class="to" href="vexelray-stack.html" style="--to:var(--vex)"><img src="img/logo.svg" alt=""><span><small>Where it lives</small><b>The VexelRay stack</b></span></a>
+    <a class="to" href="atchung.html" style="--to:var(--atch)"><img src="img/portfolio/atchung-mark.svg" alt=""><span><small>What carries it</small><b>Atchung! ElektroQ!</b></span></a>
+    <a class="to" href="./" style="--to:var(--warm-1)"><img src="img/portfolio/sibarum.svg" alt=""><span><small>Back</small><b>All projects</b></span></a>
+  </div>
+</nav>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Designed by James · written with <a href="https://claude.com/claude-code">Claude Code</a> · code Apache-2.0, docs CC BY 4.0</span>
+    <nav aria-label="More">
+      <a href="./">All projects</a>
+      <a href="method.html">How it's made</a>
+      <a href="nanobuf-golf.html">Nanobuf golf</a>
+      <a href="https://github.com/sibarum">GitHub</a>
+      <a href="https://x.com/DoozerDiffuser" rel="me">@DoozerDiffuser on X</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="analytics.js" defer></script>
+</body>
+</html>

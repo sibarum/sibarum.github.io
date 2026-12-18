@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>sibarum project card</title>
 <!-- The source of img/portfolio/og-<project>.png, the picture a shared link to a project's landing page shows.
-     Pick the project with the query string: project.html?p=pontif (or cott, vex, supir, atch, sdg).
+     Pick the project with the query string: project.html?p=pontif (or cott, vex, supir, atch, sdg, ibuf).
      Render each at 1200x630 (see README.md) after its words or numbers change. -->
 <style>
   :root {
@@ -26,6 +26,7 @@
   h1 { font-size: 92px; line-height: 0.98; letter-spacing: -0.045em; font-weight: 850; margin: 44px 0 0; max-width: 15ch; }
   h1 em { font-style: normal; color: var(--c); }
   .sdg h1 em { background: linear-gradient(100deg, #ff7ab6, #9d7bff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .ibuf h1 em { background: linear-gradient(100deg, #b6f23c, #3ee0ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .vex h1 em { background: linear-gradient(100deg, #3ee0ff, #2563eb 55%, #8b5cf6); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: end; }
   .meta { display: flex; gap: 10px; margin: 0; padding: 0; list-style: none; }
@@ -66,7 +67,10 @@
       motif: "radial-gradient(circle, rgba(47,211,255,0.2) 1.5px, transparent 2px) 0 0 / 30px 30px" },
     sdg: { c: "#ff7ab6", glow: "rgba(255,122,182,0.18)", mark: "../img/portfolio/sdg.svg", num: "From the workshop · SDG", kind: "Signed distance graphics: a drawing format and its readers",
       title: "One file, <em>every size.</em>", meta: ["SDG 1.3", "C11 · no dependencies", "45 of 45 bit-exact"], page: "sdg.html",
-      motif: "url(../img/portfolio/sdg-contours.svg) 280px -20px / 1200px 800px no-repeat" }
+      motif: "url(../img/portfolio/sdg-contours.svg) 280px -20px / 1200px 800px no-repeat" },
+    ibuf: { c: "#b6f23c", glow: "rgba(182,242,60,0.14)", mark: "../img/portfolio/intrabuf.svg", num: "From the workshop · Intrabuf", kind: "Serialization for data that stays inside your own system",
+      title: "One promise. <em>The rest is configured.</em>", meta: ["Java · no reflection", "8 B header", "binary or text"], page: "intrabuf.html",
+      motif: "url(../img/portfolio/intrabuf-bytes.svg) 200px -60px / 1200px 800px no-repeat" }
   };
   var key = new URLSearchParams(location.search).get("p") || "pontif", p = P[key];
   var s = document.documentElement.style;

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+<!-- Behind intrabuf.html's hero: the 116 bytes of the example Customer payload, as intrabuf-example writes it, eight to a row. -->
+<g font-family="ui-monospace, Cascadia Code, Consolas, monospace" font-size="20" letter-spacing="2" fill="#b6f23c">
+  <text x="640" y="150" fill-opacity="0.100">b1 07 3a fe 3f 31 01 02</text>
+  <text x="640" y="184" fill-opacity="0.096">79 de 5f e9 1f 54 0c 41</text>
+  <text x="640" y="218" fill-opacity="0.092">64 61 20 4c 6f 76 65 6c</text>
+  <text x="640" y="252" fill-opacity="0.088">61 63 65 0f 61 64 61 40</text>
+  <text x="640" y="286" fill-opacity="0.084">65 78 61 6d 70 6c 65 2e</text>
+  <text x="640" y="320" fill-opacity="0.080">63 6f 6d 01 01 27 01 01</text>
+  <text x="640" y="354" fill-opacity="0.076">14 31 32 20 53 74 20 4a</text>
+  <text x="640" y="388" fill-opacity="0.072">61 6d 65 73 27 73 20 53</text>
+  <text x="640" y="422" fill-opacity="0.068">71 75 61 72 65 06 4c 6f</text>
+  <text x="640" y="456" fill-opacity="0.064">6e 64 6f 6e 08 53 57 31</text>
+  <text x="640" y="490" fill-opacity="0.060">59 20 34 4a 48 02 03 76</text>
+  <text x="640" y="524" fill-opacity="0.056">69 70 0d 65 61 72 6c 79</text>
+  <text x="640" y="558" fill-opacity="0.052">2d 61 64 6f 70 74 65 72</text>
+  <text x="640" y="592" fill-opacity="0.048">03 41 64 61 01 04 32 30</text>
+  <text x="640" y="626" fill-opacity="0.044">32 35 e0 12</text>
+</g>
+</svg>
