@@ -1,10 +1,10 @@
-/* The project landing pages: pontif.html, cott.html, vexelray-stack.html, supirvast.html, atchung.html.
+/* The project landing pages: pontif.html, cott.html, vexelray-stack.html, supirvast.html, atchung.html, and sdg.html.
    The same palette, header, type and cards as the portfolio (index.html); each page's body class
-   (p-pontif, p-cott, p-vex, p-supir, p-atch) sets its accent and the motif behind its hero. */
+   (p-pontif, p-cott, p-vex, p-supir, p-atch, p-sdg) sets its accent and the motif behind its hero. */
 :root {
   --bg: #06070a; --bg-2: #0a0c11; --panel: #0f1218; --panel-2: #141821; --line: #1c212c; --line-2: #2a3140;
   --text: #eef1f6; --muted: #9aa3b5; --dim: #5e6778; --warm-1: #ffb38a; --warm-2: #e8794f;
-  --pontif: #ffb547; --cott: #3ee6a0; --vex: #3ee0ff; --vex-2: #8b5cf6; --supir: #ff6a3d; --atch: #2fd3ff;
+  --pontif: #ffb547; --cott: #3ee6a0; --vex: #3ee0ff; --vex-2: #8b5cf6; --supir: #ff6a3d; --atch: #2fd3ff; --sdg: #ff7ab6;
   --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", "SF Mono", Consolas, monospace;
   --sans: system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
   color-scheme: dark;
@@ -26,6 +26,7 @@ code, pre { font-family: var(--mono); font-variant-ligatures: none; font-feature
 .p-vex    { --c: var(--vex);    --c-2: var(--vex-2); --glow: rgba(62,224,255,0.14); --ink: #04121a; }
 .p-supir  { --c: var(--supir);  --c-2: #ffd2b8; --glow: rgba(255,106,61,0.15); --ink: #1a0802; }
 .p-atch   { --c: var(--atch);   --c-2: #ffffff; --glow: rgba(47,211,255,0.14); --ink: #02121a; }
+.p-sdg    { --c: var(--sdg);    --c-2: #9d7bff; --glow: rgba(255,122,182,0.14); --ink: #1a0610; }
 
 /* ---------- header, as on the portfolio ---------- */
 .top { position: sticky; top: 0; z-index: 20; background: rgba(6, 7, 10, 0.78); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); border-bottom: 1px solid var(--line); }
@@ -183,6 +184,14 @@ footer a:hover { color: var(--text); }
   -webkit-mask-image: radial-gradient(ellipse at 75% 40%, #000 15%, transparent 70%); mask-image: radial-gradient(ellipse at 75% 40%, #000 15%, transparent 70%); }
 .p-atch h1 em { text-shadow: 0 0 28px rgba(47,211,255,0.45); }
 .p-atch .docs a::before { border-radius: 50%; box-shadow: 0 0 8px var(--c); opacity: 0.8; }
+
+
+/* SDG: the contours of one shape's distance field */
+.p-sdg .hero::before { background: url("img/portfolio/sdg-contours.svg") calc(50% + 260px) 50% / 1200px 800px no-repeat;
+  -webkit-mask-image: radial-gradient(ellipse at 75% 45%, #000 20%, transparent 72%); mask-image: radial-gradient(ellipse at 75% 45%, #000 20%, transparent 72%); }
+.p-sdg h1 em { background: linear-gradient(100deg, var(--sdg), var(--c-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.p-sdg .docs a::before { border-radius: 2px; background: none; border: 1.5px solid var(--c); box-shadow: 0 0 0 2px rgba(255,122,182,0.15); width: 7px; height: 7px; }
+.p-sdg .card.start { border-image: linear-gradient(90deg, var(--sdg), var(--c-2)) 1; border-top-width: 3px; border-radius: 0; }
 
 @keyframes flow { to { stroke-dashoffset: -28; } }
 .flow { animation: flow 1.6s linear infinite; }

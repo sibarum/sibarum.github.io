@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+<!-- Behind sdg.html's hero: the contours of one rounded square's distance field, 30 units apart. -->
+<g fill="none" stroke="#ff7ab6" stroke-width="1">
+  <rect x="840" y="260" width="120" height="120" rx="28" stroke-opacity="0.160"/>
+  <rect x="810" y="230" width="180" height="180" rx="58" stroke-opacity="0.152"/>
+  <rect x="780" y="200" width="240" height="240" rx="88" stroke-opacity="0.144"/>
+  <rect x="750" y="170" width="300" height="300" rx="118" stroke-opacity="0.136"/>
+  <rect x="720" y="140" width="360" height="360" rx="148" stroke-opacity="0.128"/>
+  <rect x="690" y="110" width="420" height="420" rx="178" stroke-opacity="0.120"/>
+  <rect x="660" y="80" width="480" height="480" rx="208" stroke-opacity="0.112"/>
+  <rect x="630" y="50" width="540" height="540" rx="238" stroke-opacity="0.104"/>
+  <rect x="600" y="20" width="600" height="600" rx="268" stroke-opacity="0.096"/>
+  <rect x="570" y="-10" width="660" height="660" rx="298" stroke-opacity="0.088"/>
+  <rect x="540" y="-40" width="720" height="720" rx="328" stroke-opacity="0.080"/>
+  <rect x="510" y="-70" width="780" height="780" rx="358" stroke-opacity="0.072"/>
+  <rect x="480" y="-100" width="840" height="840" rx="388" stroke-opacity="0.064"/>
+  <rect x="450" y="-130" width="900" height="900" rx="418" stroke-opacity="0.056"/>
+  <rect x="420" y="-160" width="960" height="960" rx="448" stroke-opacity="0.048"/>
+  <rect x="390" y="-190" width="1020" height="1020" rx="478" stroke-opacity="0.040"/>
+  <rect x="360" y="-220" width="1080" height="1080" rx="508" stroke-opacity="0.032"/>
+</g>
+</svg>

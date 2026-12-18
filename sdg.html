@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SDG: signed distance graphics · sibarum</title>
+<meta name="description" content="SDG, signed distance graphics: full-colour art made of distance fields, so one file draws sharp at every size. The format, its C11 rasterizer and GPU shaders, the conformance set, and where VexelRay uses it.">
+<meta property="og:title" content="SDG: one file, every size">
+<meta property="og:description" content="What SVG is to paths, SDG is to distance fields. The format, its readers, the conformance set and the documents.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sibarum.github.io/sdg.html">
+<meta property="og:image" content="https://sibarum.github.io/img/portfolio/og-sdg.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/portfolio/sdg.svg">
+<link rel="stylesheet" href="project.css">
+<!-- Its facts come from sdg-signed-distance-graphics' README and docs, and from vexelray-fields' docs/sdg.md, sdg-groups.md and comparison.md, on develop. Check them there when they change. The pictures are copies of that repository's docs/images, drawn by its C rasterizer. -->
+<style>
+  .hero .frame img { width: 100%; background: #0c1018; }
+  .shot { margin: 0; }
+  .shot img { border-radius: 12px; border: 1px solid var(--line-2); width: 100%; }
+  .shot figcaption { font-size: 0.84rem; color: var(--dim); margin-top: 10px; }
+  .split { display: grid; gap: 32px; align-items: start; }
+  .split > * { min-width: 0; }
+  @media (min-width: 1000px) { .split { grid-template-columns: 1fr 1.35fr; gap: 56px; } }
+  .prose { color: #c4cbd8; font-size: 1.04rem; max-width: 60ch; }
+  .prose p { margin: 0 0 16px; }
+  .prose strong { color: var(--text); font-weight: 600; }
+  .band .grid + .shot, .band .shot + .grid, .band .split + .grid { margin-top: 36px; }
+  .forms { display: grid; gap: 14px; margin-top: 14px; }
+  @media (min-width: 720px) { .forms { grid-template-columns: 1fr 1fr; } }
+  .forms div { border: 1px dashed var(--line-2); border-radius: 12px; padding: 16px 20px; }
+  .forms b { font: 700 0.95rem var(--mono); color: var(--c); }
+  .forms span { display: block; color: var(--muted); font-size: 0.9rem; }
+  .speed { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 8px; }
+  .speed th, .speed td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+  .speed th:first-child, .speed td:first-child { text-align: left; white-space: normal; }
+  .speed th { font: 700 0.7rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); }
+  .speed td { font-family: var(--mono); color: var(--muted); }
+  .speed td:first-child { font-family: var(--sans); color: var(--text); }
+  .speed td b { color: var(--c); }
+  .scroll { overflow-x: auto; }
+  .note { color: var(--dim); font-size: 0.84rem; margin: 10px 0 0; }
+  .frame.code { margin-top: 14px; }
+</style>
+</head>
+<body class="p-sdg">
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="img/portfolio/sibarum.svg" alt="">sibarum</a>
+    <nav aria-label="Projects">
+      <a href="pontif.html">Pontif</a>
+      <a href="cott.html">COTT</a>
+      <a href="vexelray-stack.html">VexelRay</a>
+      <a href="supirvast.html">SupirVast</a>
+      <a href="atchung.html">Atchung!</a>
+      <a class="opt" href="https://github.com/sibarum">GitHub</a>
+      <a class="opt" href="https://x.com/DoozerDiffuser" rel="me">X</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" aria-labelledby="title">
+  <div class="wrap">
+    <div>
+      <div class="phead">
+        <img src="img/portfolio/sdg.svg" alt="" width="56" height="56">
+        <div><span class="num">From the workshop · SDG</span><span class="kind">Signed distance graphics: a drawing format and its readers</span></div>
+      </div>
+      <h1 id="title">One file, <em>every size.</em></h1>
+      <p class="lead"><strong>SDG</strong> is a drawing format for full-colour art made of distance fields: layers painted back to front, each a <strong>shape stored as a signed distance field</strong> and a paint. What SVG is to paths, SDG is to distance fields. One file draws sharp at any size, and the reader that draws it <strong>stays small</strong>.</p>
+      <ul class="meta" aria-label="Facts">
+        <li>SDG 1.3 · draft</li><li>C11 · no dependencies</li><li>45 of 45 bit-exact</li><li>5 shader targets</li><li>Apache-2.0 · CC BY 4.0</li>
+      </ul>
+      <div class="links">
+        <a class="btn primary" href="https://github.com/sibarum/sdg-signed-distance-graphics">SDG on GitHub</a>
+        <a class="btn" href="https://github.com/sibarum/vexelray-fields/blob/develop/docs/sdg.md">Read the spec</a>
+        <a class="btn" href="index.html#workshop">On the portfolio</a>
+      </div>
+    </div>
+
+    <figure class="frame">
+      <div class="bar"><i></i><i></i><i></i><span>vexelray-logo.sdgb · 9.7 kB</span></div>
+      <img src="img/portfolio/sdg-sizes.png" width="846" height="280" alt="The VexelRay mark, drawn from one SDG file at 16, 24, 32, 48, 64, 96, 128 and 192 pixels, sharp at each.">
+      <figcaption>One drawing, drawn by the C rasterizer at eight sizes from 16 to 192 pixels.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<nav class="jump" aria-label="On this page">
+  <div class="wrap">
+    <ol>
+      <li><a href="#sharp"><span class="k">01</span><b>Why it stays sharp</b><span class="d">Edges between the texels</span></a></li>
+      <li><a href="#format"><span class="k">02</span><b>The format</b><span class="d">Shapes, groups, text</span></a></li>
+      <li><a href="#readers"><span class="k">03</span><b>The readers</b><span class="d">C11, shaders, conformance</span></a></li>
+      <li><a href="#used"><span class="k">04</span><b>Where it's used</b><span class="d">Icons, Rasterware, the stack</span></a></li>
+      <li><a href="#docs"><span class="k">05</span><b>Documents</b><span class="d">The spec and its plans</span></a></li>
+    </ol>
+  </div>
+</nav>
+
+<section class="band" id="sharp" aria-labelledby="sharp-title">
+  <div class="wrap">
+    <span class="eyebrow">Why it stays sharp</span>
+    <h2 id="sharp-title">A picture runs out of pixels. <em>A field does not.</em></h2>
+    <div class="split">
+      <div class="prose">
+        <p>A picture made for one size has nothing more to give when it is shown larger. An SDG does: its distance fields say <strong>where every edge is between their texels</strong>, so a reader draws the edge where it falls, at whatever size it is asked for.</p>
+        <p>Where SVG puts its engineering into the reader (paths, strokes, flattening, coverage), SDG puts it into <strong>the format and the encoder</strong>: which field kind each layer gets, how many texels, what is traced and what is solid. The reader stays small and literal. Better files then draw better in every reader there is, with no change to any of them.</p>
+        <p>A layer's shape is an SDF, or an MSDF where it has sharp corners. On the GPU it is sampled once a pixel, with no tessellation and no path rasteriser, the way VexelRay already draws its glyphs.</p>
+      </div>
+      <figure class="shot">
+        <img src="img/portfolio/sdg-zoom.png" width="1636" height="610" loading="lazy" alt="A corner of the VexelRay mark magnified 16 times: a 64 pixel PNG scaled by nearest neighbour is blocky, scaled bilinearly it is blurred, and the SDG drawn at 512 pixels has clean edges.">
+        <figcaption>A corner of the mark, 16 times over: a 64 px PNG scaled two ways, and the SDG drawn at 512 px from the 9.7 kB file.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="format" aria-labelledby="format-title">
+  <div class="wrap">
+    <span class="eyebrow">The format</span>
+    <h2 id="format-title">Layers, back to front, <em>and nothing to compute.</em></h2>
+    <p class="intro">A drawing is a canvas and a list of layers. Every texel lives on RGBA8 pages, and each layer maps a rectangle of one page onto the canvas by an origin and a scale, so a small detailed part can be denser than the background behind it.</p>
+    <div class="grid three">
+      <article class="card start">
+        <span class="step">1.0</span>
+        <span class="tag">A shape</span>
+        <h3><a href="https://github.com/sibarum/vexelray-fields/blob/develop/docs/sdg.md#1-model">Stencil, paint, opacity</a></h3>
+        <p>The stencil is where the layer is: a signed distance field, its edge at zero, positive inside. The paint is one colour or a colour texture. A solid paint can name a theme role, and an application draws it in the theme's colour.</p>
+        <span class="path">sdg.md §1</span>
+      </article>
+      <article class="card start">
+        <span class="step">1.2</span>
+        <span class="tag">Groups</span>
+        <h3><a href="https://github.com/sibarum/vexelray-fields/blob/develop/docs/sdg-groups.md">Opacity, clip, mask</a></h3>
+        <p>A group's layers are drawn apart, then laid over the picture once, through an opacity, a clip, a luminance or alpha mask, or all three. Groups nest 16 deep. A 1.1 reader still draws the rest of a 1.2 file.</p>
+        <span class="path">sdg-groups.md</span>
+      </article>
+      <article class="card start">
+        <span class="step">1.3</span>
+        <span class="tag">Text</span>
+        <h3><a href="https://github.com/sibarum/sdg-signed-distance-graphics/blob/develop/docs/text-and-fonts.md">Fonts the drawing carries</a></h3>
+        <p>A drawing carries only the glyphs it sets, each an MSDF, with the face's license. The writer has done all the shaping and layout, so the reader only draws glyphs where the file says, and text draws alike in every reader.</p>
+        <span class="path">docs/text-and-fonts.md</span>
+      </article>
+    </div>
+    <figure class="shot" style="margin-top:36px">
+      <img src="img/portfolio/sdg-groups.png" width="1062" height="332" loading="lazy" alt="The four SDG 1.2 group cases: two squares under one 50% opacity, a square clipped to a circle, a luminance mask at half and quarter, and all three nested.">
+      <figcaption>The four group cases in the conformance set, drawn by the C rasterizer.</figcaption>
+    </figure>
+    <div class="forms" aria-label="The two forms of a drawing">
+      <div><b>.sdg</b><span>XML, as SVG is: to read, write by hand and exchange.</span></div>
+      <div><b>.sdgb</b><span>Compiled: one intrabuf payload, for an application to load what it built or shipped.</span></div>
+    </div>
+    <div class="grid three" style="margin-top:14px">
+      <article class="card">
+        <span class="tag">Making one</span>
+        <h3><a href="https://github.com/sibarum/vexelray-fields/blob/develop/docs/sdg.md#5-making-one-informative">From an SVG</a></h3>
+        <p>One layer per fill and per stroke, in the order SVG paints them. A nonzero fill's outline is read exactly into an MSDF; a gradient is baked into a sampled paint. <code>&lt;text&gt;</code> becomes text layers.</p>
+      </article>
+      <article class="card">
+        <span class="tag">Making one</span>
+        <h3><a href="https://github.com/sibarum/vexelray-fields/blob/develop/docs/sdg.md#5-making-one-informative">From a picture</a></h3>
+        <p>Tracing clusters the colours into regions and takes each antialiased pixel as a blend of the two regions round it, which puts each edge within a fraction of a pixel. Layers stack rather than tile, so no seam shows.</p>
+      </article>
+      <article class="card">
+        <span class="tag">Making one</span>
+        <h3><a href="https://github.com/sibarum/Pix/blob/develop/docs/sdg-editor.md">By hand, in Rasterware</a></h3>
+        <p>Rasterware's New menu makes an SDG from nothing and edits it, with a Layers panel. It also opens SDGs, traces a picture into one, and converts to PNG.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="readers" aria-labelledby="readers-title">
+  <div class="wrap">
+    <span class="eyebrow">The readers</span>
+    <h2 id="readers-title">Small enough to write again, <em>held to the same pixels.</em></h2>
+    <p class="intro">The reference reader is vexelray-fields' <code>SdgRender</code>, in Java. <a href="https://github.com/sibarum/sdg-signed-distance-graphics">sdg-signed-distance-graphics</a> holds readers in other languages, one a folder, and the conformance set every one of them must pass.</p>
+    <div class="grid three">
+      <article class="card repo">
+        <span class="glyph">C</span>
+        <span class="tag">CPU</span>
+        <h3><a href="https://github.com/sibarum/sdg-signed-distance-graphics/tree/develop/c">The C11 rasterizer</a></h3>
+        <p>About 1,700 lines with no dependencies. It reads a compiled drawing, PNG pages and all, and draws it by the spec's §2, groups and text included. A shared library adds a handle API for bindings.</p>
+        <span class="role">45 of 45 cases, worst difference 0</span>
+      </article>
+      <article class="card repo">
+        <span class="glyph"><img src="img/portfolio/supirvast.svg" alt=""></span>
+        <span class="tag">GPU</span>
+        <h3><a href="https://github.com/sibarum/sdg-signed-distance-graphics/tree/develop/shaders">The shaders</a></h3>
+        <p>Written once in <a href="supirvast.html">SupirVast</a>'s core IR and emitted as SPIR-V (validated), GLSL 450, GLSL ES 300, HLSL and Metal. Not yet run against the conformance set on a GPU, and no text layers yet.</p>
+        <span class="role">one source, five targets</span>
+      </article>
+      <article class="card repo">
+        <span class="glyph">=</span>
+        <span class="tag">The test</span>
+        <h3><a href="https://github.com/sibarum/sdg-signed-distance-graphics/tree/develop/conformance">The conformance set</a></h3>
+        <p>15 drawings (the suite's marks, groups, clips, masks, a traced picture, text), each drawn three ways: fitted square, fitted not square, and a corner magnified eight times, where filtering between texels shows.</p>
+        <span class="role">what the reference draws, byte for byte</span>
+      </article>
+    </div>
+
+    <div class="split" style="margin-top:56px">
+      <div>
+        <h3 style="margin:0 0 6px;font-size:1.2rem">From C, in a few lines</h3>
+        <p class="prose" style="font-size:0.96rem">Every rectangle and number in the file is checked when it is read, so a drawing never reads outside its pages. Straight RGBA8 comes out, top row first, on transparent.</p>
+        <figure class="frame code">
+          <div class="bar"><i></i><i></i><i></i><span>sdg.h</span></div>
+<pre class="code"><span class="k">#include</span> <span class="s">"sdg.h"</span>
+
+<span class="t">sdg_drawing</span> d;
+<span class="k">char</span> err[<span class="n">256</span>];
+<span class="k">if</span> (<span class="f">sdg_read</span>(bytes, length, &amp;d, err, <span class="k">sizeof</span> err) == <span class="n">0</span>) {
+    <span class="t">uint8_t</span> *rgba = <span class="f">malloc</span>(<span class="n">512</span> * <span class="n">512</span> * <span class="n">4</span>);
+    <span class="f">sdg_render_fit</span>(&amp;d, <span class="n">512</span>, <span class="n">512</span>, rgba);
+    <span class="c">/* ... */</span>
+    <span class="f">free</span>(rgba);
+    <span class="f">sdg_free</span>(&amp;d);
+}</pre>
+        </figure>
+      </div>
+      <div>
+        <h3 style="margin:0 0 6px;font-size:1.2rem">Fast without a tolerance</h3>
+        <p class="prose" style="font-size:0.96rem">The tuned renderer draws the literal one's pixels byte for byte. Each speed-up is one the arithmetic allows: texel taps worked out once a row and a column, 8 × 8 tiles wholly in or out of a shape skipped, and bands of rows on threads.</p>
+        <div class="scroll">
+          <table class="speed">
+            <thead><tr><th>Drawing, fitted</th><th>Literal, 1 thread</th><th>Tuned, 1 thread</th><th>Tuned, 20 threads</th></tr></thead>
+            <tbody>
+              <tr><td>MainFrame, 256 px</td><td>6.4 ms</td><td>1.2 ms</td><td>0.43 ms</td></tr>
+              <tr><td>MainFrame, 1024 px</td><td>103 ms</td><td>16 ms</td><td><b>1.8 ms</b></td></tr>
+              <tr><td>Background icon, 1024 px</td><td>129 ms</td><td>24 ms</td><td><b>3.2 ms</b></td></tr>
+              <tr><td>VexelRay logo, 1024 px</td><td>79 ms</td><td>12 ms</td><td><b>1.4 ms</b></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Medians on a 20-thread desktop, MSVC <code>/O2</code>, from the repository's README. <a href="https://github.com/sibarum/vexelray-fields/blob/develop/docs/comparison.md">SDG, SVG and rasters compared</a> sets them against SVG and PNG: size on disk, load, draw time and error.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="used" aria-labelledby="used-title">
+  <div class="wrap">
+    <span class="eyebrow">Where it's used</span>
+    <h2 id="used-title">Every icon in <em>VexelRay 0.2.</em></h2>
+    <p class="intro">SDG grew out of the VexelRay stack, which already drew its glyphs as distance fields. The 0.2 release draws its icons as SDG, in full colour and themed.</p>
+    <figure class="shot">
+      <img src="img/portfolio/sdg-marks.png" width="1088" height="188" loading="lazy" alt="Seven SDG drawings in a row: the VexelRay mark, a terminal icon, two audio icons, two landscape pictures and a pink file icon.">
+      <figcaption>The suite's marks, a badge and a traced picture, drawn by the C rasterizer.</figcaption>
+    </figure>
+    <div class="grid four" style="margin-top:36px">
+      <article class="card repo">
+        <span class="glyph"><img src="img/logo.svg" alt=""></span>
+        <span class="tag">The toolkit</span>
+        <h3><a href="vexelray-stack.html">VexelRay GUI</a></h3>
+        <p>Icons drawn as SDG on the GPU, a solid paint that names a theme role taking the theme's colour.</p>
+        <span class="role">icons, themed</span>
+      </article>
+      <article class="card repo">
+        <span class="glyph"><img src="img/pix.png" alt=""></span>
+        <span class="tag">An application</span>
+        <h3><a href="https://github.com/sibarum/Pix">Rasterware</a></h3>
+        <p>Draws SDG drawings, traces a picture into one, edits them with a Layers panel, and converts to PNG, SDG or video.</p>
+        <span class="role">view · trace · edit</span>
+      </article>
+      <article class="card repo">
+        <span class="glyph">∂</span>
+        <span class="tag">The reference</span>
+        <h3><a href="https://github.com/sibarum/vexelray-fields">vexelray-fields</a></h3>
+        <p>The spec, <code>SdgRender</code>, <code>SvgToSdg</code> and <code>Trace</code>, beside the SDF, MSDF, MTSDF and vexel fields it compares them with.</p>
+        <span class="role">spec · encoder · reference</span>
+      </article>
+      <article class="card repo">
+        <span class="glyph"><img src="img/portfolio/supirvast.svg" alt=""></span>
+        <span class="tag">The shaders' source</span>
+        <h3><a href="supirvast.html">SupirVast</a></h3>
+        <p>The IR the shaders are written in once, then lowered to every GPU target the repository ships.</p>
+        <span class="role">one IR, five targets</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="docs" aria-labelledby="docs-title">
+  <div class="wrap">
+    <span class="eyebrow">Documents</span>
+    <h2 id="docs-title">The spec, <em>and where it goes next.</em></h2>
+    <div class="groups">
+      <div class="group">
+        <h3>The format <span>vexelray-fields/docs/</span></h3>
+        <ul class="docs">
+          <li><a href="https://github.com/sibarum/vexelray-fields/blob/develop/docs/sdg.md"><b>SDG: signed distance graphics</b><code>sdg.md</code><span>The spec, version 1.3, draft: the model, the drawing arithmetic, both file forms, making one, and a shader.</span></a></li>
+          <li><a href="https://github.com/sibarum/vexelray-fields/blob/develop/docs/sdg-groups.md"><b>SDG 1.2: groups</b><code>sdg-groups.md</code><span>Opacity, clips and masks: the five rulings and what was built, on the CPU and the GPU.</span></a></li>
+          <li><a href="https://github.com/sibarum/vexelray-fields/blob/develop/docs/comparison.md"><b>SDG, SVG and rasters compared</b><code>comparison.md</code><span>The same art in each form at 64, 256 and 1024 pixels: bytes, load, draw time and error against the truth.</span></a></li>
+          <li><a href="https://github.com/sibarum/vexelray-fields/blob/develop/docs/conversions.md"><b>Conversions</b><code>conversions.md</code><span>From any kind of field to any kind an effect wants, each conversion saying what it keeps. Built and benchmarked.</span></a></li>
+          <li><a href="https://github.com/sibarum/vexelray-fields/blob/develop/docs/field-painter.md"><b>Field Painter and SDG</b><code>field-painter.md</code><span>A painting program whose brush paints a field, and how it would reach SDG. A draft; nothing built.</span></a></li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>The readers <span>sdg-signed-distance-graphics/</span></h3>
+        <ul class="docs">
+          <li><a href="https://github.com/sibarum/sdg-signed-distance-graphics#readme"><b>SDG: signed distance graphics</b><code>README.md</code><span>What's here, a quick start, the conformance set, speed, and adding a language.</span></a></li>
+          <li><a href="https://github.com/sibarum/sdg-signed-distance-graphics/blob/develop/conformance/README.md"><b>The conformance set</b><code>conformance/README.md</code><span>What every rasterizer is held to, and how the set is made again from its art.</span></a></li>
+          <li><a href="https://github.com/sibarum/sdg-signed-distance-graphics/blob/develop/shaders/README.md"><b>SDG shaders</b><code>shaders/README.md</code><span>The layer and group shaders in every form, how to draw a drawing with them, and what each is passed.</span></a></li>
+          <li><a href="https://github.com/sibarum/sdg-signed-distance-graphics/blob/develop/docs/text-and-fonts.md"><b>Text and embedded fonts (1.3)</b><code>docs/text-and-fonts.md</code><span>Fonts in the file, glyphs placed by the writer, and what the encoder refuses for now.</span></a></li>
+          <li><a href="https://github.com/sibarum/sdg-signed-distance-graphics/blob/develop/docs/symbols.md"><b>Symbols, instances and variables</b><code>docs/symbols.md</code><span>A proposal: symbols stored once and placed many times, distance maps, and patterns. Nothing built.</span></a></li>
+        </ul>
+        <p class="note">And in Rasterware: <a href="https://github.com/sibarum/Pix/blob/develop/docs/sdg-editor.md" style="color:var(--muted)">New SDG: a distance field made by hand</a> (<code>Pix/docs/sdg-editor.md</code>).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="next" aria-label="Other projects">
+  <div class="wrap">
+    <a class="to" href="vexelray-stack.html" style="--to:var(--vex)"><img src="img/logo.svg" alt=""><span><small>Where it lives</small><b>The VexelRay stack</b></span></a>
+    <a class="to" href="./" style="--to:var(--warm-1)"><img src="img/portfolio/sibarum.svg" alt=""><span><small>Back</small><b>All projects</b></span></a>
+  </div>
+</nav>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Designed by James · written with <a href="https://claude.com/claude-code">Claude Code</a> · code Apache-2.0, docs CC BY 4.0</span>
+    <nav aria-label="More">
+      <a href="./">All projects</a>
+      <a href="method.html">How it's made</a>
+      <a href="https://github.com/sibarum">GitHub</a>
+      <a href="https://x.com/DoozerDiffuser" rel="me">@DoozerDiffuser on X</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="analytics.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="240" height="240"><title>SDG</title>
+<!-- A shape and its signed distance: the edge, a contour inside it, and contours outside at even steps. -->
+<defs>
+  <linearGradient id="sdg-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7ab6"/><stop offset="1" stop-color="#9d7bff"/></linearGradient>
+</defs>
+<rect width="120" height="120" rx="26" fill="#14091a"/>
+<g fill="none" stroke="#ff7ab6">
+  <rect x="12" y="12" width="96" height="96" rx="40" stroke-opacity="0.22" stroke-width="1.5"/>
+  <rect x="22" y="22" width="76" height="76" rx="30" stroke-opacity="0.42" stroke-width="1.5"/>
+</g>
+<rect x="32" y="32" width="56" height="56" rx="20" fill="url(#sdg-fill)"/>
+<rect x="42" y="42" width="36" height="36" rx="10" fill="none" stroke="#14091a" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="4 3"/>
+</svg>
