@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>COTT · sibarum</title>
-<meta name="description" content="COTT: traction, a number model of unreduced pairs, specified and proved in Lean 4 by cott-lean and implemented by cott-engine. The repositories, the documentation by topic, and the experiments.">
-<meta property="og:title" content="COTT: a calculator that divides by zero, and a proof that it may">
-<meta property="og:description" content="cott-lean, cott-engine and lattice-exact: the repositories, the documentation by topic, and the experiments.">
+<meta name="description" content="COTT: exact arithmetic on unreduced integer pairs, formalized in Lean 4. A specification of one number model, and experiments that carry it into spinors, lattice gauge theory, quantum circuits and Bell correlations, all machine-checked for every case.">
+<meta property="og:title" content="COTT: nothing divided away, everything proved">
+<meta property="og:description" content="3,400+ Lean 4 theorems over the integers: one carrier for every quadratic ring, an exact overlap index in a 4D gauge field, a quantum simulator proved against the state vector, and Bell correlations.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sibarum.github.io/cott.html">
 <meta property="og:image" content="https://sibarum.github.io/img/portfolio/og-cott.png">
@@ -15,7 +15,20 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/portfolio/cott.svg">
 <link rel="stylesheet" href="project.css">
-<!-- Its facts and its list of documents come from cott-lean's and cott-engine's READMEs, on develop. Theorem counts are the home page's, counted 2026-12-17 (see README.md). Check them there when they change. -->
+<!-- Its facts and its list of documents come from cott-lean's and cott-engine's READMEs, on develop, and only from what is pushed: a link here must open on GitHub. Theorem counts are the home page's, counted 2026-12-17 (see README.md). The Lean in the hero is copied from cott-lean with the proofs left out. FlatGravity and OrientationAlgebras were not yet pushed when this was written: give each a card under #results when it is. Check them there when they change. -->
+<style>
+  .p-cott .frame pre.code { font-size: 0.78rem; line-height: 1.55; }
+  .split { display: grid; gap: 14px; }
+  @media (min-width: 900px) { .split { grid-template-columns: 1fr 1fr; } }
+  .ledger { list-style: none; margin: 0; padding: 0; }
+  .ledger li { border-bottom: 1px solid var(--line); padding: 10px 2px; color: var(--muted); font-size: 0.92rem; }
+  .ledger li b { color: var(--text); font-weight: 650; }
+  .band .intro code, .ledger code { font-size: 0.86em; background: var(--panel-2); border: 1px solid var(--line); padding: 1px 6px; border-radius: 4px; color: var(--text); }
+  .split h3 { font: 700 0.76rem var(--mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; padding-bottom: 10px; border-bottom: 1px solid var(--line-2); }
+  .split h3.new { color: var(--c); }
+  .origin .frame { align-self: start; }
+  .origin .card p + p { margin-top: 12px; }
+</style>
 </head>
 <body class="p-cott">
 
@@ -43,48 +56,45 @@
     <div>
       <div class="phead">
         <img src="img/portfolio/cott.svg" alt="" width="56" height="56">
-        <div><span class="num">02 · COTT</span><span class="kind">Traction, a number model: a Lean 4 specification and the calculator that implements it</span></div>
+        <div><span class="num">02 · COTT</span><span class="kind">Exact arithmetic on unreduced pairs, formalized in Lean 4, from number theory to lattice gauge fields</span></div>
       </div>
-      <h1 id="title">Divide by zero, <em>and prove you may.</em></h1>
-      <p class="lead">In traction a value is a pair <code>(p, q)</code> that is <strong>never reduced</strong>, so <code>Q(1, 2)</code> and <code>Q(2, 4)</code> are different values and <code>0/0</code> is a value like any other. <strong>cott-lean</strong> is the specification, proved for every pair. <strong>cott-engine</strong> implements it and cites the declaration behind each operation.</p>
+      <h1 id="title">Nothing divided away. <em>Everything proved.</em></h1>
+      <p class="lead">COTT keeps a number as the <strong>pair of integers it came from</strong> and never cancels the common factor. What ordinary arithmetic divides away (a determinant, a norm, the residue of a cancellation) stays in the coordinates, where it can be reasoned about. <strong>cott-lean</strong> proves what that buys, for every case, and then carries the same discipline into spinors, lattice gauge theory, quantum circuits and Bell correlations, over the integers.</p>
       <ul class="meta" aria-label="Facts">
-        <li>Lean 4 · Java</li><li>3,400+ theorems</li><li>0 sorry, checked on every push</li><li>Apache-2.0 · CC BY 4.0</li>
+        <li>Lean 4 · Mathlib</li><li>3,400+ theorems</li><li>35,000+ lines</li><li>standard axioms only, checked on every push</li>
       </ul>
       <div class="links">
-        <a class="btn primary" href="https://github.com/sibarum/cott-lean">cott-lean, the proofs</a>
-        <a class="btn" href="https://github.com/sibarum/cott-engine">cott-engine, the calculator</a>
-        <a class="btn" href="index.html#cott">On the portfolio</a>
+        <a class="btn primary" href="https://github.com/sibarum/cott-lean">cott-lean on GitHub</a>
+        <a class="btn" href="#results">The results</a>
+        <a class="btn" href="https://github.com/sibarum/cott-lean/blob/develop/docs/not-covered.md">What isn't proved yet</a>
       </div>
     </div>
 
     <figure class="frame">
-      <div class="bar"><i></i><i></i><i></i><span>the ratio is an angle</span></div>
-      <svg viewBox="0 0 520 300" role="img" aria-labelledby="ray-title" style="background:#050806">
-        <title id="ray-title">Pairs drawn as rays from the origin, q across and p up. Q(1, 2) and Q(2, 4) lie on the same ray at different lengths: the same ratio, different values. Q(1, 0) points straight up at 90 degrees, and its ratio reads as omega.</title>
-        <g stroke="#14261d" stroke-width="1">
-          <path d="M120 10 V290 M200 10 V290 M280 10 V290 M360 10 V290 M440 10 V290 M40 250 H510 M40 170 H510 M40 90 H510 M40 10 H510"/>
-        </g>
-        <path d="M30 250 H510 M120 290 V8" stroke="#2c4a3c" stroke-width="1.4"/>
-        <text x="500" y="268" fill="#4d7262" font-family="ui-monospace,Consolas,monospace" font-size="12" text-anchor="end">q</text>
-        <text x="104" y="20" fill="#4d7262" font-family="ui-monospace,Consolas,monospace" font-size="12">p</text>
-        <path d="M120 250 L470 75" stroke="#3ee6a0" stroke-opacity="0.18" stroke-width="10" stroke-linecap="round"/>
-        <path d="M120 250 L440 90" stroke="#3ee6a0" stroke-width="2" stroke-dasharray="3 11" stroke-linecap="round" class="flow"/>
-        <path d="M120 250 L280 170" stroke="#3ee6a0" stroke-width="2.4"/>
-        <circle cx="280" cy="170" r="6" fill="#3ee6a0"/>
-        <circle cx="440" cy="90" r="6" fill="#050806" stroke="#3ee6a0" stroke-width="2"/>
-        <path d="M120 250 L120 170" stroke="#ffffff" stroke-width="2.4"/>
-        <circle cx="120" cy="170" r="6" fill="#ffffff"/>
-        <path d="M170 250 A50 50 0 0 0 120 200" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1.4"/>
-        <path d="M180 250 A60 60 0 0 0 173.7 223.2" fill="none" stroke="#3ee6a0" stroke-opacity="0.7" stroke-width="1.4"/>
-        <g font-family="ui-monospace,Consolas,monospace" font-size="12.5" font-weight="700">
-          <text x="292" y="190" fill="#3ee6a0">Q(1, 2)</text>
-          <text x="452" y="110" fill="#3ee6a0">Q(2, 4)</text>
-          <text x="134" y="164" fill="#ffffff">Q(1, 0)  ratio ω</text>
-          <text x="140" y="214" fill="#cfe9dc" font-weight="600" font-size="11">90°</text>
-        </g>
-        <text x="300" y="282" fill="#6f8f80" font-family="ui-monospace,Consolas,monospace" font-size="11.5">p/q = tan(arg(q + ip)), for every pair</text>
-      </svg>
-      <figcaption>Same ray, different values: nothing is divided away. A zero denominator is a direction, not an error.</figcaption>
+      <div class="bar"><i></i><i></i><i></i><span>cott-lean · statements, proofs left out</span></div>
+<pre class="code lean" aria-label="Three theorems from cott-lean: the overlap index in a 4D gauge field, the anomaly-free charge lattice, and the Clifford norm as the residue of an undo."><span class="c">-- AlgebraicPhysics/Index4DIndex.lean
+-- The overlap index on a 2×3×2×3 torus, from
+-- certificates the kernel checks: 1 for charge ±1,
+-- −1 for opposite flux, 0 for flux in one plane.</span>
+<span class="k">theorem</span> <span class="f">index_4d</span> :
+    IndexIs (form (embU (links <span class="n">2</span> <span class="n">2</span> <span class="n">1</span>))) <span class="n">1</span> ∧
+    IndexIs (form (embU (links <span class="n">2</span> <span class="n">2</span> <span class="n">11</span>))) <span class="n">1</span> ∧
+    IndexIs (form (embU (links <span class="n">2</span> (<span class="n">-2</span>) <span class="n">1</span>))) (<span class="n">-1</span>) ∧
+    IndexIs (form (embU (links <span class="n">0</span> <span class="n">2</span> <span class="n">1</span>))) <span class="n">0</span>
+
+<span class="c">-- AlgebraicPhysics/Anomaly.lean
+-- One generation, no charge values put in: the
+-- charges that cancel every anomaly form a lattice
+-- on two generators.</span>
+<span class="k">theorem</span> <span class="f">anomalyFree_iff</span> (z : <span class="t">Ch</span>) :
+    anomalyFree z ↔ ∃ a b : <span class="t">ℤ</span>, z = comb a b
+
+<span class="c">-- CottLean/T/CliffordPairs.lean
+-- What an undo leaves behind is the Clifford norm.</span>
+<span class="k">theorem</span> <span class="f">toCl_mul_involute</span> (a : <span class="t">ℤ</span>) (x : <span class="t">T</span>) :
+    toCl a x * involute (toCl a x) =
+      algebraMap <span class="t">ℤ</span> _ (x.q ^ <span class="n">2</span> - a * x.p ^ <span class="n">2</span>)</pre>
+      <figcaption>Every theorem holds for every pair, circuit and lattice it names; none is checked on a sample.</figcaption>
     </figure>
   </div>
 </section>
@@ -92,40 +102,141 @@
 <nav class="jump" aria-label="On this page">
   <div class="wrap">
     <ol>
-      <li><a href="#start"><span class="k">01</span><b>Start here</b><span class="d">What it shows, and the calculator</span></a></li>
-      <li><a href="#topics"><span class="k">02</span><b>The specification</b><span class="d">cott-lean's documentation by topic</span></a></li>
-      <li><a href="#experiments"><span class="k">03</span><b>Experiments</b><span class="d">Physics and quantum circuits, proved</span></a></li>
-      <li><a href="#repos"><span class="k">04</span><b>Repositories</b><span class="d">Proofs, engine, certificates</span></a></li>
+      <li><a href="#idea"><span class="k">01</span><b>The idea</b><span class="d">Keep what division discards</span></a></li>
+      <li><a href="#results"><span class="k">02</span><b>Results</b><span class="d">Gauge fields, qubits, Bell</span></a></li>
+      <li><a href="#method"><span class="k">03</span><b>Method</b><span class="d">How the claims are kept honest</span></a></li>
+      <li><a href="#topics"><span class="k">04</span><b>The specification</b><span class="d">CottLean, by topic</span></a></li>
+      <li><a href="#origin"><span class="k">05</span><b>Where it started</b><span class="d">A calculator, and its repositories</span></a></li>
     </ol>
   </div>
 </nav>
 
-<section class="band" id="start" aria-labelledby="start-title">
+<section class="band" id="idea" aria-labelledby="idea-title">
   <div class="wrap">
-    <span class="eyebrow">Start here</span>
-    <h2 id="start-title">The proof first, <em>then the thing that obeys it.</em></h2>
+    <span class="eyebrow">The idea · CottLean, 1,737 theorems</span>
+    <h2 id="idea-title">Classical arithmetic divides by the determinant. <em>Traction keeps it.</em></h2>
+    <p class="intro">A value is an unquotiented pair <code>T(p, q)</code>: <code>T(1, 2)</code> and <code>T(2, 4)</code> are different values, and no equality coarser than the coordinates is assumed. The ratio, the ray, the angle and the norm are readings of the pair, never stored in place of it. Three consequences carry the rest of the work.</p>
     <div class="grid three">
       <article class="card start">
         <span class="step">01</span>
-        <span class="tag">The results</span>
-        <h3><a href="https://github.com/sibarum/cott-lean#what-it-shows">What cott-lean shows</a></h3>
-        <p>One unreduced pair, six readings, an arithmetic for each, and inverses that keep their norm as a residue. Followed by what is classical and what is new.</p>
-        <span class="path">cott-lean/README.md#what-it-shows</span>
+        <span class="tag">Inverses leave a residue</span>
+        <h3><a href="https://github.com/sibarum/cott-lean/blob/develop/docs/tower.md">Every undo returns 1, scaled by its norm</a></h3>
+        <p>Multiplying by a pair is a linear map whose determinant is the norm. Where classical arithmetic divides by it, traction keeps the adjugate, so <code>x · (1/x)</code> is 1 with both coordinates scaled. The inverse fails exactly where the product loses information, and one integer kept beside a result is enough to recover what it forgot.</p>
+        <span class="path">docs/tower.md · docs/laws.md</span>
       </article>
       <article class="card start">
         <span class="step">02</span>
-        <span class="tag">The calculator</span>
-        <h3><a href="https://github.com/sibarum/cott-engine#readme">cott-engine</a></h3>
-        <p>An ordinary-looking calculator that divides by zero and gives indeterminate forms a value. 0.2.0 is a rebuild: ordinary notation in, and every answer an analysis.</p>
-        <span class="path">cott-engine/README.md</span>
+        <span class="tag">One carrier</span>
+        <h3><a href="https://github.com/sibarum/cott-lean/blob/develop/docs/rings.md">Every quadratic ring, and which are Clifford algebras</a></h3>
+        <p>With the mediant <code>⊕</code> as addition, one parametric product makes the pairs into ℤ[i], the dual and split-complex integers, the Eisenstein integers and every ring of rank two over ℤ, with no quotient. Over ℤ, <code>⊗</code> is Cl(0,1), <code>⊚</code> is Cl(1,0) and fraction <code>+</code> is Cl(0,0,1), and the residue an undo leaves is the Clifford norm.</p>
+        <span class="path">docs/rings.md · T/CliffordPairs.lean</span>
       </article>
       <article class="card start">
         <span class="step">03</span>
-        <span class="tag">Honest about the gaps</span>
-        <h3><a href="https://github.com/sibarum/cott-lean/blob/develop/docs/not-covered.md">Not covered</a></h3>
-        <p>What the specification does not yet prove, and where a statement is still prose only.</p>
-        <span class="path">cott-lean/docs/not-covered.md</span>
+        <span class="tag">The tower is forced</span>
+        <h3><a href="https://github.com/sibarum/cott-lean/blob/develop/docs/tower.md">Division comes from pairs of pairs</a></h3>
+        <p>The mediant survives no quotient, so no equality lets it stand beside division. Division has to come one level up, where each ring gets an exact inverse and ℚ(i) is built two ways that pay for division in opposite places. The bicomplex level twisted by its conjugation is the integer quaternions.</p>
+        <span class="path">docs/tower.md · Nested/CliffordPairs.lean</span>
       </article>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="results" aria-labelledby="results-title">
+  <div class="wrap">
+    <span class="eyebrow">Results · the experiments</span>
+    <h2 id="results-title">How far integer pairs reach <em>into physics.</em></h2>
+    <p class="intro">Each experiment is a Lean library of its own beside the specification, so it can try a direction without changing what the calculator cites. Where a result is textbook physics, its README says so, and says when it predicts nothing new. Interpretation lives in a working note, labelled as such.</p>
+    <div class="grid three">
+      <article class="card">
+        <span class="tag">AlgebraicPhysics · 1,146 theorems</span>
+        <h3><a href="https://github.com/sibarum/cott-lean/blob/develop/AlgebraicPhysics/docs/tessarines.md">From tessarines to an exact overlap index</a></h3>
+        <p>Fifteen stages over the integers. A tessarine is a 2-spinor; then come Weyl spinors, the Clifford relation, Lorentz covariance, the Dirac current, lattice gauge fields with ℤ₁₂ links, the doublers and Ginsparg–Wilson. At the end, the overlap index in 2D and 4D gauge fields is computed exactly, the 4D case from 144-dimensional certificates checked in the kernel.</p>
+        <span class="path">AlgebraicPhysics/docs/tessarines.md</span>
+      </article>
+      <article class="card">
+        <span class="tag">AlgebraicPhysics</span>
+        <h3><a href="https://github.com/sibarum/cott-lean/blob/develop/AlgebraicPhysics/docs/charges.md">Where 3(B − L) comes from</a></h3>
+        <p>No charge value is put in. Anomaly cancellation on one generation with a right-handed neutrino leaves a two-generator lattice; mass makes the charge vector-like; on that lattice the vector-like charges are exactly the multiples of <code>3(B − L)</code>. With <code>N</code> colours, the label's sign is fermion parity exactly when <code>N</code> is odd, and <code>N = 3</code> gives the Standard Model's ℤ₆.</p>
+        <span class="path">AlgebraicPhysics/docs/charges.md</span>
+      </article>
+      <article class="card">
+        <span class="tag">CliffordMachine · 458 theorems</span>
+        <h3><a href="https://github.com/sibarum/cott-lean/blob/develop/CliffordMachine/docs/representation.md">A quantum simulator proved against the state vector</a></h3>
+        <p>A stabilizer tableau, proved as the specification for GPU kernels for every number of qubits, and proved to give every list of outcomes the same probability as all 2ⁿ amplitudes under Born's rule, adaptive circuits included. The Walsh–Hadamard transform is read off the tableau, H₂ is solved and H₄ certified.</p>
+        <span class="path">CliffordMachine/docs/representation.md</span>
+      </article>
+      <article class="card">
+        <span class="tag">CliffordMachine · on the GPU</span>
+        <h3><a href="https://github.com/sibarum/cott-lean/blob/develop/CliffordMachine/docs/machine.md">Kernels that follow a proof</a></h3>
+        <p>The gate and measurement kernels are written in <a href="supirvast.html">SupirVast</a>, on 32-bit words in columns, and the packed layout is proved equal to the row rules. The design document records each milestone and the theorem behind each rule.</p>
+        <span class="path">CliffordMachine/docs/machine.md</span>
+      </article>
+      <article class="card">
+        <span class="tag">BellCorrelations · 63 theorems</span>
+        <h3><a href="https://github.com/sibarum/cott-lean/blob/develop/BellCorrelations/README.md">What forces the cosine, and what weakens it</a></h3>
+        <p>A correlation linear in each setting, −1 at equal settings and at most 1 in size has to be <code>−cos(a − b)</code>. A record of one half weakens the violation with no threshold, to <code>S² ≤ 8 − 4 sin² t</code>, and the record gains exactly what the pair loses. Entanglement swapping is proved too. The <a href="https://github.com/sibarum/cott-lean/blob/develop/BellCorrelations/docs/bell-correlations.md">working note</a> beside it is labelled interpretation.</p>
+        <span class="path">BellCorrelations/README.md</span>
+      </article>
+      <article class="card">
+        <span class="tag">AlgebraicPhysics · working note</span>
+        <h3><a href="https://github.com/sibarum/cott-lean/blob/develop/AlgebraicPhysics/docs/hypothesis.md">The hypothesis document</a></h3>
+        <p>The working hypothesis behind the experiment: one algebra of unquotiented pairs for every kind of 2D motion, with each claim labelled established, derived, hypothesis or proved in Lean. A map for formal work, not a claim of results.</p>
+        <span class="path">AlgebraicPhysics/docs/hypothesis.md</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="method" aria-labelledby="method-title">
+  <div class="wrap">
+    <span class="eyebrow">Method</span>
+    <h2 id="method-title">Trusted kernel, <em>untrusted everything else.</em></h2>
+    <p class="intro">A machine-checked proof is only worth what its statement says and what it rests on. These are the rules the repository holds itself to, and CI enforces the ones a machine can.</p>
+    <div class="grid four">
+      <article class="card">
+        <span class="tag">Standard axioms only</span>
+        <h3><a href="https://github.com/sibarum/cott-lean#checking-the-axioms">Every declaration, every push</a></h3>
+        <p>CI walks every declaration in every library, not a chosen list, and fails on any axiom beyond Lean's three. A <code>sorry</code> or a <code>native_decide</code> would fail it.</p>
+      </article>
+      <article class="card">
+        <span class="tag">Certificates</span>
+        <h3><a href="https://github.com/sibarum/lattice-exact">Search outside, check inside</a></h3>
+        <p>Large computations, such as a Dirac operator's signature on a 4D torus, are found by Java programs over ℤ[ζ₁₂] and written out as Lean. Only the kernel's check is trusted, so nothing in the search has to be right.</p>
+      </article>
+      <article class="card">
+        <span class="tag">Proof apart from reading</span>
+        <h3><a href="https://github.com/sibarum/cott-lean/blob/develop/docs/experiments.md">Two pages, kept apart</a></h3>
+        <p>Each experiment's README lists only what is proved, with the theorem's name. Interpretation, checks outside Lean and open questions go in a working note that says what it is.</p>
+      </article>
+      <article class="card">
+        <span class="tag">Proofs as specifications</span>
+        <h3><a href="https://github.com/sibarum/cott-engine#readme">Code that cites its theorem</a></h3>
+        <p>cott-engine names the Lean declaration behind each operation, and a citation to a renamed or missing one fails its build. The Clifford machine's GPU kernels follow rules proved here.</p>
+      </article>
+    </div>
+
+    <div class="split" style="margin-top:48px">
+      <div>
+        <h3>Classical, and credited as such</h3>
+        <ul class="ledger">
+          <li><b>The rings themselves.</b> ℤ[i] is ℤ[i]; a quadratic ring is a quadratic ring.</li>
+          <li><b>The wheel.</b> Traction's <code>+</code> and <code>*</code> under the ratio are a case of Carlström's theorem.</li>
+          <li><b>The mediant tree</b> is the Stern–Brocot tree, extended to four signed quadrants.</li>
+          <li><b>Elliptic, parabolic, hyperbolic</b> is the classical classification of Möbius maps.</li>
+          <li><b>The physics.</b> Born's rule, Bell's inequality, the overlap operator: standard results, proved again in a new setting.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="new">What belongs to traction</h3>
+        <ul class="ledger">
+          <li><b>One unreduced carrier</b> shared by all of those structures at once, with every conversion explicit.</li>
+          <li><b>Each inverse leaving its norm as a residue</b>, failing exactly where its product loses information, at both levels of the tower.</li>
+          <li><b>Each product completing a classical formula</b> at exactly the inputs where the formula collapses to <code>0/0</code>.</li>
+          <li><b>The residual of an exact cancellation</b>, <code>x − x = 0·x</code>, which keeps what cancelled.</li>
+          <li><b>The physics stated over the integers</b>, with nothing quotiented, and checked as such.</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -134,22 +245,22 @@
   <div class="wrap">
     <span class="eyebrow">The specification · CottLean</span>
     <h2 id="topics-title">1,737 theorems, <em>by topic.</em></h2>
-    <p class="intro">The documentation of the <code>CottLean</code> library, the one cott-engine cites. Every page is a part of the README's <a href="https://github.com/sibarum/cott-lean#documentation">Documentation</a> section; each states what is proved and names the declaration that proves it.</p>
+    <p class="intro">The documentation of the <code>CottLean</code> library. Every page is a part of the README's <a href="https://github.com/sibarum/cott-lean#documentation">Documentation</a> section; each states what is proved and names the declaration that proves it. New to the notation? Start with <a href="https://github.com/sibarum/cott-lean#reading-the-notation">Reading the notation</a>.</p>
     <div class="groups">
       <div class="group">
         <h3>The pair <span>docs/</span></h3>
         <ul class="docs">
-          <li><a href="https://github.com/sibarum/cott-lean/blob/develop/docs/readings.md"><b>The pair and its readings</b><code>readings.md</code><span>Complex, difference, sum, ratio, product and log, all from one fact about traction's 1.</span></a></li>
+          <li><a href="https://github.com/sibarum/cott-lean/blob/develop/docs/readings.md"><b>The pair and its readings</b><code>readings.md</code><span>Complex, difference, sum, ratio, product and logarithm, each the homomorphism of its own algebra, all from one fact about traction's 1.</span></a></li>
           <li><a href="https://github.com/sibarum/cott-lean/blob/develop/docs/angles.md"><b>Angles and the mediant</b><code>angles.md</code><span>The angle of a pair without π: the ray, the mediant between, the spin cover, winding, rational trigonometry.</span></a></li>
-          <li><a href="https://github.com/sibarum/cott-lean/blob/develop/docs/zero.md"><b>Zero, cancellation and roots</b><code>zero.md</code><span>Z, E, B and X: orders of zero, the residual an exact cancellation leaves, and the base moved instead.</span></a></li>
+          <li><a href="https://github.com/sibarum/cott-lean/blob/develop/docs/zero.md"><b>Zero, cancellation and roots</b><code>zero.md</code><span>Orders of zero, the residual an exact cancellation leaves, and what it costs in associativity.</span></a></li>
         </ul>
       </div>
       <div class="group">
         <h3>The algebra <span>docs/</span></h3>
         <ul class="docs">
-          <li><a href="https://github.com/sibarum/cott-lean/blob/develop/docs/rings.md"><b>The rings on one carrier</b><code>rings.md</code><span>One addition, a product for every quadratic ring, each as Möbius maps, and exactly what each forgets.</span></a></li>
-          <li><a href="https://github.com/sibarum/cott-lean/blob/develop/docs/tower.md"><b>The tower</b><code>tower.md</code><span>Why division comes from pairs of pairs, and the nestings up to the bicomplex numbers.</span></a></li>
-          <li><a href="https://github.com/sibarum/cott-lean/blob/develop/docs/laws.md"><b>Laws, hardware and the literature</b><code>laws.md</code><span>The mediant on integer registers, traction beside the division-by-zero literature, and the law atlas.</span></a></li>
+          <li><a href="https://github.com/sibarum/cott-lean/blob/develop/docs/rings.md"><b>The rings on one carrier</b><code>rings.md</code><span>A product for every quadratic ring, each as Möbius maps, which are Clifford algebras, and exactly what each forgets.</span></a></li>
+          <li><a href="https://github.com/sibarum/cott-lean/blob/develop/docs/tower.md"><b>The tower</b><code>tower.md</code><span>Why division needs pairs of pairs, exact inverses one level up, ℚ(i) two ways, and the bicomplex numbers.</span></a></li>
+          <li><a href="https://github.com/sibarum/cott-lean/blob/develop/docs/laws.md"><b>Laws, hardware and the literature</b><code>laws.md</code><span>The model beside common meadows and fracpairs, its laws stated exactly, and the law atlas.</span></a></li>
         </ul>
       </div>
       <div class="group">
@@ -157,91 +268,84 @@
         <ul class="docs">
           <li><a href="https://github.com/sibarum/cott-lean/blob/develop/docs/files.md"><b>Files</b><code>files.md</code><span>Every module of the CottLean library and what it contains.</span></a></li>
           <li><a href="https://github.com/sibarum/cott-lean/blob/develop/docs/experiments.md"><b>Experiments</b><code>experiments.md</code><span>How the libraries beside the specification are laid out, and why they are kept apart from it.</span></a></li>
-          <li><a href="https://github.com/sibarum/cott-lean/blob/develop/docs/not-covered.md"><b>Not covered</b><code>not-covered.md</code><span>What isn't proved yet.</span></a></li>
+          <li><a href="https://github.com/sibarum/cott-lean/blob/develop/docs/not-covered.md"><b>Not covered</b><code>not-covered.md</code><span>What the specification does not yet prove, and where a statement is still prose only.</span></a></li>
         </ul>
       </div>
       <div class="group">
-        <h3>The engine's own records <span>cott-engine</span></h3>
+        <h3>The calculator's records <span>cott-engine</span></h3>
         <ul class="docs">
-          <li><a href="https://github.com/sibarum/cott-engine/blob/develop/docs/overhaul.md"><b>The 0.2.0 overhaul</b><code>docs/overhaul.md</code><span>What goes, what is kept, and the shape of the rebuild, one operation at a time.</span></a></li>
-          <li><a href="https://github.com/sibarum/cott-engine/tree/develop/cott-engine/src/test/resources/tables"><b>The answer tables</b><code>src/test/resources/tables/</code><span>Eighteen Markdown tables of inputs and answers, from numbers and division to zero orders and channels, read by the tests.</span></a></li>
+          <li><a href="https://github.com/sibarum/cott-engine/blob/develop/docs/overhaul.md"><b>The 0.2.0 rebuild</b><code>docs/overhaul.md</code><span>What goes, what is kept, and the shape of the rebuild, one operation at a time.</span></a></li>
+          <li><a href="https://github.com/sibarum/cott-engine/tree/develop/cott-engine/src/test/resources/tables"><b>The answer tables</b><code>src/test/resources/tables/</code><span>Markdown tables of inputs and answers, meant to be read, which the tests read too.</span></a></li>
         </ul>
       </div>
     </div>
   </div>
 </section>
 
-<section class="band" id="experiments" aria-labelledby="exp-title">
+<section class="band origin" id="origin" aria-labelledby="origin-title">
   <div class="wrap">
-    <span class="eyebrow">Experiments</span>
-    <h2 id="exp-title">How far an algebra of integer pairs <em>reaches into physics.</em></h2>
-    <p class="intro">Each experiment is a Lean library of its own beside the specification, so it can try a direction without changing what the engine cites. Each README lists only what is proved; interpretation goes in a working note, labelled as such.</p>
-    <div class="grid three">
+    <span class="eyebrow">Where it started</span>
+    <h2 id="origin-title">It began as a calculator <em>that divides by zero.</em></h2>
+    <div class="grid">
+      <figure class="frame">
+        <div class="bar"><i></i><i></i><i></i><span>the ratio is an angle</span></div>
+        <svg viewBox="0 0 520 300" role="img" aria-labelledby="ray-title" style="background:#050806">
+          <title id="ray-title">Pairs drawn as rays from the origin, q across and p up. T(1, 2) and T(2, 4) lie on the same ray at different lengths: the same ratio, different values. T(1, 0) points straight up at 90 degrees, and its ratio reads as omega.</title>
+          <g stroke="#14261d" stroke-width="1">
+            <path d="M120 10 V290 M200 10 V290 M280 10 V290 M360 10 V290 M440 10 V290 M40 250 H510 M40 170 H510 M40 90 H510 M40 10 H510"/>
+          </g>
+          <path d="M30 250 H510 M120 290 V8" stroke="#2c4a3c" stroke-width="1.4"/>
+          <text x="500" y="268" fill="#4d7262" font-family="ui-monospace,Consolas,monospace" font-size="12" text-anchor="end">q</text>
+          <text x="104" y="20" fill="#4d7262" font-family="ui-monospace,Consolas,monospace" font-size="12">p</text>
+          <path d="M120 250 L470 75" stroke="#3ee6a0" stroke-opacity="0.18" stroke-width="10" stroke-linecap="round"/>
+          <path d="M120 250 L440 90" stroke="#3ee6a0" stroke-width="2" stroke-dasharray="3 11" stroke-linecap="round" class="flow"/>
+          <path d="M120 250 L280 170" stroke="#3ee6a0" stroke-width="2.4"/>
+          <circle cx="280" cy="170" r="6" fill="#3ee6a0"/>
+          <circle cx="440" cy="90" r="6" fill="#050806" stroke="#3ee6a0" stroke-width="2"/>
+          <path d="M120 250 L120 170" stroke="#ffffff" stroke-width="2.4"/>
+          <circle cx="120" cy="170" r="6" fill="#ffffff"/>
+          <path d="M170 250 A50 50 0 0 0 120 200" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1.4"/>
+          <path d="M180 250 A60 60 0 0 0 173.7 223.2" fill="none" stroke="#3ee6a0" stroke-opacity="0.7" stroke-width="1.4"/>
+          <g font-family="ui-monospace,Consolas,monospace" font-size="12.5" font-weight="700">
+            <text x="292" y="190" fill="#3ee6a0">T(1, 2)</text>
+            <text x="452" y="110" fill="#3ee6a0">T(2, 4)</text>
+            <text x="134" y="164" fill="#ffffff">T(1, 0)  ratio ω</text>
+            <text x="140" y="214" fill="#cfe9dc" font-weight="600" font-size="11">90°</text>
+          </g>
+          <text x="504" y="282" fill="#6f8f80" font-family="ui-monospace,Consolas,monospace" font-size="11.5" text-anchor="end">p/q = tan(arg(q + ip)), for every pair</text>
+        </svg>
+        <figcaption>Same ray, different values. A zero denominator is a direction, not an error.</figcaption>
+      </figure>
       <article class="card">
-        <span class="tag">AlgebraicPhysics · 1,146 theorems</span>
-        <h3><a href="https://github.com/sibarum/cott-lean/blob/develop/AlgebraicPhysics/docs/tessarines.md">From tessarines to an exact overlap index</a></h3>
-        <p>Fifteen stages in integers: spinors, the Clifford relation, Lorentz covariance, lattice gauge fields, and the overlap index computed exactly.</p>
-        <span class="path">AlgebraicPhysics/docs/tessarines.md</span>
-      </article>
-      <article class="card">
-        <span class="tag">AlgebraicPhysics</span>
-        <h3><a href="https://github.com/sibarum/cott-lean/blob/develop/AlgebraicPhysics/docs/charges.md">Where 3(B − L) comes from</a></h3>
-        <p>The integer label behind quark charges in thirds, derived from anomaly cancellation and mass instead of read from a table.</p>
-        <span class="path">AlgebraicPhysics/docs/charges.md</span>
-      </article>
-      <article class="card">
-        <span class="tag">AlgebraicPhysics · working note</span>
-        <h3><a href="https://github.com/sibarum/cott-lean/blob/develop/AlgebraicPhysics/docs/hypothesis.md">The hypothesis document</a></h3>
-        <p>The working hypothesis for an algebraic physics engine. A starting point for formal work, not a claim of results.</p>
-        <span class="path">AlgebraicPhysics/docs/hypothesis.md</span>
-      </article>
-      <article class="card">
-        <span class="tag">CliffordMachine · 458 theorems</span>
-        <h3><a href="https://github.com/sibarum/cott-lean/blob/develop/CliffordMachine/docs/machine.md">The Clifford machine: design and progress</a></h3>
-        <p>The living design document: the specification the GPU kernels follow, every milestone's state, and the theorem behind each rule.</p>
-        <span class="path">CliffordMachine/docs/machine.md</span>
-      </article>
-      <article class="card">
-        <span class="tag">CliffordMachine</span>
-        <h3><a href="https://github.com/sibarum/cott-lean/blob/develop/CliffordMachine/docs/representation.md">Proved against the state vector</a></h3>
-        <p>The stabilizer tableau proved equal to the textbook simulator that keeps all 2ⁿ amplitudes, adaptive circuits included.</p>
-        <span class="path">CliffordMachine/docs/representation.md</span>
-      </article>
-      <article class="card">
-        <span class="tag">BellCorrelations · 63 theorems</span>
-        <h3><a href="https://github.com/sibarum/cott-lean/blob/develop/BellCorrelations/README.md">What forces the cosine, and what weakens it</a></h3>
-        <p>Why an entangled pair correlates as −cos(a − b), how a record of one half weakens the violation, and entanglement swapping. The <a href="https://github.com/sibarum/cott-lean/blob/develop/BellCorrelations/docs/bell-correlations.md">working note</a> beside it is labelled interpretation.</p>
-        <span class="path">BellCorrelations/README.md</span>
+        <span class="tag">cott-engine · being rebuilt for 0.2.0</span>
+        <h3><a href="https://github.com/sibarum/cott-engine#readme">The calculator, now an analysis</a></h3>
+        <p>The first question was whether <code>0/0</code> could be a value without contradiction. Keeping the pair unreduced answered it, and the specification grew from there. The calculator is still the project's front door: ordinary notation in, and every answer an analysis, with the exact value, its readings, the steps taken and, for a function of one variable, its graph's holes and blow-ups.</p>
+        <p>It implements what cott-lean proves and cites it by name. VexelRay's <a href="https://github.com/sibarum/calculator-vexel-demo">Calculator</a> is a window onto it.</p>
+        <span class="path">cott-engine/README.md</span>
       </article>
     </div>
-  </div>
-</section>
 
-<section class="band alt" id="repos" aria-labelledby="repos-title">
-  <div class="wrap">
-    <span class="eyebrow">Repositories</span>
-    <h2 id="repos-title">Trusted kernel, <em>untrusted search.</em></h2>
-    <div class="grid three">
+    <div class="grid three" style="margin-top:48px">
       <article class="card repo">
         <span class="glyph"><img src="img/portfolio/cott.svg" alt=""></span>
-        <span class="tag">The specification</span>
+        <span class="tag">The proofs</span>
         <h3><a href="https://github.com/sibarum/cott-lean">cott-lean</a></h3>
-        <p>Four Lean 4 libraries: CottLean, AlgebraicPhysics, CliffordMachine and BellCorrelations. CI fails on any axiom beyond Lean's three.</p>
+        <p>The specification, CottLean, and the experiments AlgebraicPhysics, CliffordMachine and BellCorrelations, each a Lean 4 library of its own.</p>
         <span class="role">Lean 4 · 35,000+ lines</span>
       </article>
       <article class="card repo">
         <span class="glyph">=</span>
         <span class="tag">The calculator</span>
         <h3><a href="https://github.com/sibarum/cott-engine">cott-engine</a></h3>
-        <p>Implements traction and cites cott-lean by name. VexelRay's <a href="https://github.com/sibarum/calculator-vexel-demo">Calculator</a> is a window onto it.</p>
+        <p>Implements traction and cites cott-lean by name; a citation to a missing declaration fails the build.</p>
         <span class="role">Java · being rebuilt for 0.2.0</span>
       </article>
       <article class="card repo">
         <span class="glyph">ζ</span>
         <span class="tag">Certificates</span>
         <h3><a href="https://github.com/sibarum/lattice-exact">lattice-exact</a></h3>
-        <p>Lattice fermions in gauge fields in exact arithmetic over ℤ[ζ₁₂]. It finds the index certificates; Lean's kernel checks them, so nothing here has to be right.</p>
-        <span class="role">Java · the hands-on side of AlgebraicPhysics</span>
+        <p>Lattice fermions in gauge fields over ℤ[ζ₁₂]. Fraction-free elimination writes a 288-vector 4D certificate in 6 seconds, identical byte for byte to the 214-second search it replaced.</p>
+        <span class="role">Java · the untrusted half of the index proofs</span>
       </article>
     </div>
   </div>
