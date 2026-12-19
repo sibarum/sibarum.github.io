@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Java? · VexelRay</title>
+<meta name="description" content="Why VexelRay is written in Java and shipped as GraalVM native executables: a seconds-long edit-and-test loop and a real debugger while it is written, and a native executable with no JVM, no reflection and nothing unreachable when it ships.">
+<meta property="og:title" content="Why Java? · VexelRay">
+<meta property="og:description" content="Developed on a JVM, shipped without one. Nine reasons VexelRay is written in Java and built with GraalVM native-image, and what the choice costs.">
+<link rel="icon" href="img/logo.svg">
+<script>if ("IntersectionObserver" in window) document.documentElement.classList.add("js");</script>
+<style>
+  :root {
+    --bg: #050608;
+    --bg-2: #0b0d12;
+    --panel: #10131a;
+    --line: #1f2430;
+    --line-2: #2c3342;
+    --text: #f2f4f8;
+    --muted: #9aa3b5;
+    --dim: #5f6879;
+    --blue: #2563eb;
+    --cyan: #3ee0ff;
+    --violet: #8b5cf6;
+    --lime: #b6f23c;
+    --amber: #f59e0b;
+    --grad: linear-gradient(100deg, var(--cyan), var(--blue) 55%, var(--violet));
+    --mono: ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-x: hidden; }
+  a { color: var(--cyan); }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+  @media (min-width: 720px) { .wrap { padding: 0 32px; } }
+
+  /* top bar */
+  .top { position: sticky; top: 0; z-index: 10; background: rgba(5, 6, 8, 0.78); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  .top .wrap { display: flex; align-items: center; gap: 20px; min-height: 56px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 800; letter-spacing: 0.02em; text-transform: uppercase; font-size: 0.95rem; }
+  .brand img { width: 26px; height: 26px; }
+  .top nav { margin-left: auto; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 22px; font-size: 0.88rem; padding: 8px 0; }
+  .top nav a { color: var(--muted); text-decoration: none; }
+  .top nav a:hover { color: var(--text); }
+  @media (max-width: 560px) {
+    .top .wrap { flex-wrap: wrap; }
+    .top nav { margin-left: 0; justify-content: flex-start; padding-top: 0; }
+  }
+
+  /* hero */
+  .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+  .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 100% 44px, linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 44px 100%; opacity: 0.45; -webkit-mask-image: linear-gradient(100deg, transparent 30%, #000 85%); mask-image: linear-gradient(100deg, transparent 30%, #000 85%); pointer-events: none; }
+  .hero::after { content: ""; position: absolute; right: -200px; top: -160px; width: 760px; height: 760px; background: radial-gradient(circle, rgba(37,99,235,0.26), transparent 62%); pointer-events: none; }
+  .hero .wrap { position: relative; z-index: 1; padding-top: clamp(72px, 12vw, 140px); padding-bottom: clamp(64px, 10vw, 120px); }
+  .eyebrow { font: 700 0.78rem/1 var(--mono); letter-spacing: 0.22em; text-transform: uppercase; color: var(--cyan); }
+  .hero h1 { font-size: clamp(2.6rem, 8vw, 6.2rem); line-height: 0.94; letter-spacing: -0.045em; font-weight: 900; margin: 20px 0 22px; max-width: 13ch; }
+  .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p.sub { font-size: clamp(1.05rem, 2.2vw, 1.3rem); color: var(--muted); max-width: 54ch; margin: 0; }
+
+  /* index of reasons */
+  .index { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 1px; background: var(--line); border-bottom: 1px solid var(--line); }
+  .index a { background: var(--bg); padding: 18px 20px; text-decoration: none; color: var(--muted); font-size: 0.92rem; display: flex; gap: 12px; align-items: baseline; transition: color 0.2s, background 0.2s; }
+  .index a:hover { color: var(--text); background: var(--panel); }
+  .index a b { font: 700 0.75rem var(--mono); color: var(--cyan); }
+
+  /* halves */
+  .half { border-bottom: 1px solid var(--line); }
+  .half.alt { background: var(--bg-2); }
+  .section-head { padding: clamp(64px, 10vw, 110px) 0 8px; }
+  .section-head h2 { font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1.02; letter-spacing: -0.035em; font-weight: 900; margin: 18px 0 12px; }
+  .section-head p { color: var(--muted); max-width: 62ch; margin: 0; }
+
+  /* one reason */
+  .reason { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 72px); padding: clamp(40px, 6vw, 64px) 0; border-bottom: 1px solid var(--line); align-items: start; scroll-margin-top: 64px; }
+  .reason:last-child { border-bottom: none; padding-bottom: clamp(64px, 10vw, 110px); }
+  .reason.solo { grid-template-columns: minmax(0, 760px); }
+  @media (max-width: 900px) { .reason { grid-template-columns: 1fr; } }
+  .num { font: 700 0.78rem/1 var(--mono); letter-spacing: 0.2em; color: var(--dim); text-transform: uppercase; display: flex; gap: 12px; align-items: center; }
+  .num em { font-style: normal; color: var(--cyan); }
+  .num::after { content: ""; flex: 1; max-width: 80px; height: 1px; background: var(--line-2); }
+  .reason h3 { font-size: clamp(1.6rem, 3.2vw, 2.3rem); line-height: 1.05; letter-spacing: -0.03em; font-weight: 900; margin: 16px 0 14px; }
+  .reason p { color: var(--muted); font-size: 1.02rem; margin: 0 0 14px; max-width: 58ch; }
+  .reason p:last-child { margin-bottom: 0; }
+  .reason p b { color: var(--text); }
+  .more { display: inline-block; margin-top: 8px; font-weight: 700; font-size: 0.9rem; text-decoration: none; }
+  .more::after { content: " \2192"; }
+  code, kbd { font: 0.88em var(--mono); color: #d7e3ff; background: rgba(62, 224, 255, 0.08); padding: 1px 5px; border-radius: 3px; }
+
+  /* panels */
+  .vis { position: relative; background: var(--panel); border: 1px solid var(--line-2); border-radius: 6px; overflow: hidden; }
+  .vis::before { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 100% 32px, linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 32px 100%; opacity: 0.3; pointer-events: none; }
+  .vis > * { position: relative; }
+  .vis-label { display: block; padding: 14px 18px 0; font: 700 0.68rem/1 var(--mono); letter-spacing: 0.16em; color: var(--dim); text-transform: uppercase; }
+  .caption { font-size: 0.82rem; color: var(--dim); margin: 10px 2px 0; }
+  .caption a { color: var(--muted); }
+
+  /* 01 turnaround bars */
+  .bars { padding: 16px 18px 20px; display: grid; gap: 14px; }
+  .bar-row { display: grid; gap: 6px; }
+  .bar-head { display: flex; justify-content: space-between; gap: 12px; font-size: 0.88rem; color: var(--muted); }
+  .bar-head b { font: 800 0.95rem var(--mono); color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .track { height: 12px; border-radius: 2px; background: rgba(255,255,255,0.03); border: 1px solid var(--line); overflow: hidden; }
+  .fill { height: 100%; min-width: 3px; background: var(--lime); }
+  .fill.slow { background: var(--amber); }
+  .fill.slow.faint { opacity: 0.55; }
+  .scale { display: flex; justify-content: space-between; font: 0.7rem var(--mono); color: var(--dim); padding-top: 2px; }
+
+  /* specs list, as in the design page */
+  .specs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-2); }
+  .specs li { display: grid; grid-template-columns: minmax(96px, 32%) 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 0.93rem; }
+  .specs li b { font-weight: 800; color: var(--text); }
+  .specs li span { color: var(--muted); }
+  .vis .specs { margin: 12px 18px 18px; }
+  .vis .specs li:last-child { border-bottom: none; }
+
+  /* quotes */
+  .quotes { padding: 10px 18px 18px; display: grid; gap: 4px; }
+  .quotes blockquote { margin: 0; padding: 14px 0 14px 16px; border-left: 2px solid var(--line-2); border-bottom: 1px solid var(--line); }
+  .quotes blockquote:last-child { border-bottom: none; }
+  .quotes p { margin: 0; font-size: 1.02rem; line-height: 1.5; color: var(--text); max-width: none; }
+  .quotes cite { display: block; margin-top: 6px; font: 0.74rem var(--mono); font-style: normal; color: var(--dim); }
+  .quotes cite a { color: var(--muted); }
+
+  /* platform matrix */
+  .plats { padding: 14px 18px 20px; display: grid; gap: 8px; }
+  .plat { display: grid; grid-template-columns: minmax(110px, 30%) 1fr auto; gap: 12px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 0.9rem; }
+  .plat:last-child { border-bottom: none; }
+  .plat b { color: var(--text); }
+  .plat span { color: var(--muted); font: 0.8rem var(--mono); }
+  .plat i { font: 700 0.7rem var(--mono); font-style: normal; letter-spacing: 0.08em; text-transform: uppercase; border: 1px solid var(--line-2); border-radius: 99px; padding: 3px 9px; white-space: nowrap; }
+  .plat i.ok { color: var(--lime); border-color: rgba(182,242,60,0.4); }
+  .plat i.part { color: var(--cyan); border-color: rgba(62,224,255,0.4); }
+  .plat i.stub { color: var(--dim); }
+
+  /* folder listing */
+  .ls { padding: 12px 18px 18px; font: 0.82rem/1.7 var(--mono); color: var(--muted); }
+  .ls div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding: 3px 0; }
+  .ls div:last-child { border-bottom: none; }
+  .ls .exe { color: var(--text); }
+  .ls .none { color: var(--lime); }
+
+  /* costs */
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 1px; margin: 32px 0 clamp(64px, 10vw, 110px); }
+  .tile { background: var(--bg); padding: 28px 24px 30px; position: relative; outline: 1px solid var(--line); }
+  .tile::before { content: ""; position: absolute; left: 0; top: 0; width: 40px; height: 2px; background: var(--amber); }
+  .tile h3 { margin: 0 0 8px; font-size: 1.1rem; letter-spacing: -0.01em; }
+  .tile p { margin: 0; color: var(--muted); font-size: 0.92rem; line-height: 1.55; }
+
+  footer { border-top: 1px solid var(--line); padding: 26px 0 40px; font-size: 0.84rem; color: var(--dim); }
+  footer a { color: var(--muted); }
+  footer p { margin: 0 0 10px; max-width: 110ch; }
+  footer .legal { font-size: 0.76rem; line-height: 1.6; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+  .js .reveal { opacity: 0; transition: opacity 0.7s ease; }
+  .js .reveal.in { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .reveal { opacity: 1; transition: none; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="vexelray.html"><img src="img/logo.svg" alt="">VexelRay</a>
+    <nav aria-label="Links">
+      <a href="./">All projects</a>
+      <a href="vexelray.html#apps">Applications</a>
+      <a href="https://sibarum.github.io/technology.html">Technology</a>
+      <a href="https://sibarum.github.io/design.html">Design</a>
+      <a href="https://sibarum.github.io/release-notes.html">Release notes</a>
+      <a href="https://sibarum.github.io/vexelray-framework/">Framework</a>
+      <a href="https://sibarum.github.io/vexelray-framework/developers/">Developers</a>
+      <a href="https://github.com/sibarum/vexelray-framework">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="eyebrow">Why Java?</div>
+      <h1 id="hero-title">Developed on a JVM. <span class="grad">Shipped without one.</span></h1>
+      <p class="sub">VexelRay is written in Java 25 and every application ships as a GraalVM native executable. People are often surprised by that, and the reasons aren't obvious. There are nine, in two halves: what the JVM gives while the code is being written, and what native-image gives once it ships.</p>
+    </div>
+  </section>
+
+  <nav class="index" aria-label="Reasons">
+    <a href="#turnaround"><b>01</b>Seconds from edit to test</a>
+    <a href="#debugging"><b>02</b>A debugger that sees everything</a>
+    <a href="#packages"><b>03</b>The best package ecosystem there is</a>
+    <a href="#maven"><b>04</b>One builder, every OS</a>
+    <a href="#panama"><b>05</b>Every native binding the same shape</a>
+    <a href="#native"><b>06</b>A real executable, no JVM installed</a>
+    <a href="#startup"><b>07</b>Initialized before it ships</a>
+    <a href="#reachability"><b>08</b>Only reachable code goes in</a>
+    <a href="#reflection"><b>09</b>No reflection, on purpose</a>
+  </nav>
+
+  <!-- first half: the JVM -->
+  <section class="half" aria-labelledby="h-dev">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">While it's written</div>
+        <h2 id="h-dev">The JVM is the <span class="grad">workshop.</span></h2>
+        <p>Every line of VexelRay is compiled, tested and debugged on an ordinary JVM. The native build happens only on the way out, so the slow step runs once per release instead of once per change.</p>
+      </div>
+
+      <article class="reason" id="turnaround" aria-labelledby="r1">
+        <div class="reveal">
+          <div class="num"><em>01</em> Turnaround</div>
+          <h3 id="r1">Seconds from edit <span class="grad">to test.</span></h3>
+          <p>A small change is compiled and under test in a few seconds, and most of that is Maven starting up. A toolchain that has to compile and link a native program again after a change, as Rust's long builds do, can spend minutes where the JVM spends seconds, and the gap is paid on every edit.</p>
+          <p>That matters twice here, because much of the stack is written with an AI agent. An agent's loop is <i>change, run the tests, read the failure, change again</i>, many times an hour. Every second the build takes is a second in every turn of that loop. <a href="method.html">How it's made</a> describes the loop.</p>
+          <p>The JVM and the native executable aren't identical, and the differences are real (see <a href="#costs">the costs</a>). They're far cheaper than waiting.</p>
+        </div>
+        <div class="reveal">
+          <div class="vis">
+            <span class="vis-label">Measured &middot; one change, Windows 11</span>
+            <div class="bars">
+              <div class="bar-row">
+                <div class="bar-head"><span>The test itself, on the JVM</span><b>0.04 s</b></div>
+                <div class="track"><div class="fill" style="width:0.04%"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-head"><span>Recompile and test through Maven</span><b>~4 s</b></div>
+                <div class="track"><div class="fill" style="width:4.1%"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-head"><span>native-image, median application</span><b>49 s</b></div>
+                <div class="track"><div class="fill slow" style="width:50%"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-head"><span>native-image, slowest recorded</span><b>98 s</b></div>
+                <div class="track"><div class="fill slow faint" style="width:100%"></div></div>
+              </div>
+              <div class="scale"><span>0 s</span><span>50 s</span><span>100 s</span></div>
+            </div>
+          </div>
+          <p class="caption">The first two: <code>mvn -o -pl vexelray-framework-core test -Dtest=PacingTest</code> after touching one source file, three runs (3.7 to 4.0 s; the 8 tests took 43 ms). The last two: native-image's own <i>Finished generating</i> lines from 20 recorded builds of 13 executables, 25 s to 1 min 38 s, and that's after Maven has compiled the Java.</p>
+        </div>
+      </article>
+
+      <article class="reason" id="debugging" aria-labelledby="r2">
+        <div class="reveal">
+          <div class="num"><em>02</em> Debugging</div>
+          <h3 id="r2">A debugger that <span class="grad">sees everything.</span></h3>
+          <p>Debugging on a JVM makes even the best C++ debugger look like rocket science. Breakpoints land on the line you put them on. Every variable is there to read, never <i>optimized out</i>. Every object shows its real type and fields. A failure arrives as a stack trace with a file and line number on every frame, not as a corrupted heap discovered three calls later.</p>
+          <p>And a method body changed while paused can be swapped into the running program, without starting over.</p>
+        </div>
+        <div class="reveal">
+          <div class="vis">
+            <span class="vis-label">On the JVM, by default</span>
+            <ul class="specs">
+              <li><b>Variables</b><span>All of them, in every frame, with their runtime types</span></li>
+              <li><b>Crashes</b><span>An exception with a full stack trace, not a segfault</span></li>
+              <li><b>Memory errors</b><span>Bounds-checked and garbage-collected: no use-after-free to chase</span></li>
+              <li><b>Hot swap</b><span>Change a method body while paused, and carry on</span></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="reason" id="packages" aria-labelledby="r3">
+        <div class="reveal">
+          <div class="num"><em>03</em> Packages</div>
+          <h3 id="r3">The best package ecosystem <span class="grad">there is.</span></h3>
+          <p>VexelRay uses hardly any third-party Java libraries, and it still leans on Java's build ecosystem every day. Every module of every repository is a Maven artifact with a group, a name and a version. They're installed to one local repository, resolved the same way on every machine, and published the same way when they're ready.</p>
+          <p>The stack is about thirty repositories that depend on each other. <code>bootstrap.sh</code> clones them side by side and installs each to the local Maven repository in dependency order, and a BOM, <code>vexelray-bom</code>, pins the versions that go together. Nothing about that had to be invented.</p>
+          <a class="more" href="https://github.com/sibarum/vexelray-framework/blob/HEAD/docs/getting-started.md">Getting started, step 1</a>
+        </div>
+        <div class="reveal">
+          <div class="vis">
+            <span class="vis-label">How the stack is put together</span>
+            <ul class="specs">
+              <li><b>Coordinates</b><span>Every module is <code>group:artifact:version</code>, nothing ad hoc</span></li>
+              <li><b>One cache</b><span><code>~/.m2/repository</code>, shared by every repository and every build</span></li>
+              <li><b>Versions</b><span><code>vexelray-bom</code> lists which versions belong together</span></li>
+              <li><b>Bootstrap</b><span>Clone, then install in dependency order, with one script</span></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="reason" id="maven" aria-labelledby="r4">
+        <div class="reveal">
+          <div class="num"><em>04</em> Building</div>
+          <h3 id="r4">One builder, <span class="grad">every OS.</span></h3>
+          <p>The Java modules build with Maven alone, with the same command on Windows and Linux. A new machine needs a JDK and Maven to build them, not a per-platform makefile, a CMake configuration and a cross-compiler for each target.</p>
+          <p>Maven also picks the platform: the host is detected at build time and exactly one platform module goes on the classpath, so a Windows build never carries Linux code, or the other way round.</p>
+        </div>
+        <div class="reveal">
+          <div class="vis">
+            <span class="vis-label">One tool, every OS</span>
+            <ul class="specs">
+              <li><b>Build</b><span><code>mvn install</code></span></li>
+              <li><b>Test</b><span><code>mvn test</code></span></li>
+              <li><b>Release</b><span><code>mvn -Pnative-release package</code> on Windows, <code>-Pnative-linux</code> on Linux</span></li>
+              <li><b>Platform</b><span>Chosen by a Maven profile from the host OS</span></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="reason" id="panama" aria-labelledby="r5">
+        <div class="reveal">
+          <div class="num"><em>05</em> Native code</div>
+          <h3 id="r5">Every native binding <span class="grad">the same shape.</span></h3>
+          <p>VexelRay talks to the operating system and to Vulkan directly, through its own bindings written with Panama, Java's Foreign Function &amp; Memory API. There's no LWJGL, GLFW or SDL in between, and no C glue to compile.</p>
+          <p>Every binding follows one written convention: one platform-agnostic interface, one implementation per OS, found with <code>ServiceLoader</code>, every downcall registered for native-image. Adding an operating system means filling in a skeleton that already exists, not inventing one. That works because Panama is a standard part of the JDK with years of hardening behind it, not a library someone might stop maintaining.</p>
+          <a class="more" href="https://github.com/sibarum/vexelray/blob/HEAD/docs/native-bindings.md">The native binding convention</a>
+        </div>
+        <div class="reveal">
+          <div class="vis">
+            <span class="vis-label">Window and surface, by platform</span>
+            <div class="plats">
+              <div class="plat"><b>Windows</b><span>user32, kernel32 &middot; win32 surface</span><i class="ok">Complete</i></div>
+              <div class="plat"><b>Linux</b><span>libX11 &middot; xlib surface</span><i class="part">Builds &amp; runs</i></div>
+              <div class="plat"><b>macOS</b><span>AppKit, QuartzCore &middot; Metal surface</span><i class="stub">Skeleton</i></div>
+            </div>
+          </div>
+          <p class="caption">From <a href="https://github.com/sibarum/vexelray/blob/HEAD/docs/native-bindings.md">native-bindings.md</a> and the <a href="https://github.com/sibarum/vexelray-framework/blob/HEAD/README.md">vexelray-framework README</a>.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- second half: native-image -->
+  <section class="half alt" aria-labelledby="h-ship">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">When it ships</div>
+        <h2 id="h-ship">native-image makes <span class="grad">the product.</span></h2>
+        <p>GraalVM's native-image compiles the whole application ahead of time into one executable. What you install is that executable, not a JVM and a jar.</p>
+      </div>
+
+      <article class="reason" id="native" aria-labelledby="r6">
+        <div class="reveal">
+          <div class="num"><em>06</em> Install</div>
+          <h3 id="r6">A real executable. <span class="grad">No JVM installed.</span></h3>
+          <p>Each application is a true native executable. It needs no Java installation, and the installer doesn't quietly put a JVM anywhere on your system. The executable doesn't contain a small HotSpot JVM either: there's no bytecode interpreter and no JIT compiler in it.</p>
+          <p>What is compiled in is a small runtime, SubstrateVM: a garbage collector and thread support, built into the program like a C runtime library. You could argue that's many of the same components as a JVM, and it is. But it's part of the binary, not a platform underneath it.</p>
+        </div>
+        <div class="reveal">
+          <div class="vis">
+            <span class="vis-label">An installed Calculator, its folder</span>
+            <div class="ls">
+              <div><span class="exe">calculator.exe</span><span>55 MB</span></div>
+              <div><span>calculator.ico</span><span></span></div>
+              <div><span>diagnose.cmd, diagnose.ps1</span><span></span></div>
+              <div><span>ffmpeg-record\ (screen recorder)</span><span></span></div>
+              <div><span class="none">java.exe, jvm.dll, lib\modules</span><span class="none">none</span></div>
+            </div>
+          </div>
+          <p class="caption">Checked across the installed Calculator, Vexplore, VexelRay IDE, Rasterware and MainFrame: no <code>java.exe</code>, <code>jvm.dll</code> or JDK <code>modules</code> file in any of them.</p>
+        </div>
+      </article>
+
+      <article class="reason" id="startup" aria-labelledby="r7">
+        <div class="reveal">
+          <div class="num"><em>07</em> Startup</div>
+          <h3 id="r7">Initialized <span class="grad">before it ships.</span></h3>
+          <p>A JVM application starts by loading classes, verifying them, running their static initializers, interpreting until the JIT catches up, and often scanning the classpath for whatever a framework needs to find. A native image did all of that at build time. The heap it starts with was built when the executable was, so there are no classes to load and nothing to warm up.</p>
+          <p>VexelRay's framework adds nothing to undo that: its wiring is ordinary generated code, so an application starts as fast as a hand-written <code>main</code> would.</p>
+          <a class="more" href="https://sibarum.github.io/vexelray-framework/overview.html">The framework overview</a>
+        </div>
+        <div class="reveal">
+          <div class="vis">
+            <span class="vis-label">Done at build time, not launch</span>
+            <ul class="specs">
+              <li><b>Class loading</b><span>None. Every class is already compiled in</span></li>
+              <li><b>Warm-up</b><span>None. The code is machine code from the first call</span></li>
+              <li><b>Wiring</b><span>Generated Java, not a classpath scan</span></li>
+              <li><b>Initial heap</b><span>Snapshotted into the executable when it was built</span></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="reason" id="reachability" aria-labelledby="r8">
+        <div class="reveal">
+          <div class="num"><em>08</em> Reachability</div>
+          <h3 id="r8">Only reachable code <span class="grad">goes in.</span></h3>
+          <p>native-image works from a closed world. Starting at <code>main</code>, it follows every call that can happen, and anything that can't be reached never makes it into the binary. Not a class, not a method.</p>
+          <p>This is an improvement on an ordinary JVM, which has to keep every class on the classpath available, in case something asks for it by name. A dependency pulled in for one method costs one method, not the whole library. Code that can't run can't be attacked, either.</p>
+        </div>
+        <div class="reveal">
+          <div class="vis">
+            <span class="vis-label">From the docs</span>
+            <div class="quotes">
+              <blockquote><p>The artifact never carries foreign platforms' code.</p><cite><a href="https://github.com/sibarum/vexelray/blob/HEAD/docs/native-bindings.md">vexelray/docs/native-bindings.md</a></cite></blockquote>
+              <blockquote><p>Adding a jar to the classpath contributes nothing until you recompile, which for a single native executable is no cost at all.</p><cite><a href="https://sibarum.github.io/vexelray-framework/overview.html">vexelray-framework overview</a></cite></blockquote>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="reason" id="reflection" aria-labelledby="r9">
+        <div class="reveal">
+          <div class="num"><em>09</em> Reflection</div>
+          <h3 id="r9">No reflection, <span class="grad">on purpose.</span></h3>
+          <p>native-image allows reflection only for what's declared ahead of time. That sounds like a limitation, and it's one of the best things about this architecture.</p>
+          <p>Reflection has done Java a lot of harm. It's behind whole classes of security vulnerabilities, it's slow, and it breaks one of the most fundamental things about Java: static typing. Code that looks a class up by its name, or calls a method found by a string, is code the compiler can't check.</p>
+          <p>So VexelRay does dependency injection at compile time, not as a boot procedure, as Spring does. An annotation processor reads the annotations while the project compiles and writes one ordinary class that builds each part, once, in a valid order. You can open it and read it. A part that asks for something nothing provides, or two parts that need each other, is a compile error naming both.</p>
+          <a class="more" href="https://github.com/sibarum/vexelray-framework/blob/HEAD/docs/architecture.md#why-none-of-spring-boots-mechanisms-come-along">Why none of Spring Boot's mechanisms come along</a>
+        </div>
+        <div class="reveal">
+          <div class="vis">
+            <span class="vis-label">From the docs</span>
+            <div class="quotes">
+              <blockquote><p>There is no runtime scan, no reflection and no proxies.</p><cite><a href="https://sibarum.github.io/vexelray-framework/overview.html">vexelray-framework overview</a>, on the wiring</cite></blockquote>
+              <blockquote><p>A compile error beats a startup error beats a runtime error.</p><cite><a href="https://sibarum.github.io/vexelray-framework/overview.html">vexelray-framework overview</a></cite></blockquote>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- costs -->
+  <section aria-labelledby="costs-title">
+    <div class="wrap">
+      <div class="section-head reveal" id="costs">
+        <div class="eyebrow">What it costs</div>
+        <h2 id="costs-title">Nothing is <span class="grad">free.</span></h2>
+        <p>These are the prices paid for the choice, and they're paid knowingly.</p>
+      </div>
+      <div class="tiles reveal">
+        <div class="tile"><h3>Two runtimes, not one</h3><p>Tests run on the JVM and users run the native image. Something that works on one can occasionally behave differently on the other, so a native build has to be run before a release, not assumed.</p></div>
+        <div class="tile"><h3>The native build is slow</h3><p>Half a minute to a minute and a half per application, with a lot of memory. It's paid once per release rather than once per change, but it's paid.</p></div>
+        <div class="tile"><h3>Decided at build time</h3><p>Anything conditional is settled when the executable is built. There are no plugins discovered at runtime, and no library that needs reflection works without being declared.</p></div>
+        <div class="tile"><h3>Bindings are ours, forever</h3><p>With no LWJGL or SDL, every OS binding is written and maintained here. The convention makes that boringly uniform, but it's still the work, and macOS is a skeleton today.</p></div>
+        <div class="tile"><h3>Not every part is Java</h3><p>FFmpeg for the screen recorder, and one repository's image decoders in Rust, have native builds of their own. Maven builds the Java modules alone; those parts need their own toolchains.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>VexelRay is an experimental prerelease. The measurements on this page were taken on the developer's Windows 11 machine in December 2026; the rest comes from the repositories' own documentation, linked beside it. <a href="https://github.com/sibarum">github.com/sibarum</a> &middot; <a href="release-notes.html">Release notes</a> &middot; <a href="licenses.html">Licenses and notices</a></p>
+    <p class="legal">Oracle, Java and GraalVM are trademarks or registered trademarks of Oracle and/or its affiliates. Windows is a trademark of the Microsoft group of companies. Linux is the registered trademark of Linus Torvalds in the U.S. and other countries. macOS is a trademark of Apple Inc. Vulkan is a registered trademark of The Khronos Group Inc. Other names may be trademarks of their respective owners. VexelRay is not affiliated with or endorsed by any of them.</p>
+  </div>
+</footer>
+<script>
+(function () {
+  "use strict";
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    Array.prototype.forEach.call(document.querySelectorAll(".reveal"), function (el) { io.observe(el); });
+  }
+})();
+</script>
+<script src="analytics.js" defer></script>
+</body>
+</html>
