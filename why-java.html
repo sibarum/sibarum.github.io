@@ -35,18 +35,24 @@
   .wrap { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
   @media (min-width: 720px) { .wrap { padding: 0 32px; } }
 
-  /* top bar */
-  .top { position: sticky; top: 0; z-index: 10; background: rgba(5, 6, 8, 0.78); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
-  .top .wrap { display: flex; align-items: center; gap: 20px; min-height: 56px; }
-  .brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 800; letter-spacing: 0.02em; text-transform: uppercase; font-size: 0.95rem; }
+  /* header: the portfolio's projects bar, then a row of VexelRay's own pages */
+  html { scroll-padding-top: 112px; }
+  .top { position: sticky; top: 0; z-index: 20; background: rgba(6, 7, 10, 0.82); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); border-bottom: 1px solid var(--line); }
+  .top .wrap { display: flex; align-items: center; gap: 20px; min-height: 58px; max-width: 1200px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 800; letter-spacing: -0.01em; font-size: 1.05rem; flex: none; }
   .brand img { width: 26px; height: 26px; }
-  .top nav { margin-left: auto; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 22px; font-size: 0.88rem; padding: 8px 0; }
-  .top nav a { color: var(--muted); text-decoration: none; }
-  .top nav a:hover { color: var(--text); }
-  @media (max-width: 560px) {
-    .top .wrap { flex-wrap: wrap; }
-    .top nav { margin-left: 0; justify-content: flex-start; padding-top: 0; }
-  }
+  .top nav { margin-left: auto; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; font-size: 0.86rem; }
+  .top nav::-webkit-scrollbar { display: none; }
+  .top nav a { color: var(--muted); text-decoration: none; padding: 6px 10px; border-radius: 6px; white-space: nowrap; }
+  .top nav a:hover, .top nav a:focus-visible { color: var(--text); background: rgba(255, 255, 255, 0.05); }
+  .top nav a.here { color: var(--text); box-shadow: inset 0 -2px 0 var(--cyan); border-radius: 6px 6px 0 0; }
+  @media (max-width: 640px) { .top nav .opt { display: none; } }
+  .top .sub { border-top: 1px solid var(--line); }
+  .top .sub .wrap { min-height: 40px; gap: 12px; }
+  .top .sub-label { font: 700 0.68rem/1 var(--mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--cyan); flex: none; }
+  .top .sub nav { margin-left: 0; font-size: 0.82rem; }
+  .top .sub nav a { padding: 4px 9px; }
+  .top .sub nav a[aria-current] { color: var(--text); background: rgba(62, 224, 255, 0.08); }
 
   /* hero */
   .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
@@ -72,7 +78,7 @@
   .section-head p { color: var(--muted); max-width: 62ch; margin: 0; }
 
   /* one reason */
-  .reason { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 72px); padding: clamp(40px, 6vw, 64px) 0; border-bottom: 1px solid var(--line); align-items: start; scroll-margin-top: 64px; }
+  .reason { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 72px); padding: clamp(40px, 6vw, 64px) 0; border-bottom: 1px solid var(--line); align-items: start; }
   .reason:last-child { border-bottom: none; padding-bottom: clamp(64px, 10vw, 110px); }
   .reason.solo { grid-template-columns: minmax(0, 760px); }
   @media (max-width: 900px) { .reason { grid-template-columns: 1fr; } }
@@ -163,17 +169,31 @@
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="vexelray.html"><img src="img/logo.svg" alt="">VexelRay</a>
-    <nav aria-label="Links">
-      <a href="./">All projects</a>
-      <a href="vexelray.html#apps">Applications</a>
-      <a href="https://sibarum.github.io/technology.html">Technology</a>
-      <a href="https://sibarum.github.io/design.html">Design</a>
-      <a href="https://sibarum.github.io/release-notes.html">Release notes</a>
-      <a href="https://sibarum.github.io/vexelray-framework/">Framework</a>
-      <a href="https://sibarum.github.io/vexelray-framework/developers/">Developers</a>
-      <a href="https://github.com/sibarum/vexelray-framework">GitHub</a>
+    <a class="brand" href="./"><img src="img/portfolio/sibarum.svg" alt="">sibarum</a>
+    <nav aria-label="Projects">
+      <a href="pontif.html">Pontif</a>
+      <a href="cott.html">COTT</a>
+      <a class="here" href="vexelray-stack.html">VexelRay</a>
+      <a href="supirvast.html">SupirVast</a>
+      <a href="atchung.html">Atchung!</a>
+      <a href="sdg.html">SDG</a>
+      <a href="intrabuf.html">Intrabuf</a>
+      <a class="opt" href="https://github.com/sibarum">GitHub</a>
+      <a class="opt" href="https://x.com/DoozerDiffuser" rel="me">X</a>
     </nav>
+  </div>
+  <div class="sub">
+    <div class="wrap">
+      <span class="sub-label">VexelRay</span>
+      <nav aria-label="VexelRay">
+        <a href="vexelray.html">Overview</a>
+        <a href="technology.html">Technology</a>
+        <a href="design.html">Design</a>
+        <a href="why-java.html" aria-current="page">Why Java?</a>
+        <a href="release-notes.html">Release notes</a>
+        <a href="https://sibarum.github.io/vexelray-framework/">Framework docs</a>
+      </nav>
+    </div>
   </div>
 </header>
 <main>
