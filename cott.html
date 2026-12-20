@@ -28,6 +28,13 @@
   .split h3.new { color: var(--c); }
   .origin .frame { align-self: start; }
   .origin .card p + p { margin-top: 12px; }
+  .feature-grid { display: grid; gap: 40px; align-items: start; }
+  @media (min-width: 980px) { .feature-grid { grid-template-columns: 1fr 1fr; } .feature-grid > .frame { position: sticky; top: 84px; margin-top: 46px; } }
+  .feature .intro { margin-bottom: 18px; }
+  .feature .intro code { white-space: nowrap; }
+  .feature .ledger li { font-size: 0.9rem; }
+  .feature .links { margin-top: 22px; }
+  #bellFig text { font-family: var(--mono); }
 </style>
 </head>
 <body class="p-cott">
@@ -104,14 +111,74 @@
 <nav class="jump" aria-label="On this page">
   <div class="wrap">
     <ol>
-      <li><a href="#idea"><span class="k">01</span><b>The idea</b><span class="d">Keep what division discards</span></a></li>
-      <li><a href="#results"><span class="k">02</span><b>Results</b><span class="d">Gauge fields, qubits, Bell</span></a></li>
-      <li><a href="#method"><span class="k">03</span><b>Method</b><span class="d">How the claims are kept honest</span></a></li>
-      <li><a href="#topics"><span class="k">04</span><b>The specification</b><span class="d">CottLean, by topic</span></a></li>
-      <li><a href="#origin"><span class="k">05</span><b>Where it started</b><span class="d">A calculator, and its repositories</span></a></li>
+      <li><a href="#bell"><span class="k">01</span><b>Bell, audited</b><span class="d">Run the correlations yourself</span></a></li>
+      <li><a href="#idea"><span class="k">02</span><b>The idea</b><span class="d">Keep what division discards</span></a></li>
+      <li><a href="#results"><span class="k">03</span><b>Results</b><span class="d">Gauge fields, qubits, Bell</span></a></li>
+      <li><a href="#method"><span class="k">04</span><b>Method</b><span class="d">How the claims are kept honest</span></a></li>
+      <li><a href="#topics"><span class="k">05</span><b>The specification</b><span class="d">CottLean, by topic</span></a></li>
+      <li><a href="#origin"><span class="k">06</span><b>Where it started</b><span class="d">A calculator, and its repositories</span></a></li>
     </ol>
   </div>
 </nav>
+
+<section class="band alt feature" id="bell" aria-labelledby="bell-title">
+  <div class="wrap">
+    <div class="feature-grid">
+      <div>
+        <span class="eyebrow">Featured · run it in your browser</span>
+        <h2 id="bell-title">Bell correlations, <em>audited pair by pair.</em></h2>
+        <p class="intro">A candidate deterministic, local model of an entangled photon pair, proved in Lean and run in your browser. Each detector forms the rotor between its setting and the photon: Alice's record is <code>ap</code>, Bob's <code>pb</code>, and each alone is random. Compared, the photon drops out, <code>(ap)(pb) = a(pp)b = ab</code>, and what is left gives the quantum cosine. The page runs it at any speed, shows each part only what it may know, and puts every value on screen.</p>
+        <ul class="ledger">
+          <li><b>Where the correlation is.</b> In neither list. It appears only when the two records are compared, after both detections, and nothing passes between the detectors.</li>
+          <li><b>Proved.</b> The rotor rule is Malus's law (<code>malus</code>); CHSH reaches 2√2 and no more (<code>chsh_pol</code>, <code>chsh_le</code>); the joint distribution is quantum mechanics' (<code>relJoint_eq_quantum</code>); any local model stops at 2 (<code>local_chsh_le</code>).</li>
+          <li><b>Checked, not proved.</b> That the deterministic comparison gives that distribution: by <code>RotorBellBench</code>, and by the page, live, on every pair you run.</li>
+          <li><b>Given up.</b> That each result is a fact at its detector relative to every other. No list depends on the far setting (<code>relJoint_marg_left</code>).</li>
+        </ul>
+        <div class="links">
+          <a class="btn primary" href="bell.html">Run the experiment</a>
+          <a class="btn" href="https://github.com/sibarum/cott-lean/blob/develop/CliffordMachine/Rotors.lean">Rotors.lean · 157 theorems</a>
+          <a class="btn" href="https://github.com/sibarum/cott-lean/blob/develop/CliffordMachine/docs/rotors-and-bell.md">The note: rotors and Bell</a>
+        </div>
+      </div>
+
+      <figure class="frame">
+        <div class="bar"><i></i><i></i><i></i><span>bell.html · the photon drops out</span></div>
+        <svg id="bellFig" viewBox="0 0 600 300" role="img" aria-label="Left: a circle with the setting a, the photon p and the setting b as directions; Alice's record is the arc from a to p, Bob's the arc from p to b, and as p turns the two arcs always end where the arc from a to b ends. Right: CHSH scores over 400,000 pairs per setting: the rotor model 2.831 and 2.828, above the local bound of 2; a local sign model 1.999 and local Malus 1.414.">
+          <text x="20" y="30" fill="#9aa3b5" font-size="12" font-weight="700" letter-spacing="1.2">THE RECORDS, LAID END TO END</text>
+          <circle cx="150" cy="158" r="92" fill="#07090d" stroke="#2a3140"/>
+          <path d="M58 158H242M150 66V250" stroke="#161c26"/>
+          <path id="bfAB" fill="none" stroke="#e8edf5" stroke-width="3" stroke-opacity="0.9"/>
+          <path id="bfAP" fill="none" stroke="#3ee6a0" stroke-width="3.2"/>
+          <path id="bfPB" fill="none" stroke="#8fa8ff" stroke-width="3.2"/>
+          <line id="bfA" x1="150" y1="158" stroke="#3ee6a0" stroke-width="2.4"/>
+          <line id="bfB" x1="150" y1="158" stroke="#8fa8ff" stroke-width="2.4"/>
+          <line id="bfP" x1="150" y1="158" stroke="#ffd166" stroke-width="2.4"/>
+          <text id="bfAl" fill="#3ee6a0" font-size="13" font-weight="800" text-anchor="middle">a</text>
+          <text id="bfBl" fill="#8fa8ff" font-size="13" font-weight="800" text-anchor="middle">b</text>
+          <text id="bfPl" fill="#ffd166" font-size="13" font-weight="800" text-anchor="middle">p</text>
+          <text x="150" y="276" fill="#c9d0dc" font-size="13" text-anchor="middle"><tspan fill="#3ee6a0">ap</tspan> · <tspan fill="#8fa8ff">pb</tspan> = <tspan fill="#e8edf5" font-weight="800">ab</tspan>, wherever p is</text>
+
+          <text x="318" y="30" fill="#9aa3b5" font-size="12" font-weight="700" letter-spacing="1.2">CHSH, 400,000 PAIRS A SETTING</text>
+          <g font-size="12.5">
+            <text x="318" y="78" fill="#e8edf5">Rotor · D</text>
+            <rect x="410" y="66" width="160.4" height="16" rx="3" fill="#3ee6a0"/><text x="410" y="99" fill="#3ee6a0" font-weight="800">2.831</text>
+            <text x="318" y="128" fill="#e8edf5">Rotor · E</text>
+            <rect x="410" y="116" width="160.2" height="16" rx="3" fill="#3ee6a0"/><text x="410" y="149" fill="#3ee6a0" font-weight="800">2.828</text>
+            <text x="318" y="178" fill="#9aa3b5">Local sign</text>
+            <rect x="410" y="166" width="113.2" height="16" rx="3" fill="#5e6778"/><text x="410" y="199" fill="#9aa3b5" font-weight="800">1.999</text>
+            <text x="318" y="228" fill="#9aa3b5">Local Malus</text>
+            <rect x="410" y="216" width="80.1" height="16" rx="3" fill="#5e6778"/><text x="410" y="249" fill="#9aa3b5" font-weight="800">1.414</text>
+          </g>
+          <line x1="523.3" y1="56" x2="523.3" y2="256" stroke="#ff7a4d" stroke-width="1.4" stroke-dasharray="4 4"/>
+          <text x="523.3" y="272" fill="#ff7a4d" font-size="12" text-anchor="middle">local bound 2</text>
+          <line x1="570.2" y1="56" x2="570.2" y2="256" stroke="#e8edf5" stroke-opacity="0.6" stroke-width="1.2" stroke-dasharray="1 3"/>
+          <text x="570.2" y="50" fill="#c9d0dc" font-size="12" text-anchor="middle">2√2</text>
+        </svg>
+        <figcaption>Left: as the photon <code>p</code> turns, Alice's record (green) and Bob's (blue) change, but laid end to end they always reach <code>b</code>: the comparison holds only <code>ab</code>. Right: the scores from <code>tools/RotorBellBench.java</code>; the page reproduces them as you run it.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
 
 <section class="band" id="idea" aria-labelledby="idea-title">
   <div class="wrap">
@@ -183,7 +250,7 @@
       <article class="card">
         <span class="tag">CliffordMachine · run it in your browser</span>
         <h3><a href="bell.html">Bell correlations, audited</a></h3>
-        <p>An entangled pair as one rotor: Alice sees <code>ap</code>, Bob sees <code>pb</code>, and comparing them the photon drops out, <code>(ap)(pb) = ab</code>. Run it pair by pair at any speed, with the four polarizer settings, both records, the meeting and every value on screen, and local models beside it stopping at 2.</p>
+        <p>An entangled pair as one rotor: Alice sees <code>ap</code>, Bob sees <code>pb</code>, and comparing them the photon drops out, <code>(ap)(pb) = ab</code>. Run it pair by pair at any speed, with the four polarizer settings, both records, their comparison and every value on screen, and local models beside it stopping at 2.</p>
         <span class="path">bell.html · CliffordMachine/Rotors.lean</span>
       </article>
       <article class="card">
@@ -380,6 +447,42 @@
   </div>
 </footer>
 
+<script>
+// The featured figure: p turns, Alice's arc (a to p) and Bob's (p to b) change, and end to end they always reach b.
+(() => {
+  const $ = (id) => document.getElementById(id);
+  if (!$('bellFig')) return;
+  const cx = 150, cy = 158, A = 30 * Math.PI / 180, B = 125 * Math.PI / 180;
+  const pt = (r, t) => [cx + r * Math.cos(t), cy - r * Math.sin(t)];
+  const wrap = (x) => Math.atan2(Math.sin(x), Math.cos(x));
+  const arc = (r, t0, t1) => {
+    const [x0, y0] = pt(r, t0), [x1, y1] = pt(r, t1);
+    return `M${x0.toFixed(2)} ${y0.toFixed(2)}A${r} ${r} 0 ${Math.abs(t1 - t0) > Math.PI ? 1 : 0} ${t1 > t0 ? 0 : 1} ${x1.toFixed(2)} ${y1.toFixed(2)}`;
+  };
+  const ray = (id, lid, t) => {
+    const [x, y] = pt(84, t), [lx, ly] = pt(104, t);
+    $(id).setAttribute('x2', x.toFixed(2)); $(id).setAttribute('y2', y.toFixed(2));
+    $(lid).setAttribute('x', lx.toFixed(2)); $(lid).setAttribute('y', (ly + 4.5).toFixed(2));
+  };
+  ray('bfA', 'bfAl', A); ray('bfB', 'bfBl', B);
+  $('bfAB').setAttribute('d', arc(66, A, A + wrap(B - A)));
+  const draw = (P) => {
+    ray('bfP', 'bfPl', P);
+    $('bfAP').setAttribute('d', arc(38, A, A + wrap(P - A)));
+    $('bfPB').setAttribute('d', arc(52, P, P + wrap(B - P)));
+  };
+  draw(75 * Math.PI / 180);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let on = false, t0 = null;
+  const tick = (now) => {
+    if (!on) { t0 = null; return; }
+    if (t0 == null) t0 = now - (75 / 360) * 14000;
+    draw(((now - t0) / 14000) * 2 * Math.PI);
+    requestAnimationFrame(tick);
+  };
+  new IntersectionObserver(([e]) => { const was = on; on = e.isIntersecting; if (on && !was) requestAnimationFrame(tick); }).observe($('bellFig'));
+})();
+</script>
 <script src="analytics.js" defer></script>
 </body>
 </html>
