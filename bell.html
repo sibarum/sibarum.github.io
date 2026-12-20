@@ -1,0 +1,1522 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bell correlations, audited · sibarum</title>
+<meta name="description" content="Run the rotor model of Bell correlations pair by pair, at any speed, and inspect every value: the photon, the four polarizer settings, both records, the meeting where the photon drops out, the clicks and the CHSH score.">
+<meta property="og:title" content="Bell correlations, audited: where the correlation comes from">
+<meta property="og:description" content="One rotor, two records, and the photon dropping out when they meet: (ap)(pb) = ab. Run it at your own speed and check every number.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sibarum.github.io/bell.html">
+<meta property="og:image" content="https://sibarum.github.io/img/portfolio/og-cott.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/portfolio/cott.svg">
+<link rel="stylesheet" href="project.css">
+<!-- The model, its names and its claims come from cott-lean's CliffordMachine/docs/rotors-and-bell.md, CliffordMachine/Rotors.lean and tools/RotorBellBench.java (models D, E, L and M), on develop. The functions under "The code that runs" are printed from the page's own script, so they cannot drift from what runs. Check the theorem names there when Rotors.lean changes. -->
+<style>
+  :root { --ph: #ffd166; --al: #3ee6a0; --bo: #8fa8ff; --same: #3ee6a0; --diff: #ff7a4d; --meet: #e8edf5; }
+  .hero .wrap { grid-template-columns: 1fr !important; padding-bottom: clamp(36px, 5vw, 56px); }
+  .hero .lead { max-width: 78ch; }
+  .lab { padding: 28px 0 72px; border-bottom: 1px solid var(--line); background: linear-gradient(180deg, var(--bg-2), var(--bg)); }
+  .lab .wrap { max-width: 1400px; }
+  .stage { background: #07090d; border: 1px solid var(--line-2); border-radius: 14px; overflow: hidden; }
+  .stage .scroll { overflow-x: auto; }
+  .stage .scroll svg { min-width: 880px; }
+  .stage svg { display: block; width: 100%; height: auto; }
+  .stage svg text { font-family: var(--mono); }
+  .narr { border-top: 1px solid var(--line); padding: 12px 16px; min-height: 3.6em; font-size: 0.93rem; color: #c9d0dc; display: flex; gap: 12px; align-items: baseline; }
+  .narr .ph { flex: none; font: 700 0.7rem var(--mono); letter-spacing: 0.14em; color: var(--c); text-transform: uppercase; min-width: 9.5em; }
+  .narr b { color: var(--text); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 10px 16px; border-top: 1px solid var(--line); font: 600 0.72rem var(--mono); color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 7px; }
+  .legend i { width: 18px; height: 3px; border-radius: 2px; display: inline-block; }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin: 14px 0; padding: 12px 14px; background: var(--panel); border: 1px solid var(--line-2); border-radius: 12px; }
+  .controls .grp { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .controls .sep { width: 1px; align-self: stretch; background: var(--line-2); }
+  .controls button, .controls select, .controls input[type=text], .controls input[type=number] { font: 600 0.84rem var(--sans); color: var(--text); background: var(--panel-2); border: 1px solid var(--line-2); border-radius: 8px; padding: 7px 12px; }
+  .controls button { cursor: pointer; }
+  .controls button:hover, .controls button:focus-visible { border-color: var(--c); }
+  .controls button.primary { background: var(--c); color: #04110b; border-color: transparent; min-width: 92px; }
+  .controls label { font: 600 0.74rem var(--mono); color: var(--muted); letter-spacing: 0.04em; }
+  .controls input[type=range] { width: 190px; accent-color: var(--c); }
+  .controls .speed { min-width: 13.5em; font: 600 0.8rem var(--mono); color: var(--text); }
+  .controls input[type=text] { width: 9em; font-family: var(--mono); }
+
+  .panels { display: grid; gap: 14px; }
+  @media (min-width: 1000px) { .panels { grid-template-columns: 1.15fr 1fr; } }
+  @media (min-width: 1320px) { .panels { grid-template-columns: 1.1fr 1fr 1fr; } }
+  .panel { background: var(--panel); border: 1px solid var(--line-2); border-radius: 12px; padding: 16px 16px 14px; min-width: 0; }
+  .panel h3 { font: 700 0.72rem var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; padding-bottom: 9px; border-bottom: 1px solid var(--line-2); display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .panel h3 span { color: var(--dim); text-transform: none; letter-spacing: 0.02em; font-weight: 600; }
+  .panel p.note { color: var(--dim); font-size: 0.8rem; margin: 8px 0 0; line-height: 1.45; }
+  .panel p.note code, .panel td code { font-size: 0.92em; color: var(--muted); }
+
+  table.vals { width: 100%; border-collapse: collapse; font: 0.8rem/1.4 var(--mono); }
+  table.vals th { text-align: left; font: 700 0.66rem var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--c); padding: 10px 0 4px; }
+  table.vals th.al { color: var(--al); } table.vals th.bo { color: var(--bo); } table.vals th.ph { color: var(--ph); } table.vals th.au { color: #c084fc; }
+  table.vals td { padding: 3px 6px 3px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.vals td:first-child { color: var(--muted); white-space: nowrap; }
+  table.vals td.v { text-align: right; color: var(--text); white-space: nowrap; }
+  table.vals td.f { color: var(--dim); font-size: 0.74rem; }
+  .ok { color: var(--same) !important; } .bad { color: var(--diff) !important; }
+  .inspect-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 4px; }
+  .inspect-head .pill { font: 700 0.72rem var(--mono); padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--muted); }
+  .inspect-head .pill.live { color: var(--c); border-color: var(--c); }
+  .inspect-head button, .logbar button, .panel button.small { font: 600 0.74rem var(--sans); color: var(--text); background: var(--panel-2); border: 1px solid var(--line-2); border-radius: 7px; padding: 4px 10px; cursor: pointer; }
+  .inspect-head button:hover, .logbar button:hover, .panel button.small:hover { border-color: var(--c); }
+  .inspect-head label { font: 600 0.74rem var(--mono); color: var(--muted); display: inline-flex; gap: 6px; align-items: center; }
+
+  table.cells { width: 100%; border-collapse: separate; border-spacing: 6px; font: 0.78rem/1.35 var(--mono); margin: 0 -6px; }
+  table.cells th { font: 700 0.72rem var(--mono); color: var(--muted); text-align: center; }
+  table.cells th.al { color: var(--al); } table.cells th.bo { color: var(--bo); }
+  table.cells td { background: var(--panel-2); border: 1px solid var(--line-2); border-radius: 8px; padding: 8px 9px; vertical-align: top; transition: border-color 0.25s; }
+  table.cells td.hit { border-color: var(--c); }
+  table.cells td .e { font-size: 1.05rem; font-weight: 700; color: var(--text); }
+  table.cells td .s { color: var(--dim); font-size: 0.7rem; }
+  table.cells td .sg { float: right; font-weight: 800; color: var(--c); }
+  .chsh { margin-top: 12px; }
+  .chsh .big { font: 800 1.9rem/1 var(--sans); letter-spacing: -0.03em; }
+  .chsh .big small { font: 600 0.8rem var(--mono); color: var(--muted); letter-spacing: 0; margin-left: 8px; }
+  .chsh svg { width: 100%; height: auto; display: block; margin-top: 8px; }
+
+  .checks { list-style: none; margin: 0; padding: 0; font-size: 0.84rem; }
+  .checks li { display: grid; grid-template-columns: 1.4em 1fr; gap: 4px 8px; padding: 7px 0; border-bottom: 1px solid var(--line); color: var(--muted); }
+  .checks li b { color: var(--text); font-weight: 650; }
+  .checks li .mk { font-weight: 800; }
+  .checks li code { font-size: 0.86em; }
+  .checks li .num { font-family: var(--mono); color: var(--text); font-size: 0.8rem; }
+  .minicharts { display: grid; gap: 12px; grid-template-columns: 1fr; margin-top: 12px; }
+  .minicharts figure { margin: 0; }
+  .minicharts figcaption { font: 600 0.7rem var(--mono); color: var(--dim); margin-top: 4px; }
+  .minicharts svg { width: 100%; height: auto; display: block; background: #07090d; border: 1px solid var(--line); border-radius: 8px; }
+
+  .angles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 4px; }
+  .angles label { display: grid; gap: 3px; font: 700 0.7rem var(--mono); }
+  .angles input { width: 100%; font: 600 0.84rem var(--mono); color: var(--text); background: var(--panel-2); border: 1px solid var(--line-2); border-radius: 7px; padding: 5px 7px; }
+  .angles .al { color: var(--al); } .angles .bo { color: var(--bo); }
+
+  .logwrap { margin-top: 14px; }
+  .logbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; font: 600 0.76rem var(--mono); color: var(--muted); }
+  .logbar input { width: 7em; font: 600 0.8rem var(--mono); color: var(--text); background: var(--panel-2); border: 1px solid var(--line-2); border-radius: 7px; padding: 4px 8px; }
+  .logscroll { overflow-x: auto; border: 1px solid var(--line-2); border-radius: 10px; }
+  table.log { width: 100%; border-collapse: collapse; font: 0.74rem/1.3 var(--mono); white-space: nowrap; }
+  table.log th { position: sticky; top: 0; background: var(--panel-2); color: var(--muted); font-weight: 700; text-align: right; padding: 7px 8px; border-bottom: 1px solid var(--line-2); }
+  table.log td { text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--line); color: #c9d0dc; }
+  table.log th.al, table.log td.al { color: var(--al); } table.log th.bo, table.log td.bo { color: var(--bo); } table.log th.ph, table.log td.ph { color: var(--ph); }
+  table.log tbody tr { cursor: pointer; }
+  table.log tbody tr:hover td { background: var(--panel); }
+  table.log tbody tr.sel td { background: rgba(62,230,160,0.08); }
+
+  pre.code.src { font-size: 0.76rem; max-height: 560px; }
+  .split { display: grid; gap: 14px; }
+  @media (min-width: 980px) { .split { grid-template-columns: 1fr 1fr; } }
+  .ledger { list-style: none; margin: 0; padding: 0; }
+  .ledger li { border-bottom: 1px solid var(--line); padding: 10px 2px; color: var(--muted); font-size: 0.92rem; }
+  .ledger li b { color: var(--text); font-weight: 650; }
+  .band code, .ledger code { font-size: 0.86em; background: var(--panel-2); border: 1px solid var(--line); padding: 1px 6px; border-radius: 4px; color: var(--text); }
+  .split h3 { font: 700 0.76rem var(--mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; padding-bottom: 10px; border-bottom: 1px solid var(--line-2); }
+  .split h3.new { color: var(--c); }
+  .eq { font: 700 clamp(1.1rem, 2.4vw, 1.6rem) var(--mono); color: var(--text); background: #07090d; border: 1px solid var(--line-2); border-radius: 12px; padding: 18px 22px; margin: 0 0 28px; overflow-x: auto; white-space: nowrap; }
+  .eq .al { color: var(--al); } .eq .bo { color: var(--bo); } .eq .ph { color: var(--ph); } .eq .dim { color: var(--dim); font-weight: 600; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body class="p-cott">
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="img/portfolio/sibarum.svg" alt="">sibarum</a>
+    <nav aria-label="Projects">
+      <a href="pontif.html">Pontif</a>
+      <a class="here" href="cott.html">COTT</a>
+      <a href="vexelray-stack.html">VexelRay</a>
+      <a href="supirvast.html">SupirVast</a>
+      <a href="atchung.html">Atchung!</a>
+      <a href="sdg.html">SDG</a>
+      <a href="intrabuf.html">Intrabuf</a>
+      <a href="knowledge.html">Knowledge</a>
+      <a class="opt" href="https://github.com/sibarum">GitHub</a>
+      <a class="opt" href="https://x.com/DoozerDiffuser" rel="me">X</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" aria-labelledby="title">
+  <div class="wrap">
+    <div>
+      <div class="phead">
+        <img src="img/portfolio/cott.svg" alt="" width="56" height="56">
+        <div><span class="num">COTT · CliffordMachine · an experiment you can audit</span><span class="kind">The rotor picture of Bell correlations, run pair by pair in your browser</span></div>
+      </div>
+      <h1 id="title">Where the correlation comes from. <em>Check every number.</em></h1>
+      <p class="lead">An entangled pair is <strong>one rotor</strong>. Alice's detector sees <code>ap</code>, Bob's sees <code>pb</code>, and when the two records are compared the photon meets itself: <code>(ap)(pb) = a(pp)b = ab</code>. The photon drops out, and what is left depends on the two settings alone. Below, the experiment runs at whatever speed you choose. Every part of it is shown only what it is allowed to see, and every value it computes is on screen.</p>
+      <ul class="meta" aria-label="Facts">
+        <li>Rotors.lean · 112 theorems</li><li>CHSH 2√2, and no more, proved</li><li>local models ≤ 2, proved</li><li>seeded: every run reproducible</li>
+      </ul>
+      <div class="links">
+        <a class="btn primary" href="#lab">Run the experiment</a>
+        <a class="btn" href="#why">Why it works</a>
+        <a class="btn" href="#ledger">What is proved, and what is not</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lab" id="lab" aria-labelledby="lab-title">
+  <div class="wrap">
+    <h2 id="lab-title" class="sr">The experiment</h2>
+
+    <div class="stage">
+      <div class="scroll"><svg id="stage" viewBox="0 0 1200 640" role="img" aria-labelledby="stage-title">
+        <title id="stage-title">The apparatus. A source in the middle emits two photons that carry the same rotor state p. Each flies to its own analyzer: Alice's on the left, set to a or a-prime, and Bob's on the right, set to b or b-prime. Each detector turns its setting and its photon into a record, ap for Alice and pb for Bob. The two records travel to the meeting at the bottom, which sees nothing else. There the records are multiplied and the photon drops out. The narration below the picture says what happens at each step, with the numbers.</title>
+        <defs>
+          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#10151d" stroke-width="1"/></pattern>
+          <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
+          <marker id="ahPh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ffd166"/></marker>
+          <marker id="ahAl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3ee6a0"/></marker>
+          <marker id="ahBo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8fa8ff"/></marker>
+          <marker id="ahW" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e8edf5"/></marker>
+          <marker id="ahDim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa3b5"/></marker>
+          <radialGradient id="glowPh"><stop offset="0" stop-color="#ffd166" stop-opacity="0.55"/><stop offset="1" stop-color="#ffd166" stop-opacity="0"/></radialGradient>
+          <clipPath id="clipA"><circle cx="360" cy="170" r="37"/></clipPath>
+          <clipPath id="clipB"><circle cx="840" cy="170" r="37"/></clipPath>
+        </defs>
+        <rect width="1200" height="640" fill="url(#grid)"/>
+
+        <!-- titles -->
+        <text x="24" y="34" fill="#3ee6a0" font-size="15" font-weight="800" letter-spacing="3">ALICE</text>
+        <text x="24" y="52" fill="#5e6778" font-size="11">knows: her setting, her photon</text>
+        <text x="1176" y="34" fill="#8fa8ff" font-size="15" font-weight="800" letter-spacing="3" text-anchor="end">BOB</text>
+        <text x="1176" y="52" fill="#5e6778" font-size="11" text-anchor="end">knows: his setting, his photon</text>
+
+        <!-- beams -->
+        <g stroke="#232b38" stroke-width="2" fill="none">
+          <path d="M398 170H582M618 170H802"/>
+          <path id="beamA" d="M323 170H250L182 134M250 170L182 206"/>
+          <path id="beamB" d="M877 170H950L1018 134M950 170L1018 206"/>
+        </g>
+
+        <!-- source -->
+        <g id="source">
+          <path d="M600 74V150" stroke="#c084fc" stroke-width="3" stroke-opacity="0.55" marker-end="url(#ah)"/>
+          <text x="612" y="86" fill="#9a7cc7" font-size="11">pump</text>
+          <text x="600" y="66" fill="#ffd166" font-size="12" font-weight="800" letter-spacing="2" text-anchor="middle">SOURCE</text>
+          <circle id="srcGlow" cx="600" cy="170" r="34" fill="url(#glowPh)" opacity="0"/>
+          <rect x="586" y="156" width="28" height="28" transform="rotate(45 600 170)" fill="#141821" stroke="#ffd166" stroke-width="1.6"/>
+          <text x="612" y="102" fill="#5e6778" font-size="11">knows: its own draw</text>
+        </g>
+
+        <!-- the relation between the two photons -->
+        <path id="relArc" d="" fill="none" stroke="#ffd166" stroke-width="1.4" stroke-dasharray="4 5" opacity="0"/>
+        <text id="relLbl" x="600" y="246" fill="#ffd166" font-size="12" text-anchor="middle" opacity="0">one relation, two ends: p · p = 1</text>
+
+        <!-- emitted state dial -->
+        <g id="srcDial">
+          <text x="600" y="276" fill="#9aa3b5" font-size="11" text-anchor="middle" font-weight="700" letter-spacing="1.5">EMITTED STATE</text>
+          <circle cx="600" cy="336" r="48" fill="#0b0e14" stroke="#2a3140"/>
+          <path d="M546 336H654M600 282V390" stroke="#161c26"/>
+          <line id="sdLine" x1="600" y1="336" x2="600" y2="336" stroke="#ffd166" stroke-opacity="0.45" stroke-width="5" stroke-linecap="round"/>
+          <line id="sdNeg" x1="600" y1="336" x2="600" y2="336" stroke="#ffd166" stroke-width="1.6" stroke-dasharray="3 4" stroke-opacity="0.6" marker-end="url(#ahPh)"/>
+          <line id="sdP" x1="600" y1="336" x2="600" y2="336" stroke="#ffd166" stroke-width="2.6" marker-end="url(#ahPh)"/>
+          <text id="sdPl" x="600" y="336" fill="#ffd166" font-size="12" font-weight="800" text-anchor="middle">p</text>
+          <text id="sdNl" x="600" y="336" fill="#ffd166" font-size="11" text-anchor="middle" opacity="0.6">−p</text>
+          <text id="sdTxt" x="600" y="404" fill="#c9d0dc" font-size="11" text-anchor="middle">P = —</text>
+        </g>
+
+        <!-- photons in flight -->
+        <g id="phA" opacity="0"><circle r="22" fill="url(#glowPh)"/><circle r="13" fill="#07090d" stroke="#ffd166" stroke-width="1.6"/><line id="phAarr" x1="0" y1="0" x2="10" y2="0" stroke="#ffd166" stroke-width="2" marker-end="url(#ahPh)"/><text y="30" fill="#ffd166" font-size="12" font-weight="800" text-anchor="middle">p</text></g>
+        <g id="phB" opacity="0"><circle r="22" fill="url(#glowPh)"/><circle r="13" fill="#07090d" stroke="#ffd166" stroke-width="1.6"/><line id="phBarr" x1="0" y1="0" x2="10" y2="0" stroke="#ffd166" stroke-width="2" marker-end="url(#ahPh)"/><text y="30" fill="#ffd166" font-size="12" font-weight="800" text-anchor="middle">p</text></g>
+
+        <!-- Alice's chooser -->
+        <g id="chA">
+          <text x="360" y="64" fill="#3ee6a0" font-size="11" font-weight="700" letter-spacing="1.5" text-anchor="middle">SETTING CHOOSER</text>
+          <g id="pillA0"><rect x="290" y="76" width="66" height="26" rx="13" fill="#0f1218" stroke="#2a3140"/><text id="pillA0t" x="323" y="93.5" fill="#9aa3b5" font-size="12" text-anchor="middle" font-weight="700">a 0°</text></g>
+          <g id="pillA1"><rect x="364" y="76" width="66" height="26" rx="13" fill="#0f1218" stroke="#2a3140"/><text id="pillA1t" x="397" y="93.5" fill="#9aa3b5" font-size="12" text-anchor="middle" font-weight="700">a′ 45°</text></g>
+          <text id="drawA" x="360" y="120" fill="#5e6778" font-size="10.5" text-anchor="middle">draw —</text>
+        </g>
+        <!-- Bob's chooser -->
+        <g id="chB">
+          <text x="840" y="64" fill="#8fa8ff" font-size="11" font-weight="700" letter-spacing="1.5" text-anchor="middle">SETTING CHOOSER</text>
+          <g id="pillB0"><rect x="770" y="76" width="66" height="26" rx="13" fill="#0f1218" stroke="#2a3140"/><text id="pillB0t" x="803" y="93.5" fill="#9aa3b5" font-size="12" text-anchor="middle" font-weight="700">b 22.5°</text></g>
+          <g id="pillB1"><rect x="844" y="76" width="66" height="26" rx="13" fill="#0f1218" stroke="#2a3140"/><text id="pillB1t" x="877" y="93.5" fill="#9aa3b5" font-size="12" text-anchor="middle" font-weight="700">b′ 67.5°</text></g>
+          <text id="drawB" x="840" y="120" fill="#5e6778" font-size="10.5" text-anchor="middle">draw —</text>
+        </g>
+
+        <!-- analyzers: the physical transmission axis at the chosen angle, the other setting ghosted -->
+        <g id="anaA">
+          <circle cx="360" cy="170" r="38" fill="#0c1013" stroke="#3ee6a0" stroke-opacity="0.5" stroke-width="1.5"/>
+          <g clip-path="url(#clipA)"><g id="gratA"></g></g>
+          <line id="ghostA" x1="360" y1="170" x2="360" y2="170" stroke="#3ee6a0" stroke-opacity="0.35" stroke-dasharray="3 4" stroke-width="1.4"/>
+          <line id="axisA" x1="360" y1="170" x2="360" y2="170" stroke="#3ee6a0" stroke-width="2.4"/>
+          <text id="anaAt" x="360" y="228" fill="#3ee6a0" font-size="11.5" text-anchor="middle">analyzer at α = —</text>
+        </g>
+        <g id="anaB">
+          <circle cx="840" cy="170" r="38" fill="#0c0f16" stroke="#8fa8ff" stroke-opacity="0.5" stroke-width="1.5"/>
+          <g clip-path="url(#clipB)"><g id="gratB"></g></g>
+          <line id="ghostB" x1="840" y1="170" x2="840" y2="170" stroke="#8fa8ff" stroke-opacity="0.35" stroke-dasharray="3 4" stroke-width="1.4"/>
+          <line id="axisB" x1="840" y1="170" x2="840" y2="170" stroke="#8fa8ff" stroke-width="2.4"/>
+          <text id="anaBt" x="840" y="228" fill="#8fa8ff" font-size="11.5" text-anchor="middle">analyzer at β = —</text>
+        </g>
+
+        <!-- two-port detectors -->
+        <g id="detA">
+          <rect x="236" y="156" width="28" height="28" fill="#0f1218" stroke="#3a4352"/><path d="M236 184L264 156" stroke="#3a4352"/>
+          <g id="lampAp"><rect x="104" y="117" width="78" height="34" rx="7" fill="#0f1218" stroke="#2a3140"/><text x="143" y="139" fill="#5e6778" font-size="13" font-weight="800" text-anchor="middle">+1</text></g>
+          <g id="lampAm"><rect x="104" y="189" width="78" height="34" rx="7" fill="#0f1218" stroke="#2a3140"/><text x="143" y="211" fill="#5e6778" font-size="13" font-weight="800" text-anchor="middle">−1</text></g>
+          <text id="lampAnote" x="143" y="244" fill="#5e6778" font-size="10.5" text-anchor="middle">click</text>
+        </g>
+        <g id="detB">
+          <rect x="936" y="156" width="28" height="28" fill="#0f1218" stroke="#3a4352"/><path d="M936 156L964 184" stroke="#3a4352"/>
+          <g id="lampBp"><rect x="1018" y="117" width="78" height="34" rx="7" fill="#0f1218" stroke="#2a3140"/><text x="1057" y="139" fill="#5e6778" font-size="13" font-weight="800" text-anchor="middle">+1</text></g>
+          <g id="lampBm"><rect x="1018" y="189" width="78" height="34" rx="7" fill="#0f1218" stroke="#2a3140"/><text x="1057" y="211" fill="#5e6778" font-size="13" font-weight="800" text-anchor="middle">−1</text></g>
+          <text id="lampBnote" x="1057" y="244" fill="#5e6778" font-size="10.5" text-anchor="middle">click</text>
+        </g>
+
+        <!-- records -->
+        <g id="recA">
+          <text x="250" y="280" fill="#3ee6a0" font-size="11" font-weight="700" letter-spacing="1.5" text-anchor="middle">ALICE'S RECORD  ap</text>
+          <circle cx="250" cy="350" r="56" fill="#0b0e14" stroke="#2a3140"/>
+          <path d="M188 350H312M250 288V412" stroke="#161c26"/>
+          <path id="rAarc" d="" fill="none" stroke="#e8edf5" stroke-width="3" stroke-opacity="0.85"/>
+          <line id="rAneg" x1="250" y1="350" x2="250" y2="350" stroke="#ffd166" stroke-width="1.2" stroke-dasharray="3 4" stroke-opacity="0.5"/>
+          <line id="rAa" x1="250" y1="350" x2="250" y2="350" stroke="#3ee6a0" stroke-width="2.2" marker-end="url(#ahAl)"/>
+          <line id="rAp" x1="250" y1="350" x2="250" y2="350" stroke="#ffd166" stroke-width="2.2" marker-end="url(#ahPh)"/>
+          <text id="rAal" fill="#3ee6a0" font-size="11" font-weight="800" text-anchor="middle">a</text>
+          <text id="rApl" fill="#ffd166" font-size="11" font-weight="800" text-anchor="middle">p</text>
+          <text id="rAt1" x="250" y="428" fill="#c9d0dc" font-size="11" text-anchor="middle">⟨ap⟩₀ = —</text>
+          <text id="rAt2" x="250" y="443" fill="#c9d0dc" font-size="11" text-anchor="middle">⟨ap⟩₂ = —</text>
+        </g>
+        <g id="recB">
+          <text x="950" y="280" fill="#8fa8ff" font-size="11" font-weight="700" letter-spacing="1.5" text-anchor="middle">BOB'S RECORD  pb</text>
+          <circle cx="950" cy="350" r="56" fill="#0b0e14" stroke="#2a3140"/>
+          <path d="M888 350H1012M950 288V412" stroke="#161c26"/>
+          <path id="rBarc" d="" fill="none" stroke="#e8edf5" stroke-width="3" stroke-opacity="0.85"/>
+          <line id="rBneg" x1="950" y1="350" x2="950" y2="350" stroke="#ffd166" stroke-width="1.2" stroke-dasharray="3 4" stroke-opacity="0.5"/>
+          <line id="rBb" x1="950" y1="350" x2="950" y2="350" stroke="#8fa8ff" stroke-width="2.2" marker-end="url(#ahBo)"/>
+          <line id="rBp" x1="950" y1="350" x2="950" y2="350" stroke="#ffd166" stroke-width="2.2" marker-end="url(#ahPh)"/>
+          <text id="rBbl" fill="#8fa8ff" font-size="11" font-weight="800" text-anchor="middle">b</text>
+          <text id="rBpl" fill="#ffd166" font-size="11" font-weight="800" text-anchor="middle">p</text>
+          <text id="rBt1" x="950" y="428" fill="#c9d0dc" font-size="11" text-anchor="middle">⟨pb⟩₀ = —</text>
+          <text id="rBt2" x="950" y="443" fill="#c9d0dc" font-size="11" text-anchor="middle">⟨pb⟩₂ = —</text>
+        </g>
+
+        <!-- channels to the meeting -->
+        <path id="chanA" d="M262 452C262 522 330 540 392 540" fill="none" stroke="#2a3140" stroke-width="1.6" stroke-dasharray="2 5"/>
+        <path id="chanB" d="M938 452C938 522 870 540 808 540" fill="none" stroke="#2a3140" stroke-width="1.6" stroke-dasharray="2 5"/>
+        <g id="pktA" opacity="0"><rect x="-17" y="-11" width="34" height="22" rx="5" fill="#0f1218" stroke="#3ee6a0"/><text y="4.5" fill="#3ee6a0" font-size="12" font-weight="800" text-anchor="middle">ap</text></g>
+        <g id="pktB" opacity="0"><rect x="-17" y="-11" width="34" height="22" rx="5" fill="#0f1218" stroke="#8fa8ff"/><text y="4.5" fill="#8fa8ff" font-size="12" font-weight="800" text-anchor="middle">pb</text></g>
+        <path id="setArrow" d="" fill="none" stroke="#e8edf5" stroke-width="1.6" stroke-dasharray="5 5" opacity="0" marker-end="url(#ahW)"/>
+        <text id="setLbl" fill="#e8edf5" font-size="10.5" opacity="0">set at the meeting</text>
+
+        <!-- the meeting -->
+        <g id="meet">
+          <rect x="392" y="456" width="416" height="172" rx="12" fill="#0b0e14" stroke="#e8edf5" stroke-opacity="0.35"/>
+          <text x="408" y="478" fill="#e8edf5" font-size="11.5" font-weight="800" letter-spacing="2">THE MEETING</text>
+          <text x="792" y="478" fill="#5e6778" font-size="10.5" text-anchor="end">knows: the two records, nothing else</text>
+          <circle cx="462" cy="556" r="46" fill="#07090d" stroke="#2a3140"/>
+          <path d="M412 556H512M462 506V606" stroke="#161c26"/>
+          <path id="mArcA" d="" fill="none" stroke="#3ee6a0" stroke-width="3.2"/>
+          <path id="mArcB" d="" fill="none" stroke="#8fa8ff" stroke-width="3.2"/>
+          <line id="mR" x1="462" y1="556" x2="462" y2="556" stroke="#e8edf5" stroke-opacity="0.45" stroke-width="1.6" stroke-dasharray="2 3"/>
+          <line id="mM" x1="462" y1="556" x2="462" y2="556" stroke="#e8edf5" stroke-width="2.4" marker-end="url(#ahW)"/>
+          <text id="mMl" fill="#e8edf5" font-size="11" font-weight="800" text-anchor="middle">M</text>
+          <text id="mRl" fill="#9aa3b5" font-size="10" text-anchor="middle">R</text>
+          <text id="mT1" x="540" y="504" fill="#c9d0dc" font-size="11.5">M = (ap)(pb) = —</text>
+          <text id="mT2" x="540" y="522" fill="#c9d0dc" font-size="11.5">R = (1+M)/|1+M| = —</text>
+          <text id="mT3" x="540" y="540" fill="#c9d0dc" font-size="11.5">P(same) = ⟨R⟩₀² = —</text>
+          <rect x="540" y="552" width="252" height="14" rx="3" fill="#ff7a4d" fill-opacity="0.22" stroke="#ff7a4d" stroke-opacity="0.45"/>
+          <rect id="mBar" x="540" y="552" width="0" height="14" rx="3" fill="#3ee6a0" fill-opacity="0.4" stroke="#3ee6a0" stroke-opacity="0.8"/>
+          <text x="540" y="580" fill="#5e6778" font-size="9.5">0</text><text x="792" y="580" fill="#5e6778" font-size="9.5" text-anchor="end">1</text>
+          <g id="mU" opacity="0"><path d="M0 -4L-6 -14H6Z" fill="#ffd166"/><line y1="-4" y2="16" stroke="#ffd166" stroke-width="1.6"/></g>
+          <text id="mT4" x="540" y="598" fill="#c9d0dc" font-size="11.5">u = —</text>
+          <text id="mT5" x="540" y="616" fill="#e8edf5" font-size="11.5" font-weight="700">joint fact: —</text>
+        </g>
+      </svg></div>
+      <div class="narr" aria-live="polite"><span class="ph" id="narrPh">Ready</span><span id="narrTx">Press <b>Run</b>, or <b>Step</b> to go one stage at a time. Nothing is drawn until you do.</span></div>
+      <div class="legend" aria-hidden="true">
+        <span><i style="background:var(--ph)"></i>photon p (its rotor state)</span>
+        <span><i style="background:repeating-linear-gradient(90deg,var(--ph) 0 3px,transparent 3px 6px)"></i>−p, the same emission</span>
+        <span><i style="background:var(--ph);opacity:.45;height:5px"></i>its polarization line, at half the angle</span>
+        <span><i style="background:var(--al)"></i>Alice's setting a</span>
+        <span><i style="background:var(--bo)"></i>Bob's setting b</span>
+        <span><i style="background:var(--meet)"></i>a record, or M</span>
+      </div>
+    </div>
+
+    <div class="controls" role="group" aria-label="Experiment controls">
+      <div class="grp">
+        <button class="primary" id="btnRun">▶ Run</button>
+        <button id="btnStep" title="One stage of the current pair">Step</button>
+        <button id="btnPair" title="Finish this pair and start the next">Next pair</button>
+      </div>
+      <span class="sep"></span>
+      <div class="grp">
+        <label for="speed">Speed</label>
+        <input type="range" id="speed" min="0" max="11" step="1" value="2">
+        <span class="speed" id="speedLbl"></span>
+      </div>
+      <span class="sep"></span>
+      <div class="grp">
+        <button id="btnK">+1,000 pairs</button>
+        <button id="btnM">+100,000</button>
+      </div>
+      <span class="sep"></span>
+      <div class="grp">
+        <label for="model">Model</label>
+        <select id="model">
+          <option value="D">Rotor meeting · Alice's click read locally</option>
+          <option value="E">Rotor meeting · Bob's click read locally</option>
+          <option value="L">Local: each writes sign⟨record⟩₀</option>
+          <option value="M">Local: each passes by Malus's law</option>
+        </select>
+      </div>
+      <div class="grp">
+        <label for="seed">Seed</label>
+        <input type="text" id="seed" value="20261220" spellcheck="false">
+        <button id="btnReset">Reset</button>
+      </div>
+    </div>
+
+    <div class="panels">
+      <div class="panel" id="inspector">
+        <h3>Inspector <span id="insWhich">no pair yet</span></h3>
+        <div class="inspect-head">
+          <span class="pill" id="insPill">—</span>
+          <label><input type="checkbox" id="gaugeToggle"> show it with −p</label>
+          <button id="btnReplay" title="Animate this pair again, without counting it twice">Replay slowly</button>
+          <button id="btnLive">Back to live</button>
+        </div>
+        <table class="vals" id="insTable"><tbody><tr><td>Run a pair to see its values.</td></tr></tbody></table>
+        <p class="note">Each group is computed by the part named in its heading, from the inputs listed beside it and nothing else. The auditor's rows use knowledge no part of the experiment has (the settings and the photon together); they are checks, not inputs.</p>
+      </div>
+
+      <div class="panel" id="tallies">
+        <h3>Tallies <span id="talN">0 pairs</span></h3>
+        <table class="cells" aria-label="Correlation in each of the four setting pairs">
+          <thead><tr><th></th><th class="bo" id="hb0">b 22.5°</th><th class="bo" id="hb1">b′ 67.5°</th></tr></thead>
+          <tbody>
+            <tr><th class="al" id="ha0">a 0°</th><td id="c00"></td><td id="c01"></td></tr>
+            <tr><th class="al" id="ha1">a′ 45°</th><td id="c10"></td><td id="c11"></td></tr>
+          </tbody>
+        </table>
+        <div class="chsh">
+          <div class="big" id="chshBig">S = —<small></small></div>
+          <svg id="chshGauge" viewBox="0 0 400 64" role="img" aria-label="CHSH score on a scale from 0 to 4, with the local bound at 2 and the quantum bound at 2.83"></svg>
+          <p class="note">S = E(a,b) − E(a,b′) + E(a′,b) + E(a′,b′). E is the mean of x·y in a cell, ± one standard error, √((1 − E²)/N). Any model in which each click is fixed by its own setting and something shared stops at 2 (<code>local_chsh_le</code>); no model of this kind passes 2√2 (<code>chsh_le</code>).</p>
+        </div>
+        <h3 style="margin-top:18px">The four polarizer orientations <span>edit to test</span></h3>
+        <div class="angles">
+          <label class="al">a<input type="number" step="0.5" id="angA0" value="0"></label>
+          <label class="al">a′<input type="number" step="0.5" id="angA1" value="45"></label>
+          <label class="bo">b<input type="number" step="0.5" id="angB0" value="22.5"></label>
+          <label class="bo">b′<input type="number" step="0.5" id="angB1" value="67.5"></label>
+        </div>
+        <p class="note">Physical angles of each analyzer's transmission axis, in degrees. On the Poincaré circle each sits at twice its angle (a polarizer at α is the unit vector at 2α), so the CHSH four, 0°, 45°, 22.5° and 67.5°, are 45° apart all round. Changing them resets the tallies. <button class="small" id="btnCHSH">CHSH angles</button> <button class="small" id="btnEqual">all equal</button></p>
+        <div class="minicharts">
+          <figure><svg id="poincare" viewBox="0 0 400 170" role="img" aria-label="The four settings on the Poincaré circle and as physical analyzers"></svg><figcaption>The four settings: as analyzers (left) and on the Poincaré circle, at twice the angle (right).</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="panel" id="checks">
+        <h3>Audit checks <span>updated live</span></h3>
+        <ul class="checks" id="checkList"></ul>
+        <div class="minicharts">
+          <figure><svg id="corrChart" viewBox="0 0 400 220" role="img" aria-label="Measured correlation against the angle between the analyzers, with three curves: the rotor rule cos 2Δ, the local sign model's straight line, and local Malus's half-strength cosine"></svg><figcaption>E against Δ = β − α: the four cells (dots, ±2σ) over cos 2Δ (white), the local straight line (dashed) and local Malus, ½ cos 2Δ (dotted).</figcaption></figure>
+          <figure><svg id="uHist" viewBox="0 0 400 110" role="img" aria-label="Histogram of the meeting's number u over all pairs; it should be flat"></svg><figcaption id="uCap">The meeting's number u over every pair so far, in 20 bins: flat if the source is uniform.</figcaption></figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="logwrap panel" id="logPanel">
+      <h3>Every pair <span id="logCount">0 logged</span></h3>
+      <div class="logbar">
+        <button id="logNewest">Newest</button>
+        <button id="logPrev">← Older</button>
+        <button id="logNext">Newer →</button>
+        <label>Go to pair # <input type="number" id="logGo" min="1" value="1"></label>
+        <button id="logCsv">Download CSV</button>
+        <span id="logNote">The log keeps only the draws. Every other column is recomputed from them, by the functions below, when you look.</span>
+      </div>
+      <div class="logscroll">
+        <table class="log">
+          <thead><tr>
+            <th>#</th><th class="ph">source draw</th><th class="ph">P°</th><th class="al">A draw</th><th class="al">α</th><th class="bo">B draw</th><th class="bo">β</th>
+            <th class="al">⟨ap⟩₀</th><th class="al">⟨ap⟩₂</th><th class="bo">⟨pb⟩₀</th><th class="bo">⟨pb⟩₂</th>
+            <th>⟨M⟩₀</th><th>⟨M⟩₂</th><th>P(same)</th><th>u</th><th>fact</th><th class="al">x</th><th class="bo">y</th><th>x·y</th>
+          </tr></thead>
+          <tbody id="logBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="why" aria-labelledby="why-title">
+  <div class="wrap">
+    <span class="eyebrow">Why it works · rotors-and-bell.md</span>
+    <h2 id="why-title">The photon meets itself, <em>and drops out.</em></h2>
+    <p class="intro">A polarizer at angle α is the unit vector <code>a</code> at 2α on the polarization plane, and the photon is a unit vector <code>p</code> there. A relation between two directions is their geometric product, <code>uv = u·v + u∧v</code>: a rotor, the angle from one to the other. Each detector forms the rotor between its setting and the photon. Neither record says anything about the other setting, and each alone is random.</p>
+    <div class="eq" aria-label="a p times p b equals a times p p times b equals a b"><span class="al">a</span><span class="ph">p</span> · <span class="ph">p</span><span class="bo">b</span> = <span class="al">a</span>(<span class="ph">pp</span>)<span class="bo">b</span> = <span class="al">a</span><span class="bo">b</span> <span class="dim">   since pp = 1</span></div>
+    <div class="grid three">
+      <article class="card start">
+        <span class="step">01</span>
+        <span class="tag">The middle drops out</span>
+        <h3>Each list random, the comparison fixed</h3>
+        <p>In the meeting's dial the green arc is Alice's record, the angle from <code>a</code> to <code>p</code>, and the blue arc is Bob's, from <code>p</code> to <code>b</code>. Laid end to end they always reach the same place, the angle from <code>a</code> to <code>b</code>, wherever <code>p</code> was. That is <code>middle_drops</code>, proved in any Clifford algebra.</p>
+      </article>
+      <article class="card start">
+        <span class="step">02</span>
+        <span class="tag">The rotor rule</span>
+        <h3>Probability is the half-angle's scalar part, squared</h3>
+        <p>The rotor <code>R = (1 + M)/|1 + M|</code> is half of <code>M</code>: <code>R R = M</code> (<code>rotor_sq</code>). Its scalar part squared, <code>(1 + ⟨M⟩₀)/2</code>, is Malus's law <code>cos²(α − β)</code> whatever photon was emitted (<code>malus</code>), so the correlation is <code>cos 2(α − β)</code> (<code>corr_pol</code>). The rule is also forced: it is the only one a relation alone can have (<code>born_forced</code>).</p>
+      </article>
+      <article class="card start">
+        <span class="step">03</span>
+        <span class="tag">Only relative sign exists</span>
+        <h3><code>p</code> and <code>−p</code> are the same emission</h3>
+        <p>Flip the photon and both records flip, and their product does not change (<code>gauge_compare</code>). So one end's sign is a convention, and only the comparison is a fact. Tick <em>show it with −p</em> in the inspector: Alice's click flips, Bob's flips with it, and the joint fact stays.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="click" aria-labelledby="click-title">
+  <div class="wrap">
+    <span class="eyebrow">What a click is</span>
+    <h2 id="click-title">One click is read at its detector. <em>The other is its relation to the first.</em></h2>
+    <p class="intro">A detector fires in one port, so a click is ±1. In the rotor model (models D and E above) one end's click is read from its own record alone, the sign of the record's bivector part, <code>sign⟨ap⟩₂</code>. That sign flips with <code>p → −p</code>, so reading it chooses the gauge. The other end's click is the first click times the joint fact, and the joint fact is set at the meeting, from the two records. Which end is read first is that gauge choice: switch between D and E and the statistics do not move.</p>
+    <div class="grid three">
+      <article class="card">
+        <span class="tag">The joint fact, deterministic</span>
+        <h3>Nothing is drawn but the source</h3>
+        <p>The records carry the photon's phase as well as the relation. The meeting reads <code>u = frac((arg ap − arg pb)/2π)</code>, which is unchanged by <code>p → −p</code> and the same from either end, and over a uniform source is uniform. "Same" exactly when <code>u &lt; ⟨R⟩₀²</code>. The histogram in the audit panel shows <code>u</code> staying flat.</p>
+      </article>
+      <article class="card">
+        <span class="tag">What it costs</span>
+        <h3>Bob's click is set where the records meet</h3>
+        <p>In model D, Bob's port lights only after the meeting, and the stage draws that arrow. That is the one place this model departs from "each detector holds its own result", Bell's third assumption, and <code>local_chsh_le</code> proves some departure is needed for the cosine. Each list stays 50/50 and blind to the far setting; the audit checks show it.</p>
+      </article>
+      <article class="card">
+        <span class="tag">The control runs</span>
+        <h3>Local readings stop at 2</h3>
+        <p>Choose a local model and each detector writes its own click from its own record before anything is compared. Writing <code>sign⟨ap⟩₀</code> gives the straight line and S = 2; passing the photon by Malus's law gives <code>½ cos 2Δ</code> (<code>malus_local_corr</code>), S ≈ 1.41, and 3/4 agreement at equal settings (<code>malus_local_agree</code>).</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="code" aria-labelledby="code-title">
+  <div class="wrap">
+    <span class="eyebrow">The code that runs</span>
+    <h2 id="code-title">Printed from the page's own script, <em>not copied.</em></h2>
+    <p class="intro">Each block below is the source of a function this page calls, read out of the running script with <code>Function.prototype.toString</code>. A part of the experiment is a function whose arguments are everything it is allowed to know. The same functions are on <code>window.bell</code> in your browser's console. The auditor's second implementation, in complex numbers as <code>Rotors.lean</code> writes them (<code>gp u v = conj u · v</code>), is independent of the first and recomputes every logged pair.</p>
+    <div class="split">
+      <figure class="frame"><div class="bar"><i></i><i></i><i></i><span>the algebra, the source and the detectors</span></div><pre class="code src" id="srcParts"></pre></figure>
+      <figure class="frame"><div class="bar"><i></i><i></i><i></i><span>the meeting, the four models and the auditor</span></div><pre class="code src" id="srcMeet"></pre></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="ledger" aria-labelledby="ledger-title">
+  <div class="wrap">
+    <span class="eyebrow">What is proved, and what is not</span>
+    <h2 id="ledger-title">Proved in Lean, <em>checked here, assumed.</em></h2>
+    <div class="split">
+      <div>
+        <h3 class="new">Proved · CliffordMachine/Rotors.lean</h3>
+        <ul class="ledger">
+          <li><b>The middle drops out</b>, <code>(ap)(pb) = ab</code> for any <code>p</code> of unit square, in any Clifford algebra (<code>middle_drops</code>); <code>p → −p</code> flips both records and keeps the product (<code>gauge_compare</code>).</li>
+          <li><b>Each record alone averages to zero</b> over a source emitting <code>p</code> and <code>−p</code> equally (<code>alice_mean_zero</code>, <code>bob_mean_zero</code>).</li>
+          <li><b>The rotor rule is Malus's law</b>, <code>cos²(α − β)</code> whatever photon was emitted (<code>malus</code>), the correlation <code>cos 2(α − β)</code> (<code>corr_pol</code>), and the rule is forced (<code>born_forced</code>).</li>
+          <li><b>CHSH</b> reaches 2√2 at these four angles (<code>chsh_pol</code>) and never more (<code>chsh_le</code>); any local model stops at 2 (<code>local_chsh_le</code>, <code>no_local_rel</code>).</li>
+          <li><b>The joint distribution</b> <code>(1 + xy cos 2(α − β))/4</code> equals quantum mechanics' for <code>(|HH⟩ + |VV⟩)/√2</code> (<code>relJoint_eq_quantum</code>), with marginals 1/2 whatever either setting.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Checked, not proved · and what the run assumes</h3>
+        <ul class="ledger">
+          <li><b>That the deterministic meeting gives that distribution</b> is checked by <code>RotorBellBench</code> (models D and E, CHSH 2.831 and 2.828 over 400,000 pairs per setting) and by this page, not proved in Lean.</li>
+          <li><b>One click is set at the meeting.</b> In model D Bob's, in model E Alice's. The stage draws it so; this is the departure from Bell's third assumption, not hidden.</li>
+          <li><b>The settings are chosen by each side's own generator</b>, seeded apart from the source's; the source function takes no setting, and each draw is in the log.</li>
+          <li><b>Pseudo-random numbers.</b> The source and the choosers use <code>mulberry32</code>, seeded from the text in the Seed box, so the same seed gives the same run, pair for pair.</li>
+          <li><b>Polarization only, settings in a plane.</b> Spin-½ in space is proved too (<code>compare3</code>, <code>born3</code>) but not run here.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid three" style="margin-top:40px">
+      <article class="card repo">
+        <span class="glyph"><img src="img/portfolio/cott.svg" alt=""></span>
+        <span class="tag">The proofs</span>
+        <h3><a href="https://github.com/sibarum/cott-lean/blob/develop/CliffordMachine/Rotors.lean">Rotors.lean</a></h3>
+        <p>112 theorems on Lean's standard axioms: the cancellation, the gauge, the rotor rule, both CHSH bounds, GHZ and spin-½.</p>
+        <span class="role">cott-lean · CliffordMachine</span>
+      </article>
+      <article class="card repo">
+        <span class="glyph">¶</span>
+        <span class="tag">The working note</span>
+        <h3><a href="https://github.com/sibarum/cott-lean/blob/develop/CliffordMachine/docs/rotors-and-bell.md">rotors-and-bell.md</a></h3>
+        <p>The reading behind it, labelled as interpretation: distinctions as vectors, a photon as a rotor, what a click is, and the open questions.</p>
+        <span class="role">CliffordMachine/docs</span>
+      </article>
+      <article class="card repo">
+        <span class="glyph">J</span>
+        <span class="tag">The bench</span>
+        <h3><a href="https://github.com/sibarum/cott-lean/blob/develop/tools/RotorBellBench.java">RotorBellBench.java</a></h3>
+        <p>The same models in Java, run with <code>java tools/RotorBellBench.java</code>: the cancellation to 5e-16, cos 2Δ at every angle, CHSH, and the gauge.</p>
+        <span class="role">tools/ · one file, no dependencies</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<nav class="next" aria-label="Back">
+  <div class="wrap">
+    <a class="to" href="cott.html" style="--to:var(--cott)"><img src="img/portfolio/cott.svg" alt=""><span><small>Back to · 02</small><b>COTT</b></span></a>
+  </div>
+</nav>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Designed by James · written with <a href="https://claude.com/claude-code">Claude Code</a> · code Apache-2.0, docs CC BY 4.0</span>
+    <nav aria-label="More">
+      <a href="./">All projects</a>
+      <a href="method.html">How it's made</a>
+      <a href="https://github.com/sibarum">GitHub</a>
+      <a href="https://x.com/DoozerDiffuser" rel="me">@DoozerDiffuser on X</a>
+    </nav>
+  </div>
+</footer>
+
+<script id="model-src">
+// ===================================================================================================
+// The experiment. Each part is a function, and its arguments are everything it is allowed to know.
+// Algebra: Cl(2,0) on the polarization plane. A vector x e1 + y e2 is {x, y}; a rotor s + b e12 is {s, b}.
+// ===================================================================================================
+
+/** The geometric product of two vectors: uv = u·v + (u∧v) e12. */
+function vecMul(u, v) {
+  return { s: u.x * v.x + u.y * v.y, b: u.x * v.y - u.y * v.x };
+}
+
+/** The product of two rotors (even multivectors), e12 e12 = −1. */
+function rotMul(m, n) {
+  return { s: m.s * n.s - m.b * n.b, b: m.s * n.b + m.b * n.s };
+}
+
+/** An analyzer at deg degrees is the unit vector at twice that angle (the Poincaré circle). */
+function polarizer(deg) {
+  const t = 2 * deg * Math.PI / 180;
+  return { x: Math.cos(t), y: Math.sin(t) };
+}
+
+/** The source. Knows only its own draw in [0, 1); emits the photon p, a unit vector. Both ends receive this p. */
+function source(draw) {
+  const P = 2 * Math.PI * draw;
+  return { x: Math.cos(P), y: Math.sin(P) };
+}
+
+/** A setting chooser. Knows only its own draw and its two options. */
+function choose(draw, option0, option1) {
+  return draw < 0.5 ? 0 : 1;
+}
+
+/** Alice's detector. Knows only her setting and the photon she meets. Her record is the rotor a p. */
+function aliceRecord(settingDeg, photon) {
+  return vecMul(polarizer(settingDeg), photon);
+}
+
+/** Bob's detector. Knows only his setting and the photon he meets. His record is the rotor p b. */
+function bobRecord(photon, settingDeg) {
+  return vecMul(photon, polarizer(settingDeg));
+}
+
+/** A click read from one record alone: the sign of its bivector part. */
+function clickOf(record) {
+  return record.b >= 0 ? +1 : -1;
+}
+</script>
+<script id="meet-src">
+/** The meeting. Knows only the two records: never a setting, never the photon. */
+function meeting(recA, recB) {
+  const M = rotMul(recA, recB);                           // (ap)(pb) = a(pp)b = ab
+  const n = Math.hypot(1 + M.s, M.b);                      // |1 + M|
+  const R = n < 1e-12 ? { s: 0, b: 1 }                     // M = −1: opposite settings, never the same
+                      : { s: (1 + M.s) / n, b: M.b / n };  // R = (1 + M)/|1 + M|, so R R = M
+  const pSame = R.s * R.s;                                 // the rotor rule, ⟨R⟩₀²
+  const turn = (Math.atan2(recA.b, recA.s) - Math.atan2(recB.b, recB.s)) / (2 * Math.PI);
+  const u = turn - Math.floor(turn);                       // the photon's phase as the two records hold it
+  return { M, R, pSame, u, same: u < pSame };              // the joint fact: "same" iff u < ⟨R⟩₀²
+}
+
+/**
+ * The four ways of turning records into clicks.
+ * D, E: one click read locally from its own record, the other set at the meeting as that click times the fact.
+ * L, M: each detector writes its own click from its own record; the meeting only compares the two bits.
+ * coinA, coinB are local draws, used by model M only.
+ */
+const MODELS = {
+  D(recA, recB) {
+    const x = clickOf(recA);                               // at Alice's detector
+    const m = meeting(recA, recB);
+    return { x, y: x * (m.same ? 1 : -1), m };             // Bob's click: written at the meeting
+  },
+  E(recA, recB) {
+    const y = clickOf(recB);                               // at Bob's detector
+    const m = meeting(recA, recB);
+    return { x: y * (m.same ? 1 : -1), y, m };             // Alice's click: written at the meeting
+  },
+  L(recA, recB) {
+    return { x: recA.s >= 0 ? 1 : -1, y: recB.s >= 0 ? 1 : -1, m: null };
+  },
+  M(recA, recB, coinA, coinB) {
+    return { x: coinA < (1 + recA.s) / 2 ? 1 : -1, y: coinB < (1 + recB.s) / 2 ? 1 : -1, m: null };
+  },
+};
+
+/** One pair, start to finish, from its draws. Deterministic: the same draws always give the same pair. */
+function runPair(model, angles, d) {
+  const p = source(d.src);                                 // emitted before any setting exists
+  const ia = choose(d.chA, angles.a[0], angles.a[1]);
+  const ib = choose(d.chB, angles.b[0], angles.b[1]);
+  const alpha = angles.a[ia], beta = angles.b[ib];
+  const recA = aliceRecord(alpha, p);
+  const recB = bobRecord(p, beta);
+  const out = MODELS[model](recA, recB, d.coinA, d.coinB);
+  return { d, p, ia, ib, alpha, beta, recA, recB, ...out };
+}
+
+/**
+ * The auditor: a second implementation, in complex numbers as Rotors.lean writes them (gp u v = conj u · v,
+ * pol α = e^{2iα}), from the draws and angles directly. It shares no function with the experiment.
+ */
+function audit(model, angles, d) {
+  const P = 2 * Math.PI * d.src;
+  const A = 2 * Math.PI / 180 * angles.a[d.chA < 0.5 ? 0 : 1];
+  const B = 2 * Math.PI / 180 * angles.b[d.chB < 0.5 ? 0 : 1];
+  const recA = { re: Math.cos(P - A), im: Math.sin(P - A) };   // conj(e^{iA}) e^{iP}
+  const recB = { re: Math.cos(B - P), im: Math.sin(B - P) };   // conj(e^{iP}) e^{iB}
+  const pSame = (1 + Math.cos(B - A)) / 2;                     // malus: cos²(α − β)
+  const u = (((2 * P - A - B) / (2 * Math.PI)) % 1 + 1) % 1;
+  const fact = u < pSame ? 1 : -1;
+  if (model === 'D') { const x = recA.im >= 0 ? 1 : -1; return { x, y: x * fact, pSame, u, ab: { s: Math.cos(B - A), b: Math.sin(B - A) } }; }
+  if (model === 'E') { const y = recB.im >= 0 ? 1 : -1; return { x: y * fact, y, pSame, u, ab: { s: Math.cos(B - A), b: Math.sin(B - A) } }; }
+  if (model === 'L') return { x: recA.re >= 0 ? 1 : -1, y: recB.re >= 0 ? 1 : -1, pSame, u, ab: { s: Math.cos(B - A), b: Math.sin(B - A) } };
+  return { x: d.coinA < (1 + recA.re) / 2 ? 1 : -1, y: d.coinB < (1 + recB.re) / 2 ? 1 : -1, pSame, u, ab: { s: Math.cos(B - A), b: Math.sin(B - A) } };
+}
+
+/** The pseudo-random generator for every draw: mulberry32, one stream per part, seeded from the Seed box. */
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** Each part's stream gets its own seed: FNV-1a of the seed text and the part's name. */
+function streamSeed(seedText, part) {
+  let h = 0x811c9dc5;
+  for (const ch of seedText + '/' + part) { h ^= ch.charCodeAt(0); h = Math.imul(h, 0x01000193); }
+  return h >>> 0;
+}
+</script>
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const DEG = 180 / Math.PI, TAU = 2 * Math.PI;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const MODEL_NAMES = { D: 'Rotor meeting, Alice read locally', E: 'Rotor meeting, Bob read locally', L: 'Local sign', M: 'Local Malus' };
+  const SPEEDS = [
+    { pps: 0.1, label: '1 pair per 10 s · narrated' }, { pps: 0.2, label: '1 pair per 5 s' }, { pps: 0.4, label: '1 pair per 2.5 s' },
+    { pps: 1, label: '1 pair per second' }, { pps: 2, label: '2 pairs per second' }, { pps: 5, label: '5 pairs/s' },
+    { pps: 20, label: '20 pairs/s' }, { pps: 100, label: '100 pairs/s' }, { pps: 1000, label: '1,000 pairs/s' },
+    { pps: 5000, label: '5,000 pairs/s' }, { pps: 20000, label: '20,000 pairs/s' }, { pps: 100000, label: '100,000 pairs/s' },
+  ];
+  const ANIMATED_MAX = 2;   // at or below this many pairs per second, every pair is animated stage by stage
+  const PHASES = ['Emission', 'In flight', 'Analyzers', 'Local click', 'Records sent', 'The meeting', 'Tallied'];
+  const LOG_MAX = 2000000;
+
+  // ------------------------------------------------------------------ state
+  const S = {
+    seed: '20261220', model: 'D',
+    angles: { a: [0, 45], b: [22.5, 67.5] },
+    rng: null, running: false, speedIdx: 2,
+    cur: null, phase: -1, t: 0, replay: false, viewing: null, gauge: false,
+    tally: null, log: null, acc: 0, last: 0,
+  };
+
+  function newTally() {
+    return {
+      n: 0, cells: [0, 1, 2, 3].map(() => ({ n: 0, xy: 0, x: 0, y: 0, same: 0 })),
+      maxMid: 0, gaugeOk: 0, gaugeN: 0, agree: 0, agreeN: 0, uHist: new Array(20).fill(0), lastCell: -1,
+    };
+  }
+  function newLog() {
+    const cap = 4096;
+    return { n: 0, cap, src: new Float64Array(cap), chA: new Float64Array(cap), chB: new Float64Array(cap), coinA: new Float64Array(cap), coinB: new Float64Array(cap) };
+  }
+  function logPush(d) {
+    const L = S.log;
+    if (L.n >= LOG_MAX) return false;
+    if (L.n === L.cap) {
+      const cap = Math.min(LOG_MAX, L.cap * 2);
+      for (const k of ['src', 'chA', 'chB', 'coinA', 'coinB']) { const a = new Float64Array(cap); a.set(L[k]); L[k] = a; }
+      L.cap = cap;
+    }
+    L.src[L.n] = d.src; L.chA[L.n] = d.chA; L.chB[L.n] = d.chB; L.coinA[L.n] = d.coinA; L.coinB[L.n] = d.coinB;
+    L.n++;
+    return true;
+  }
+  function logDraws(i) { const L = S.log; return { src: L.src[i], chA: L.chA[i], chB: L.chB[i], coinA: L.coinA[i], coinB: L.coinB[i] }; }
+
+  function resetRun() {
+    S.seed = $('seed').value.trim() || '0';
+    S.model = $('model').value;
+    S.rng = {
+      src: mulberry32(streamSeed(S.seed, 'source')),
+      chA: mulberry32(streamSeed(S.seed, 'alice-chooser')),
+      chB: mulberry32(streamSeed(S.seed, 'bob-chooser')),
+      coinA: mulberry32(streamSeed(S.seed, 'alice-coin')),
+      coinB: mulberry32(streamSeed(S.seed, 'bob-coin')),
+    };
+    S.tally = newTally(); S.log = newLog();
+    S.cur = null; S.phase = -1; S.t = 0; S.replay = false; S.viewing = null; S.acc = 0; S.logTop = null;
+    $('gaugeToggle').checked = false; S.gauge = false;
+    setLabels();
+    renderStage();
+    renderPanels(true);
+    narrate('Ready', 'Press <b>Run</b>, or <b>Step</b> to go one stage at a time. Nothing is drawn until you do.');
+  }
+
+  /** Draw the next pair's numbers, in the order they happen: the source first, then each chooser. */
+  function draws() {
+    const r = S.rng;
+    const d = { src: r.src(), chA: 0, chB: 0, coinA: NaN, coinB: NaN };
+    d.chA = r.chA(); d.chB = r.chB();
+    if (S.model === 'M') { d.coinA = r.coinA(); d.coinB = r.coinB(); }
+    return d;
+  }
+
+  function pairFor(d, gauge) {
+    // the gauge view: the same pair with the photon p replaced by −p (the source's draw moved half a turn)
+    if (gauge) d = { ...d, src: (d.src + 0.5) % 1 };
+    return runPair(S.model, S.angles, d);
+  }
+
+  /** Count one pair, and run every audit check on it. */
+  function tallyPair(pr, idx) {
+    const T = S.tally, c = pr.ia * 2 + pr.ib, cell = T.cells[c];
+    cell.n++; cell.xy += pr.x * pr.y; cell.x += pr.x; cell.y += pr.y; if (pr.x === pr.y) cell.same++;
+    T.n++; T.lastCell = c;
+    // auditor: the middle drops out (needs a and b, which only the auditor has)
+    const ab = vecMul(polarizer(pr.alpha), polarizer(pr.beta));
+    const Mx = rotMul(pr.recA, pr.recB);
+    T.maxMid = Math.max(T.maxMid, Math.hypot(Mx.s - ab.s, Mx.b - ab.b));
+    // auditor: the gauge, p → −p
+    const g = pairFor(pr.d, true);
+    T.gaugeN++;
+    const recFlip = Math.abs(g.recA.s + pr.recA.s) < 1e-12 && Math.abs(g.recA.b + pr.recA.b) < 1e-12 && Math.abs(g.recB.s + pr.recB.s) < 1e-12 && Math.abs(g.recB.b + pr.recB.b) < 1e-12;
+    const factKept = g.x * g.y === pr.x * pr.y;
+    if (recFlip && factKept) T.gaugeOk++;
+    // auditor: the second implementation
+    const a2 = audit(S.model, S.angles, pr.d);
+    T.agreeN++; if (a2.x === pr.x && a2.y === pr.y) T.agree++;
+    if (pr.m) T.uHist[Math.min(19, Math.floor(pr.m.u * 20))]++;
+    return idx;
+  }
+
+  function nextPair() {
+    const d = draws();
+    const pr = pairFor(d, false);
+    pr.idx = S.log.n + 1;
+    logPush(d);
+    return pr;
+  }
+
+  function bulk(n) {
+    let last = null;
+    for (let i = 0; i < n; i++) { last = nextPair(); tallyPair(last, last.idx); }
+    return last;
+  }
+
+  // ------------------------------------------------------------------ loop
+  function frame(now) {
+    const dt = Math.min(0.25, (now - (S.last || now)) / 1000);
+    S.last = now;
+    if (S.running) {
+      const pps = SPEEDS[S.speedIdx].pps;
+      if (pps <= ANIMATED_MAX && !reduceMotion) {
+        advance(dt * pps * PHASES.length);
+      } else if (pps <= ANIMATED_MAX) {
+        // reduced motion: no tweening, one stage at a time
+        S.acc += dt * pps * PHASES.length;
+        while (S.acc >= 1) { S.acc -= 1; stepPhase(); }
+      } else {
+        S.acc += dt * pps;
+        let n = Math.floor(S.acc); S.acc -= n;
+        const t0 = performance.now();
+        let last = null;
+        while (n > 0) {
+          const k = Math.min(n, 2000);
+          last = bulk(k) || last; n -= k;
+          if (performance.now() - t0 > 12) { S.acc = 0; break; }
+        }
+        if (last) { S.cur = last; S.phase = PHASES.length - 1; S.t = 1; S.replay = false; S.viewing = null; S.gauge = false; $('gaugeToggle').checked = false; narrateFast(); }
+      }
+    }
+    renderStage();
+    renderPanels(false);
+    requestAnimationFrame(frame);
+  }
+
+  /** Advance animated time by k stages. */
+  function advance(k) {
+    if (!S.cur || S.phase < 0) { startPair(); return; }
+    S.t += k;
+    while (S.t >= 1) {
+      S.t -= 1;
+      if (S.phase >= PHASES.length - 1) { if (S.replay) { S.replay = false; S.running = false; setRunBtn(); S.t = 1; return; } startPair(); return; }
+      enterPhase(S.phase + 1);
+    }
+  }
+
+  function startPair() {
+    S.cur = nextPair(); S.viewing = null; S.replay = false; S.gauge = false; $('gaugeToggle').checked = false;
+    S.phase = 0; S.t = 0; narratePhase();
+  }
+
+  function enterPhase(ph) {
+    S.phase = ph;
+    if (ph === PHASES.length - 1 && !S.replay && !S.cur.counted) { S.cur.counted = true; tallyPair(S.cur, S.cur.idx); }
+    narratePhase();
+  }
+
+  /** Step: finish the current stage and move to the next. */
+  function stepPhase() {
+    if (!S.cur || S.phase < 0 || (S.phase >= PHASES.length - 1 && S.t >= 1 && !S.replay)) { startPair(); S.t = 1; return; }
+    if (S.t < 1) { S.t = 1; return; }
+    if (S.phase >= PHASES.length - 1) { S.replay = false; startPair(); S.t = 1; return; }
+    enterPhase(S.phase + 1); S.t = 1;
+  }
+
+  function finishPair() {
+    if (S.cur && S.phase >= 0 && S.phase < PHASES.length - 1) { enterPhase(PHASES.length - 1); S.t = 1; }
+    else { startPair(); enterPhase(PHASES.length - 1); S.t = 1; }
+  }
+
+  // ------------------------------------------------------------------ narration
+  const f = (v, d = 4) => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(d);
+  const fu = (v, d = 4) => v.toFixed(d);
+  const deg = (v, d = 1) => (Math.round(v * 10 ** d) / 10 ** d).toFixed(d) + '°';
+  const sgn = (v) => (v > 0 ? '+1' : '−1');
+  const angOf = (pr) => ({ P: Math.atan2(pr.p.y, pr.p.x) });
+  const names = () => ({ a: ['a', 'a′'], b: ['b', 'b′'] });
+
+  function narrate(ph, html) { $('narrPh').textContent = ph; $('narrTx').innerHTML = html; }
+  function narrateFast() {
+    const pr = S.cur;
+    narrate('Running fast', `Pair <b>#${pr.idx.toLocaleString()}</b> shown, the last of this frame. At this speed pairs are counted without animation; pause, or click any row of the log, to inspect one.`);
+  }
+  function narratePhase() {
+    const pr = S.cur, ph = S.phase, nm = names();
+    if (!pr) return;
+    const P = (angOf(pr).P * DEG + 360) % 360;
+    const loc = S.model === 'E' ? 'Bob' : 'Alice', other = S.model === 'E' ? 'Alice' : 'Bob';
+    const tag = (S.replay ? 'Replay · ' : '') + (S.gauge ? '−p view · ' : '');
+    const lines = [
+      () => `The source draws <b>${fu(pr.d.src)}</b>, so the photon is <b>p</b> at P = <b>${deg(P)}</b> on the Poincaré circle (polarization line at ${deg(P / 2)}). Both photons leave carrying this one p. No setting has been chosen yet, and the source never sees one.`,
+      () => `In flight. Alice's chooser draws <b>${fu(pr.d.chA)}</b> → <b>${nm.a[pr.ia]}</b> (${pr.alpha}°); Bob's draws <b>${fu(pr.d.chB)}</b> → <b>${nm.b[pr.ib]}</b> (${pr.beta}°). Each chooser has its own generator; neither knows p or the other's choice.`,
+      () => `Each photon meets its own analyzer. Alice's detector forms <b>ap</b> = ${f(pr.recA.s)} ${f(pr.recA.b)}e₁₂, the angle from a to p; Bob's forms <b>pb</b> = ${f(pr.recB.s)} ${f(pr.recB.b)}e₁₂, from p to b. Each alone is as random as p is.`,
+      () => S.model === 'D' || S.model === 'E'
+        ? `${loc}'s click is read from ${loc === 'Alice' ? 'her' : 'his'} own record alone: sign⟨${loc === 'Alice' ? 'ap' : 'pb'}⟩₂ = <b>${sgn(loc === 'Alice' ? pr.x : pr.y)}</b>. ${other}'s port stays dark: ${other === 'Alice' ? 'her' : 'his'} click has no sign relative to this one until the records meet.`
+        : S.model === 'L'
+          ? `Each detector writes its own click now, from its own record: x = sign⟨ap⟩₀ = <b>${sgn(pr.x)}</b>, y = sign⟨pb⟩₀ = <b>${sgn(pr.y)}</b>.`
+          : `Each detector passes its photon by Malus's law with its own coin: Alice's coin ${fu(pr.d.coinA)} vs ${fu((1 + pr.recA.s) / 2)} → <b>${sgn(pr.x)}</b>; Bob's ${fu(pr.d.coinB)} vs ${fu((1 + pr.recB.s) / 2)} → <b>${sgn(pr.y)}</b>.`,
+      () => S.model === 'D' || S.model === 'E'
+        ? `The records, not the settings, go to the meeting: <b>ap</b> and <b>pb</b>. ${loc}'s click goes nowhere; it is already written.`
+        : `The two clicks go to the meeting, which only compares them.`,
+      () => pr.m
+        ? `The meeting multiplies the records: M = (ap)(pb) = <b>${f(pr.m.M.s)} ${f(pr.m.M.b)}e₁₂</b>. p has dropped out: the arcs add to the angle from a to b, wherever p was. P(same) = ⟨R⟩₀² = <b>${fu(pr.m.pSame)}</b>; the photon's phase u = <b>${fu(pr.m.u)}</b> ${pr.m.same ? '&lt;' : '≥'} ${fu(pr.m.pSame)}, so the joint fact is <b>${pr.m.same ? 'same' : 'different'}</b>, and ${other}'s click is ${loc === 'Alice' ? 'x' : 'y'} × fact = <b>${sgn(S.model === 'E' ? pr.x : pr.y)}</b>.`
+        : `The meeting compares the bits: x·y = <b>${sgn(pr.x * pr.y)}</b>. In a local model nothing else happens here.`,
+      () => S.replay ? `Replayed only; this pair was counted once already, as #${pr.idx.toLocaleString()}.` : `Pair <b>#${pr.idx.toLocaleString()}</b> counted in cell (${nm.a[pr.ia]}, ${nm.b[pr.ib]}): x·y = <b>${sgn(pr.x * pr.y)}</b>.`,
+    ];
+    narrate(tag + `${ph + 1}/7 · ${PHASES[ph]}`, lines[ph]());
+  }
+
+  // ------------------------------------------------------------------ stage
+  const set = (el, attrs) => { el = typeof el === 'string' ? $(el) : el; for (const k in attrs) el.setAttribute(k, attrs[k]); return el; };
+  const pt = (cx, cy, r, a) => [cx + r * Math.cos(a), cy - r * Math.sin(a)];
+  const wrapPi = (a) => { a = ((a + Math.PI) % TAU + TAU) % TAU - Math.PI; return a; };
+  function arcPath(cx, cy, r, a0, a1) {
+    const d = a1 - a0;
+    if (Math.abs(d) < 1e-9) return '';
+    const [x0, y0] = pt(cx, cy, r, a0), [x1, y1] = pt(cx, cy, r, a1);
+    return `M${x0.toFixed(2)} ${y0.toFixed(2)}A${r} ${r} 0 ${Math.abs(d) > Math.PI ? 1 : 0} ${d > 0 ? 0 : 1} ${x1.toFixed(2)} ${y1.toFixed(2)}`;
+  }
+  function ray(id, cx, cy, r, a, show = true) {
+    const [x, y] = pt(cx, cy, r, a);
+    set(id, { x1: cx, y1: cy, x2: show ? x.toFixed(2) : cx, y2: show ? y.toFixed(2) : cy, visibility: show ? 'visible' : 'hidden' });
+  }
+  function label(id, cx, cy, r, a, show = true) {
+    const [x, y] = pt(cx, cy, r, a);
+    set(id, { x: x.toFixed(1), y: (y + 4).toFixed(1), opacity: show ? 1 : 0 });
+  }
+  const ease = (t) => (reduceMotion ? 1 : t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
+  function lamp(id, on, color) {
+    const g = $(id), r = g.querySelector('rect'), tx = g.querySelector('text');
+    set(r, { fill: on ? color : '#0f1218', 'fill-opacity': on ? 0.22 : 1, stroke: on ? color : '#2a3140' });
+    set(tx, { fill: on ? color : '#5e6778' });
+  }
+  function pill(id, state, color) { // state: 0 off, 1 chosen
+    const g = $(id), r = g.querySelector('rect'), tx = g.querySelector('text');
+    set(r, { fill: state ? color : '#0f1218', 'fill-opacity': state ? 0.2 : 1, stroke: state ? color : '#2a3140' });
+    set(tx, { fill: state ? color : '#9aa3b5' });
+  }
+  function grating(gid, cx, cy, degAngle, color) {
+    const g = $(gid);
+    if (g.dataset.k !== String(degAngle)) {
+      g.dataset.k = String(degAngle);
+      let s = '';
+      for (let k = -4; k <= 4; k++) s += `<line x1="${cx - 50}" y1="${cy + k * 9}" x2="${cx + 50}" y2="${cy + k * 9}" stroke="${color}" stroke-opacity="0.22" stroke-width="1"/>`;
+      g.innerHTML = s;
+      g.setAttribute('transform', `rotate(${-degAngle} ${cx} ${cy})`);
+    }
+  }
+  function axisLine(id, cx, cy, degAngle, len, show = true) {
+    const t = degAngle * Math.PI / 180, dx = len * Math.cos(t), dy = -len * Math.sin(t);
+    set(id, { x1: show ? cx - dx : cx, y1: show ? cy - dy : cy, x2: show ? cx + dx : cx, y2: show ? cy + dy : cy });
+  }
+  function along(pathId, t) { const p = $(pathId), L = p.getTotalLength(), q = p.getPointAtLength(L * t); return [q.x, q.y]; }
+
+  function setLabels() {
+    const A = S.angles, nm = names();
+    $('pillA0t').textContent = `${nm.a[0]} ${A.a[0]}°`; $('pillA1t').textContent = `${nm.a[1]} ${A.a[1]}°`;
+    $('pillB0t').textContent = `${nm.b[0]} ${A.b[0]}°`; $('pillB1t').textContent = `${nm.b[1]} ${A.b[1]}°`;
+    $('ha0').textContent = `a ${A.a[0]}°`; $('ha1').textContent = `a′ ${A.a[1]}°`;
+    $('hb0').textContent = `b ${A.b[0]}°`; $('hb1').textContent = `b′ ${A.b[1]}°`;
+    drawPoincare();
+  }
+
+  function renderStage() {
+    const pr = S.cur, ph = S.phase, t = S.t;
+    const has = pr && ph >= 0;
+    const at = (k) => has && (ph > k || (ph === k && t > 0)); // stage k has begun
+    const done = (k) => has && (ph > k || (ph === k && t >= 1));
+    const te = (k) => (!has ? 0 : ph > k ? 1 : ph < k ? 0 : ease(Math.min(1, t)));
+    const P = has ? Math.atan2(pr.p.y, pr.p.x) : 0;
+    const AL = '#3ee6a0', BO = '#8fa8ff';
+
+    // source and emitted state
+    set('srcGlow', { opacity: has && ph === 0 ? (1 - Math.abs(t - 0.5) * 2) * 0.9 : 0 });
+    const showP = has;
+    ray('sdP', 600, 336, 40, P, showP); ray('sdNeg', 600, 336, 40, P + Math.PI, showP);
+    label('sdPl', 600, 336, 56, P, showP); label('sdNl', 600, 336, 56, P + Math.PI, showP);
+    const [lx, ly] = pt(0, 0, 30, P / 2);
+    set('sdLine', { x1: showP ? 600 - lx : 600, y1: showP ? 336 - ly : 336, x2: showP ? 600 + lx : 600, y2: showP ? 336 + ly : 336 });
+    $('sdTxt').textContent = showP ? `P = ${deg((P * DEG + 360) % 360)}  ·  line at ${deg(((P * DEG + 360) % 360) / 2)}` : 'P = —';
+
+    // photons in flight: from the source (phase 0) to the analyzers (end of phase 1)
+    const flight = te(1);
+    const inFlight = has && (ph === 0 ? t > 0.5 : ph === 1 || (ph === 2 && t < 0.35));
+    const xA = 600 - (600 - 360) * flight, xB = 600 + (840 - 600) * flight;
+    set('phA', { transform: `translate(${xA} 170)`, opacity: inFlight ? 1 : 0 });
+    set('phB', { transform: `translate(${xB} 170)`, opacity: inFlight ? 1 : 0 });
+    ray('phAarr', 0, 0, 10, P, true); ray('phBarr', 0, 0, 10, P, true);
+    set('relArc', { d: `M${xA} 186Q600 ${200 + 40 * (0.3 + flight)} ${xB} 186`, opacity: inFlight && xB - xA > 40 ? 0.9 : 0 });
+    set('relLbl', { opacity: inFlight && xB - xA > 300 ? 1 : 0 });
+
+    // choosers: decided half-way through the flight
+    const chosen = has && (ph > 1 || (ph === 1 && t >= 0.5));
+    pill('pillA0', chosen && pr.ia === 0, AL); pill('pillA1', chosen && pr.ia === 1, AL);
+    pill('pillB0', chosen && pr.ib === 0, BO); pill('pillB1', chosen && pr.ib === 1, BO);
+    $('drawA').textContent = chosen ? `draw ${fu(pr.d.chA)} ${pr.d.chA < 0.5 ? '< 0.5' : '≥ 0.5'} → ${names().a[pr.ia]}` : (has ? 'not chosen yet' : 'draw —');
+    $('drawB').textContent = chosen ? `draw ${fu(pr.d.chB)} ${pr.d.chB < 0.5 ? '< 0.5' : '≥ 0.5'} → ${names().b[pr.ib]}` : (has ? 'not chosen yet' : 'draw —');
+
+    // analyzers
+    const A = S.angles;
+    const alpha = chosen ? pr.alpha : null, beta = chosen ? pr.beta : null;
+    grating('gratA', 360, 170, alpha ?? 0, alpha == null ? '#2a3140' : AL);
+    grating('gratB', 840, 170, beta ?? 0, beta == null ? '#2a3140' : BO);
+    axisLine('axisA', 360, 170, alpha ?? 0, 36, alpha != null);
+    axisLine('axisB', 840, 170, beta ?? 0, 36, beta != null);
+    axisLine('ghostA', 360, 170, chosen ? A.a[1 - pr.ia] : 0, 36, chosen);
+    axisLine('ghostB', 840, 170, chosen ? A.b[1 - pr.ib] : 0, 36, chosen);
+    $('anaAt').textContent = chosen ? `analyzer at α = ${pr.alpha}°  (a at ${2 * pr.alpha}°)` : 'analyzer: waiting for a setting';
+    $('anaBt').textContent = chosen ? `analyzer at β = ${pr.beta}°  (b at ${2 * pr.beta}°)` : 'analyzer: waiting for a setting';
+
+    // records
+    const rec = at(2), recT = te(2);
+    const Aa = chosen ? 2 * pr.alpha * Math.PI / 180 : 0, Bb = chosen ? 2 * pr.beta * Math.PI / 180 : 0;
+    ray('rAa', 250, 350, 48, Aa, rec); ray('rAp', 250, 350, 48, P, rec); ray('rAneg', 250, 350, 48, P + Math.PI, rec);
+    label('rAal', 250, 350, 64, Aa, rec); label('rApl', 250, 350, 64, P, rec);
+    const dA = wrapPi(P - Aa), dB = wrapPi(Bb - P);
+    set('rAarc', { d: rec ? arcPath(250, 350, 30, Aa, Aa + dA * recT) : '' });
+    ray('rBb', 950, 350, 48, Bb, rec); ray('rBp', 950, 350, 48, P, rec); ray('rBneg', 950, 350, 48, P + Math.PI, rec);
+    label('rBbl', 950, 350, 64, Bb, rec); label('rBpl', 950, 350, 64, P, rec);
+    set('rBarc', { d: rec ? arcPath(950, 350, 30, P, P + dB * recT) : '' });
+    $('rAt1').textContent = rec ? `⟨ap⟩₀ = ${f(pr.recA.s)}  (a·p)` : '⟨ap⟩₀ = —';
+    $('rAt2').textContent = rec ? `⟨ap⟩₂ = ${f(pr.recA.b)}  (a∧p)` : '⟨ap⟩₂ = —';
+    $('rBt1').textContent = rec ? `⟨pb⟩₀ = ${f(pr.recB.s)}  (p·b)` : '⟨pb⟩₀ = —';
+    $('rBt2').textContent = rec ? `⟨pb⟩₂ = ${f(pr.recB.b)}  (p∧b)` : '⟨pb⟩₂ = —';
+
+    // clicks
+    const relational = S.model === 'D' || S.model === 'E';
+    const localA = S.model !== 'E', localB = S.model !== 'D';
+    const clickLocal = at(3), clickSet = at(6) || done(5);
+    const showX = has && (localA ? clickLocal : clickSet), showY = has && (localB ? clickLocal : clickSet);
+    lamp('lampAp', showX && pr.x > 0, AL); lamp('lampAm', showX && pr.x < 0, AL);
+    lamp('lampBp', showY && pr.y > 0, BO); lamp('lampBm', showY && pr.y < 0, BO);
+    $('lampAnote').textContent = !has ? 'click' : showX ? `x = ${sgn(pr.x)}${localA ? '  (local)' : '  (set at meeting)'}` : (localA ? 'click: not yet' : 'click: set at the meeting');
+    $('lampBnote').textContent = !has ? 'click' : showY ? `y = ${sgn(pr.y)}${localB ? '  (local)' : '  (set at meeting)'}` : (localB ? 'click: not yet' : 'click: set at the meeting');
+
+    // packets to the meeting
+    const pk = has && ph === 4;
+    const pkT = te(4);
+    if (pk) { const [ax, ay] = along('chanA', pkT), [bx, by] = along('chanB', pkT); set('pktA', { transform: `translate(${ax} ${ay})`, opacity: 1 }); set('pktB', { transform: `translate(${bx} ${by})`, opacity: 1 }); }
+    else { set('pktA', { opacity: 0 }); set('pktB', { opacity: 0 }); }
+    $('pktA').querySelector('text').textContent = relational ? 'ap' : 'x'; $('pktB').querySelector('text').textContent = relational ? 'pb' : 'y';
+    set('chanA', { stroke: has && ph >= 4 ? '#3ee6a0' : '#2a3140', 'stroke-opacity': has && ph >= 4 ? 0.5 : 1 });
+    set('chanB', { stroke: has && ph >= 4 ? '#8fa8ff' : '#2a3140', 'stroke-opacity': has && ph >= 4 ? 0.5 : 1 });
+
+    // the meeting
+    const meet = at(5), mT = te(5), m = has ? pr.m : null;
+    if (meet && m) {
+      const a0 = 0, a1 = Math.atan2(pr.recA.b, pr.recA.s), a2 = a1 + Math.atan2(pr.recB.b, pr.recB.s);
+      const g1 = Math.min(1, mT * 2), g2 = Math.max(0, mT * 2 - 1);
+      set('mArcA', { d: arcPath(462, 556, 24, a0, a0 + (a1 - a0) * g1) });
+      set('mArcB', { d: g2 > 0 ? arcPath(462, 556, 33, a1, a1 + (a2 - a1) * g2) : '' });
+      const aM = Math.atan2(m.M.b, m.M.s), aR = Math.atan2(m.R.b, m.R.s);
+      ray('mM', 462, 556, 38, aM, mT >= 1); ray('mR', 462, 556, 38, aR, mT >= 1);
+      label('mMl', 462, 556, 50, aM, mT >= 1); label('mRl', 462, 556, 50, aR, mT >= 1);
+      $('mT1').textContent = `M = (ap)(pb) = ${f(m.M.s)} ${f(m.M.b)}e₁₂`;
+      $('mT2').textContent = `R = (1+M)/|1+M| = ${f(m.R.s)} ${f(m.R.b)}e₁₂`;
+      $('mT3').textContent = `P(same) = ⟨R⟩₀² = ${fu(m.pSame)}`;
+      set('mBar', { width: (252 * m.pSame * Math.min(1, mT * 1.5)).toFixed(1) });
+      const showU = mT >= 0.6;
+      set('mU', { transform: `translate(${(540 + 252 * m.u).toFixed(1)} 552)`, opacity: showU ? 1 : 0 });
+      $('mT4').textContent = showU ? `u = ${fu(m.u)}  ${m.same ? '<' : '≥'}  ${fu(m.pSame)}` : 'u = …';
+      const T5 = $('mT5');
+      T5.textContent = mT >= 1 ? `joint fact: ${m.same ? 'SAME' : 'DIFFERENT'}  →  ${S.model === 'E' ? 'x = y' : 'y = x'} × (${m.same ? '+1' : '−1'}) = ${sgn(S.model === 'E' ? pr.x : pr.y)}` : 'joint fact: …';
+      T5.setAttribute('fill', mT >= 1 ? (m.same ? '#3ee6a0' : '#ff7a4d') : '#e8edf5');
+    } else {
+      for (const id of ['mArcA', 'mArcB']) set(id, { d: '' });
+      for (const id of ['mM', 'mR']) set(id, { x2: 462, y2: 556, visibility: 'hidden' });
+      set('mMl', { opacity: 0 }); set('mRl', { opacity: 0 });
+      set('mBar', { width: 0 }); set('mU', { opacity: 0 });
+      if (has && meet && !m) {
+        $('mT1').textContent = `compares two bits: x = ${sgn(pr.x)}, y = ${sgn(pr.y)}`;
+        $('mT2').textContent = `x·y = ${sgn(pr.x * pr.y)}`;
+        $('mT3').textContent = 'no rotor, no records: a local model';
+        $('mT4').textContent = ''; $('mT5').textContent = '';
+      } else {
+        $('mT1').textContent = 'M = (ap)(pb) = —'; $('mT2').textContent = 'R = (1+M)/|1+M| = —';
+        $('mT3').textContent = 'P(same) = ⟨R⟩₀² = —'; $('mT4').textContent = 'u = —'; $('mT5').textContent = 'joint fact: —';
+        $('mT5').setAttribute('fill', '#e8edf5');
+      }
+    }
+
+    // the click set at the meeting
+    const showSet = relational && has && (ph === 6 || done(5));
+    if (relational) {
+      const toBob = S.model === 'D';
+      set('setArrow', { d: toBob ? 'M808 510C1040 510 1196 330 1102 212' : 'M392 510C160 510 4 330 98 212', opacity: showSet ? 0.85 : 0 });
+      set('setLbl', { x: toBob ? 960 : 240, y: 532, 'text-anchor': 'middle', opacity: showSet ? 1 : 0 });
+      $('setLbl').textContent = toBob ? 'y written at the meeting' : 'x written at the meeting';
+    } else { set('setArrow', { opacity: 0 }); set('setLbl', { opacity: 0 }); }
+  }
+
+  // ------------------------------------------------------------------ panels
+  let lastPanel = 0;
+  function renderPanels(force) {
+    const now = performance.now();
+    if (!force && now - lastPanel < 120) return;
+    lastPanel = now;
+    renderInspector(); renderTallies(); renderChecks(); renderLog();
+  }
+
+  function row(k, v, fm, cls = '') { return `<tr><td>${k}</td><td class="v ${cls}">${v}</td><td class="f">${fm || ''}</td></tr>`; }
+  function head(t, cls, who) { return `<tr><th class="${cls}" colspan="3">${t}<span style="color:var(--dim);letter-spacing:0;text-transform:none;font-weight:600"> · ${who}</span></th></tr>`; }
+
+  let insKey = '';
+  function renderInspector() {
+    const pr = S.cur;
+    if (!pr || S.phase < 0) { $('insWhich').textContent = 'no pair yet'; $('insPill').textContent = '—'; return; }
+    const key = `${pr.idx}|${S.phase}|${S.gauge}|${S.model}|${S.viewing}|${S.running}|${S.t >= 0.5}`;
+    if (key === insKey) return;
+    insKey = key;
+    $('insWhich').textContent = `pair #${pr.idx.toLocaleString()}${S.gauge ? ' · with −p' : ''}`;
+    const pill = $('insPill');
+    pill.textContent = S.viewing != null ? 'from the log' : S.running ? 'live' : 'paused';
+    pill.className = 'pill' + (S.viewing == null ? ' live' : '');
+    const nm = names(), P = Math.atan2(pr.p.y, pr.p.x), Pd = (P * DEG + 360) % 360;
+    let h = '';
+    h += head('Source', 'ph', 'knows its draw');
+    h += row('draw', fu(pr.d.src, 6), S.gauge ? 'the logged draw + 0.5: p → −p' : 'mulberry32, stream "source"');
+    h += row('P', deg(Pd, 3), '2π · draw, on the Poincaré circle');
+    h += row('p', `(${f(pr.p.x)}, ${f(pr.p.y)})`, 'cos P e₁ + sin P e₂, |p| = 1');
+    h += row('polarization line', deg(Pd / 2, 3), 'half the angle: the same light');
+    const lv = S.phase + (S.t >= 0.5 ? 0.5 : 0);
+    const later = (t) => `<tr><td colspan="3" style="color:var(--dim)">${t}</td></tr>`;
+    const stop = (t) => { $('insTable').innerHTML = `<tbody>${h}${later(t)}</tbody>`; };
+    if (lv < 1.5) return stop('Settings not chosen yet: the photons are in flight.');
+    h += head('Choosers', 'al', 'each knows its own draw');
+    h += row('Alice draws', fu(pr.d.chA, 6), `${pr.d.chA < 0.5 ? '< 0.5 → ' + nm.a[0] : '≥ 0.5 → ' + nm.a[1]}, α = ${pr.alpha}°`);
+    h += row('Bob draws', fu(pr.d.chB, 6), `${pr.d.chB < 0.5 ? '< 0.5 → ' + nm.b[0] : '≥ 0.5 → ' + nm.b[1]}, β = ${pr.beta}°`);
+    if (lv < 2) return stop('The photons have not reached the analyzers yet.');
+    const lc = lv >= 3;
+    h += head('Alice\'s detector', 'al', 'knows α and p');
+    const a = polarizer(pr.alpha), b = polarizer(pr.beta);
+    h += row('a', `(${f(a.x)}, ${f(a.y)})`, `unit vector at 2α = ${2 * pr.alpha}°`);
+    h += row('ap', `${f(pr.recA.s, 6)} ${f(pr.recA.b, 6)}e₁₂`, 'a·p + (a∧p) e₁₂');
+    if (S.model === 'D' && lc) h += row('click x', sgn(pr.x), 'sign⟨ap⟩₂, read here', 'ok');
+    if (S.model === 'L' && lc) h += row('click x', sgn(pr.x), 'sign⟨ap⟩₀, written here');
+    if (S.model === 'M' && lc) h += row('click x', sgn(pr.x), `coin ${fu(pr.d.coinA)} < (1+⟨ap⟩₀)/2 = ${fu((1 + pr.recA.s) / 2)}?`);
+    h += head('Bob\'s detector', 'bo', 'knows β and p');
+    h += row('b', `(${f(b.x)}, ${f(b.y)})`, `unit vector at 2β = ${2 * pr.beta}°`);
+    h += row('pb', `${f(pr.recB.s, 6)} ${f(pr.recB.b, 6)}e₁₂`, 'p·b + (p∧b) e₁₂');
+    if (S.model === 'E' && lc) h += row('click y', sgn(pr.y), 'sign⟨pb⟩₂, read here', 'ok');
+    if (S.model === 'L' && lc) h += row('click y', sgn(pr.y), 'sign⟨pb⟩₀, written here');
+    if (S.model === 'M' && lc) h += row('click y', sgn(pr.y), `coin ${fu(pr.d.coinB)} < (1+⟨pb⟩₀)/2 = ${fu((1 + pr.recB.s) / 2)}?`);
+    if (lv < 5) return stop(lv < 4 ? 'Nothing has reached the meeting yet.' : 'On the way to the meeting.');
+    h += head('The meeting', '', 'knows ap and pb');
+    if (pr.m) {
+      const m = pr.m;
+      h += row('M = (ap)(pb)', `${f(m.M.s, 6)} ${f(m.M.b, 6)}e₁₂`, 'the product of the records');
+      h += row('|1 + M|', fu(Math.hypot(1 + m.M.s, m.M.b), 6), '');
+      h += row('R', `${f(m.R.s, 6)} ${f(m.R.b, 6)}e₁₂`, '(1 + M)/|1 + M|, the half-angle');
+      const RR = rotMul(m.R, m.R);
+      h += row('R R − M', Math.hypot(RR.s - m.M.s, RR.b - m.M.b).toExponential(1), 'two halves make the whole (rotor_sq)');
+      h += row('P(same)', fu(m.pSame, 6), '⟨R⟩₀²');
+      h += row('(1 + ⟨M⟩₀)/2', fu((1 + m.M.s) / 2, 6), 'the same, by pSame_eq');
+      h += row('arg ap, arg pb', `${deg(Math.atan2(pr.recA.b, pr.recA.s) * DEG, 2)}, ${deg(Math.atan2(pr.recB.b, pr.recB.s) * DEG, 2)}`, '');
+      h += row('u', fu(m.u, 6), 'frac((arg ap − arg pb)/2π)');
+      h += row('joint fact', m.same ? 'same (+1)' : 'different (−1)', `u ${m.same ? '<' : '≥'} P(same)`, m.same ? 'ok' : 'bad');
+      if (S.model === 'D') h += row('click y', sgn(pr.y), 'x × fact, written here');
+      if (S.model === 'E') h += row('click x', sgn(pr.x), 'y × fact, written here');
+    } else {
+      h += row('x·y', sgn(pr.x * pr.y), 'compares the two bits only');
+    }
+    h += head('Auditor', 'au', 'knows everything; checks, not inputs');
+    const ab = vecMul(a, b), err = pr.m ? Math.hypot(pr.m.M.s - ab.s, pr.m.M.b - ab.b) : Math.hypot(rotMul(pr.recA, pr.recB).s - ab.s, rotMul(pr.recA, pr.recB).b - ab.b);
+    h += row('ab', `${f(ab.s, 6)} ${f(ab.b, 6)}e₁₂`, 'from the settings directly');
+    h += row('|(ap)(pb) − ab|', err.toExponential(1), 'p dropped out', err < 1e-12 ? 'ok' : 'bad');
+    h += row('cos²(α − β)', fu(Math.cos((pr.alpha - pr.beta) * Math.PI / 180) ** 2, 6), 'Malus, = P(same)');
+    const g = pairFor(pr.d, !S.gauge);
+    h += row(S.gauge ? 'with +p: x, y' : 'with −p: x, y', `${sgn(g.x)}, ${sgn(g.y)}`, `x·y ${g.x * g.y === pr.x * pr.y ? 'unchanged' : 'CHANGED'}`, g.x * g.y === pr.x * pr.y ? 'ok' : 'bad');
+    const a2 = audit(S.model, S.angles, pr.d);
+    const same2 = a2.x === pr.x && a2.y === pr.y;
+    h += row('second implementation', `x ${sgn(a2.x)}, y ${sgn(a2.y)}`, same2 ? 'agrees' : 'DISAGREES', same2 ? 'ok' : 'bad');
+    $('insTable').innerHTML = `<tbody>${h}</tbody>`;
+  }
+
+  let talKey = '';
+  function renderTallies() {
+    const T = S.tally;
+    const key = `${T.n}|${S.model}|${T.lastCell}`;
+    if (key === talKey) return;
+    talKey = key;
+    $('talN').textContent = `${T.n.toLocaleString()} pair${T.n === 1 ? '' : 's'} · ${MODEL_NAMES[S.model]}`;
+    const A = S.angles, E = [], sig = [];
+    for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) {
+      const c = T.cells[i * 2 + j], el = $('c' + i + j);
+      const Dl = A.b[j] - A.a[i];
+      const exp = expected(Dl);
+      const e = c.n ? c.xy / c.n : NaN, s = c.n ? Math.sqrt(Math.max(0, 1 - e * e) / c.n) : NaN;
+      E.push(e); sig.push(s);
+      const sign = i === 0 && j === 1 ? '−' : '+';
+      el.innerHTML = `<span class="sg">${sign}</span><div class="e">${c.n ? f(e, 3) : '—'}</div>` +
+        `<div class="s">${c.n ? '± ' + s.toFixed(3) : ''}</div>` +
+        `<div class="s">N ${c.n.toLocaleString()} · same ${c.same.toLocaleString()} · diff ${(c.n - c.same).toLocaleString()}</div>` +
+        `<div class="s">Δ ${Dl}° · expect ${f(exp, 3)}</div>`;
+      el.classList.toggle('hit', T.lastCell === i * 2 + j);
+    }
+    const ok = E.every((v) => !Number.isNaN(v));
+    const Sv = ok ? E[0] - E[1] + E[2] + E[3] : NaN, Ss = ok ? Math.sqrt(sig.reduce((q, v) => q + v * v, 0)) : NaN;
+    const Sexp = expected(A.b[0] - A.a[0]) - expected(A.b[1] - A.a[0]) + expected(A.b[0] - A.a[1]) + expected(A.b[1] - A.a[1]);
+    $('chshBig').innerHTML = ok ? `S = ${Sv.toFixed(3)}<small>± ${Ss.toFixed(3)} · expected ${Sexp.toFixed(3)}</small>` : `S = —<small>needs a pair in every cell · expected ${Sexp.toFixed(3)}</small>`;
+    drawGauge(ok ? Sv : null, ok ? Ss : null);
+    drawCorr(E, sig);
+  }
+
+  function expected(Dl) {
+    const r = 2 * Dl * Math.PI / 180;
+    if (S.model === 'D' || S.model === 'E') return Math.cos(r);
+    if (S.model === 'M') return 0.5 * Math.cos(r);
+    let x = Math.abs(((Dl % 180) + 180) % 180); if (x > 90) x = 180 - x;   // local sign: the straight line
+    return 1 - x / 45;
+  }
+
+  function drawGauge(Sv, Ss) {
+    const W = 400, x0 = 16, x1 = 384, X = (v) => x0 + (x1 - x0) * v / 4;
+    let s = `<rect x="${x0}" y="22" width="${x1 - x0}" height="12" rx="3" fill="#141821" stroke="#2a3140"/>`;
+    s += `<rect x="${X(2)}" y="22" width="${X(2 * Math.SQRT2) - X(2)}" height="12" fill="#3ee6a0" fill-opacity="0.14"/>`;
+    for (const [v, t, c] of [[0, '0', '#5e6778'], [2, '2 · local', '#ff7a4d'], [2 * Math.SQRT2, '2√2', '#3ee6a0'], [4, '4', '#5e6778']]) {
+      s += `<line x1="${X(v)}" x2="${X(v)}" y1="16" y2="40" stroke="${c}" stroke-width="1.4"/><text x="${X(v)}" y="54" fill="${c}" font-size="11" font-family="ui-monospace,Consolas,monospace" text-anchor="${v === 0 ? 'start' : v === 4 ? 'end' : 'middle'}">${t}</text>`;
+    }
+    if (Sv != null) {
+      const v = Math.max(0, Math.min(4, Sv));
+      s += `<rect x="${X(Math.max(0, Sv - 2 * Ss))}" y="25" width="${Math.max(1, X(Math.min(4, Sv + 2 * Ss)) - X(Math.max(0, Sv - 2 * Ss)))}" height="6" fill="#e8edf5" fill-opacity="0.35"/>`;
+      s += `<path d="M${X(v)} 20l-6 -10h12z" fill="#e8edf5"/>`;
+    }
+    $('chshGauge').innerHTML = s;
+  }
+
+  function drawCorr(E, sig) {
+    const W = 400, H = 220, l = 40, r = 384, tp = 14, bt = 186;
+    const X = (d) => l + (r - l) * (d + 90) / 180, Y = (e) => tp + (bt - tp) * (1 - e) / 2;
+    const mono = 'font-family="ui-monospace,Consolas,monospace"';
+    let s = '';
+    for (const e of [-1, -0.5, 0, 0.5, 1]) s += `<line x1="${l}" x2="${r}" y1="${Y(e)}" y2="${Y(e)}" stroke="#161c26"/><text x="${l - 6}" y="${Y(e) + 4}" fill="#5e6778" font-size="10" ${mono} text-anchor="end">${e > 0 ? '+' : ''}${e}</text>`;
+    for (const d of [-90, -45, 0, 45, 90]) s += `<line x1="${X(d)}" x2="${X(d)}" y1="${tp}" y2="${bt}" stroke="#161c26"/><text x="${X(d)}" y="${bt + 16}" fill="#5e6778" font-size="10" ${mono} text-anchor="middle">${d}°</text>`;
+    s += `<text x="${r}" y="${bt + 30}" fill="#5e6778" font-size="10" ${mono} text-anchor="end">Δ = β − α</text>`;
+    let c1 = '', c2 = '', c3 = '';
+    for (let k = 0; k <= 180; k++) {
+      const d = -90 + k, rad = 2 * d * Math.PI / 180;
+      const ad = Math.abs(d);
+      c1 += `${k ? 'L' : 'M'}${X(d).toFixed(1)} ${Y(Math.cos(rad)).toFixed(1)}`;
+      c2 += `${k ? 'L' : 'M'}${X(d).toFixed(1)} ${Y(1 - ad / 45).toFixed(1)}`;
+      c3 += `${k ? 'L' : 'M'}${X(d).toFixed(1)} ${Y(0.5 * Math.cos(rad)).toFixed(1)}`;
+    }
+    s += `<path d="${c2}" fill="none" stroke="#ff7a4d" stroke-opacity="0.7" stroke-dasharray="5 4" stroke-width="1.4"/>`;
+    s += `<path d="${c3}" fill="none" stroke="#c084fc" stroke-opacity="0.8" stroke-dasharray="1.5 3" stroke-width="1.6"/>`;
+    s += `<path d="${c1}" fill="none" stroke="#e8edf5" stroke-opacity="0.85" stroke-width="1.6"/>`;
+    const A = S.angles, cols = ['#3ee6a0', '#3ee6a0', '#8fa8ff', '#8fa8ff'];
+    let k = 0;
+    for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++, k++) {
+      let d = A.b[j] - A.a[i]; d = ((d + 90) % 180 + 180) % 180 - 90;
+      const e = E[k];
+      if (Number.isNaN(e)) continue;
+      const y0 = Y(Math.min(1, e + 2 * sig[k])), y1 = Y(Math.max(-1, e - 2 * sig[k]));
+      s += `<line x1="${X(d)}" x2="${X(d)}" y1="${y0}" y2="${y1}" stroke="#ffd166" stroke-width="2"/>`;
+      s += `<circle cx="${X(d)}" cy="${Y(e)}" r="4.5" fill="#ffd166" stroke="#07090d" stroke-width="1.5"/>`;
+    }
+    s += `<g ${mono} font-size="10"><text x="${l + 6}" y="${tp + 12}" fill="#e8edf5">cos 2Δ</text><text x="${l + 6}" y="${tp + 25}" fill="#ff7a4d">local sign</text><text x="${l + 6}" y="${tp + 38}" fill="#c084fc">local Malus</text></g>`;
+    $('corrChart').innerHTML = s;
+  }
+
+  function drawPoincare() {
+    const A = S.angles, mono = 'font-family="ui-monospace,Consolas,monospace"';
+    let s = '';
+    // four analyzers, physical angle
+    const items = [['a', A.a[0], '#3ee6a0'], ['a′', A.a[1], '#3ee6a0'], ['b', A.b[0], '#8fa8ff'], ['b′', A.b[1], '#8fa8ff']];
+    items.forEach(([n, d, c], k) => {
+      const cx = 34 + (k % 2) * 74, cy = 46 + Math.floor(k / 2) * 76, t = d * Math.PI / 180;
+      s += `<circle cx="${cx}" cy="${cy}" r="26" fill="#0c1013" stroke="${c}" stroke-opacity="0.5"/>`;
+      for (let q = -2; q <= 2; q++) {
+        const ox = -Math.sin(t) * q * 8, oy = -Math.cos(t) * q * 8, L = Math.sqrt(Math.max(0, 26 * 26 - (q * 8) ** 2)) - 2;
+        s += `<line x1="${cx + ox - L * Math.cos(t)}" y1="${cy + oy + L * Math.sin(t)}" x2="${cx + ox + L * Math.cos(t)}" y2="${cy + oy - L * Math.sin(t)}" stroke="${c}" stroke-opacity="${q === 0 ? 0.95 : 0.3}" stroke-width="${q === 0 ? 2 : 1}"/>`;
+      }
+      s += `<text x="${cx}" y="${cy + 40}" fill="${c}" font-size="10.5" ${mono} text-anchor="middle">${n} ${d}°</text>`;
+    });
+    // Poincaré circle, doubled
+    const cx = 290, cy = 82, R = 62;
+    s += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="#0b0e14" stroke="#2a3140"/><path d="M${cx - R - 6} ${cy}H${cx + R + 6}M${cx} ${cy - R - 6}V${cy + R + 6}" stroke="#161c26"/>`;
+    items.forEach(([n, d, c]) => {
+      const t = 2 * d * Math.PI / 180, x = cx + R * Math.cos(t), y = cy - R * Math.sin(t), lx = cx + (R + 14) * Math.cos(t), ly = cy - (R + 14) * Math.sin(t);
+      s += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${c}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="3" fill="${c}"/>`;
+      s += `<text x="${lx}" y="${ly + 4}" fill="${c}" font-size="10.5" ${mono} text-anchor="middle">${n}</text>`;
+    });
+    s += `<text x="${cx}" y="${cy + R + 22}" fill="#5e6778" font-size="10" ${mono} text-anchor="middle">at 2α: ${items.map((i) => 2 * i[1] + '°').join(', ')}</text>`;
+    $('poincare').innerHTML = s;
+  }
+
+  let chkKey = '';
+  function renderChecks() {
+    const T = S.tally;
+    const key = `${T.n}|${S.model}`;
+    if (key === chkKey) return;
+    chkKey = key;
+    const C = T.cells, mono = (v) => `<span class="num">${v}</span>`;
+    const mean = (num, den) => (den ? num / den : NaN);
+    const ax_b = mean(C[0].x + C[2].x, C[0].n + C[2].n), ax_b2 = mean(C[1].x + C[3].x, C[1].n + C[3].n);
+    const by_a = mean(C[0].y + C[1].y, C[0].n + C[1].n), by_a2 = mean(C[2].y + C[3].y, C[2].n + C[3].n);
+    const sd = (n) => (n ? 1 / Math.sqrt(n) : NaN);
+    const within = (v, n) => !Number.isNaN(v) && Math.abs(v) <= 3 * sd(n);
+    const fmt = (v) => (Number.isNaN(v) ? '—' : f(v, 4));
+    const mk = (good, pending) => (pending ? '<span class="mk" style="color:var(--dim)">·</span>' : good ? '<span class="mk ok">✓</span>' : '<span class="mk bad">✗</span>');
+    const nB = C[0].n + C[2].n, nB2 = C[1].n + C[3].n, nA = C[0].n + C[1].n, nA2 = C[2].n + C[3].n;
+    let h = '';
+    h += `<li>${mk(T.maxMid < 1e-12, !T.n)}<div><b>The photon drops out.</b> Largest |(ap)(pb) − ab| over every pair: ${mono(T.n ? T.maxMid.toExponential(1) : '—')}. Rounding is about 1e-16.</div></li>`;
+    h += S.model === 'M'
+      ? `<li><span class="mk" style="color:var(--dim)">·</span><div><b>Only relative sign exists.</b> Every pair rerun with −p: the records flip, but local Malus reads each record on its own, so x·y is kept in only ${mono(T.gaugeOk.toLocaleString() + ' of ' + T.gaugeN.toLocaleString())}. A local reading is not gauge invariant (<code>sign_gauge</code>).</div></li>`
+      : `<li>${mk(T.gaugeOk === T.gaugeN, !T.n)}<div><b>Only relative sign exists.</b> Every pair rerun with −p: both records flip and x·y is kept in ${mono(T.gaugeOk.toLocaleString() + ' of ' + T.gaugeN.toLocaleString())}.</div></li>`;
+    h += `<li>${mk(within(ax_b, nB) && within(ax_b2, nB2), !(nB && nB2))}<div><b>Alice's list is blind to Bob's setting.</b> Mean of x when Bob chose b: ${mono(fmt(ax_b))}; when he chose b′: ${mono(fmt(ax_b2))}. Both should sit within ±3/√N of 0.</div></li>`;
+    h += `<li>${mk(within(by_a, nA) && within(by_a2, nA2), !(nA && nA2))}<div><b>Bob's list is blind to Alice's setting.</b> Mean of y when Alice chose a: ${mono(fmt(by_a))}; a′: ${mono(fmt(by_a2))}.</div></li>`;
+    h += `<li>${mk(T.agree === T.agreeN, !T.n)}<div><b>Two implementations agree.</b> The auditor's complex-number version, written as in <code>Rotors.lean</code>, gives the same x and y in ${mono(T.agree.toLocaleString() + ' of ' + T.agreeN.toLocaleString())} pairs.</div></li>`;
+    const draws = S.model === 'M' ? 5 : 3;
+    h += `<li><span class="mk ok">✓</span><div><b>What is drawn.</b> ${draws} numbers per pair: the source's, Alice's chooser's, Bob's chooser's${S.model === 'M' ? ", and each detector's own Malus coin" : ''}. ${S.model === 'D' || S.model === 'E' ? 'The meeting draws nothing: it is a function of the two records.' : ''} Total so far: ${mono((T.n * draws).toLocaleString())}.</div></li>`;
+    $('checkList').innerHTML = h;
+    // u histogram
+    const H = T.uHist, tot = H.reduce((a, b) => a + b, 0), mx = Math.max(1, ...H);
+    let s = '';
+    if (S.model === 'D' || S.model === 'E') {
+      const exp = tot / 20;
+      for (let i = 0; i < 20; i++) { const hgt = 80 * H[i] / Math.max(mx, exp * 1.25); s += `<rect x="${14 + i * 18.6}" y="${90 - hgt}" width="16" height="${hgt}" fill="#ffd166" fill-opacity="0.55"/>`; }
+      if (tot) { const y = 90 - 80 * exp / Math.max(mx, exp * 1.25); s += `<line x1="12" x2="388" y1="${y}" y2="${y}" stroke="#e8edf5" stroke-dasharray="4 4" stroke-opacity="0.7"/>`; }
+      s += `<text x="14" y="104" fill="#5e6778" font-size="10" font-family="ui-monospace,Consolas,monospace">0</text><text x="388" y="104" fill="#5e6778" font-size="10" font-family="ui-monospace,Consolas,monospace" text-anchor="end">1</text>`;
+      $('uCap').textContent = `The meeting's number u over all ${tot.toLocaleString()} pairs, in 20 bins; the dashed line is a flat source's share.`;
+    } else {
+      s = `<text x="200" y="60" fill="#5e6778" font-size="11" font-family="ui-monospace,Consolas,monospace" text-anchor="middle">a local model has no meeting number</text>`;
+      $('uCap').textContent = 'The meeting\'s number u, used by the rotor models only.';
+    }
+    $('uHist').innerHTML = s;
+  }
+
+  // ------------------------------------------------------------------ log
+  S.logTop = null; // index (0-based) of the newest row shown; null follows the newest
+  const PAGE = 40;
+  let logKey = '';
+  function renderLog() {
+    const L = S.log, n = L.n;
+    const top = S.logTop == null ? n - 1 : Math.min(S.logTop, n - 1);
+    const sel = S.viewing != null ? S.viewing : (S.cur ? S.cur.idx - 1 : -1);
+    const key = `${n}|${top}|${sel}|${S.model}`;
+    if (key === logKey) return;
+    logKey = key;
+    $('logCount').textContent = `${n.toLocaleString()} logged${n >= LOG_MAX ? ' (log full; still counting)' : ''}`;
+    const nm = names();
+    let h = '';
+    for (let i = top; i > top - PAGE && i >= 0; i--) {
+      const pr = runPair(S.model, S.angles, logDraws(i));
+      const P = (Math.atan2(pr.p.y, pr.p.x) * DEG + 360) % 360, m = pr.m;
+      h += `<tr data-i="${i}"${i === sel ? ' class="sel"' : ''}><td>${(i + 1).toLocaleString()}</td><td class="ph">${fu(pr.d.src)}</td><td class="ph">${P.toFixed(2)}</td>` +
+        `<td class="al">${fu(pr.d.chA)}</td><td class="al">${nm.a[pr.ia]} ${pr.alpha}°</td><td class="bo">${fu(pr.d.chB)}</td><td class="bo">${nm.b[pr.ib]} ${pr.beta}°</td>` +
+        `<td class="al">${f(pr.recA.s)}</td><td class="al">${f(pr.recA.b)}</td><td class="bo">${f(pr.recB.s)}</td><td class="bo">${f(pr.recB.b)}</td>` +
+        `<td>${m ? f(m.M.s) : '—'}</td><td>${m ? f(m.M.b) : '—'}</td><td>${m ? fu(m.pSame) : '—'}</td><td>${m ? fu(m.u) : '—'}</td><td>${m ? (m.same ? 'same' : 'diff') : '—'}</td>` +
+        `<td class="al">${sgn(pr.x)}</td><td class="bo">${sgn(pr.y)}</td><td>${sgn(pr.x * pr.y)}</td></tr>`;
+    }
+    $('logBody').innerHTML = h || '<tr><td colspan="19" style="text-align:left;color:var(--dim)">No pairs yet.</td></tr>';
+  }
+
+  function viewLogged(i) {
+    S.running = false; setRunBtn();
+    const pr = runPair(S.model, S.angles, logDraws(i));
+    pr.idx = i + 1; pr.counted = true;
+    S.cur = pr; S.viewing = i; S.phase = PHASES.length - 1; S.t = 1; S.replay = false;
+    S.gauge = false; $('gaugeToggle').checked = false;
+    narrate('From the log', `Pair <b>#${(i + 1).toLocaleString()}</b>, recomputed from its draws. <b>Replay slowly</b> animates it; <b>show it with −p</b> flips the photon.`);
+    renderPanels(true);
+  }
+
+  function csv() {
+    const L = S.log, n = Math.min(L.n, 500000), nm = names();
+    const parts = ['pair,source_draw,P_deg,alice_draw,alice_setting,alpha_deg,bob_draw,bob_setting,beta_deg,ap_scalar,ap_bivector,pb_scalar,pb_bivector,M_scalar,M_bivector,p_same,u,fact,x,y\n'];
+    let chunk = '';
+    for (let i = L.n - n; i < L.n; i++) {
+      const pr = runPair(S.model, S.angles, logDraws(i)), m = pr.m;
+      chunk += [i + 1, pr.d.src, (Math.atan2(pr.p.y, pr.p.x) * DEG + 360) % 360, pr.d.chA, nm.a[pr.ia], pr.alpha, pr.d.chB, nm.b[pr.ib], pr.beta,
+        pr.recA.s, pr.recA.b, pr.recB.s, pr.recB.b, m ? m.M.s : '', m ? m.M.b : '', m ? m.pSame : '', m ? m.u : '', m ? (m.same ? 1 : -1) : '', pr.x, pr.y].join(',') + '\n';
+      if (chunk.length > 1 << 20) { parts.push(chunk); chunk = ''; }
+    }
+    parts.push(chunk);
+    const url = URL.createObjectURL(new Blob(parts, { type: 'text/csv' }));
+    const a = document.createElement('a');
+    a.href = url; a.download = `bell-${S.model}-seed-${S.seed.replace(/[^\w-]/g, '_')}-${L.n}.csv`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+  }
+
+  // ------------------------------------------------------------------ controls
+  function setRunBtn() { $('btnRun').textContent = S.running ? '❚❚ Pause' : '▶ Run'; renderPanels(true); }
+  function setSpeed(i) {
+    S.speedIdx = i; const sp = SPEEDS[i];
+    $('speedLbl').textContent = sp.label + (sp.pps <= ANIMATED_MAX ? ' · animated' : ' · counted');
+  }
+  $('btnRun').addEventListener('click', () => {
+    S.running = !S.running;
+    if (S.running && S.viewing != null) { S.viewing = null; S.phase = PHASES.length - 1; S.t = 1; S.gauge = false; $('gaugeToggle').checked = false; }
+    if (S.running && S.replay && SPEEDS[S.speedIdx].pps > ANIMATED_MAX) S.replay = false;
+    setRunBtn();
+  });
+  $('btnStep').addEventListener('click', () => { S.running = false; if (S.viewing != null) { S.viewing = null; S.cur = null; } stepPhase(); setRunBtn(); renderStage(); });
+  $('btnPair').addEventListener('click', () => { S.running = false; if (S.viewing != null) { S.viewing = null; S.cur = null; } finishPair(); setRunBtn(); });
+  $('btnK').addEventListener('click', () => { const l = bulk(1000); S.cur = l; S.phase = PHASES.length - 1; S.t = 1; S.viewing = null; narrateFast(); renderPanels(true); });
+  $('btnM').addEventListener('click', () => { const l = bulk(100000); S.cur = l; S.phase = PHASES.length - 1; S.t = 1; S.viewing = null; narrateFast(); renderPanels(true); });
+  $('speed').addEventListener('input', (e) => setSpeed(+e.target.value));
+  $('model').addEventListener('change', resetRun);
+  $('btnReset').addEventListener('click', resetRun);
+  $('seed').addEventListener('keydown', (e) => { if (e.key === 'Enter') resetRun(); });
+  $('gaugeToggle').addEventListener('change', (e) => {
+    if (!S.cur) { e.target.checked = false; return; }
+    S.running = false; setRunBtn();
+    S.gauge = e.target.checked;
+    const keep = { idx: S.cur.idx, counted: true, d0: S.cur.d0 || S.cur.d };
+    const pr = pairFor(keep.d0, S.gauge); pr.idx = keep.idx; pr.counted = true; pr.d0 = keep.d0;
+    S.cur = pr; S.phase = PHASES.length - 1; S.t = 1;
+    narrate(S.gauge ? '−p view' : '+p view', S.gauge
+      ? `Pair <b>#${pr.idx.toLocaleString()}</b> with the photon replaced by <b>−p</b>, the same emission. Both records have flipped, and so have both clicks, but M, P(same), u and the joint fact are exactly as before. Untick to go back.`
+      : `Pair <b>#${pr.idx.toLocaleString()}</b> as it was emitted.`);
+    renderPanels(true);
+  });
+  $('btnReplay').addEventListener('click', () => {
+    if (!S.cur) return;
+    S.replay = true; S.phase = 0; S.t = 0;
+    if (SPEEDS[S.speedIdx].pps > ANIMATED_MAX) { S.speedIdx = 2; $('speed').value = 2; setSpeed(2); }
+    S.running = true; setRunBtn(); narratePhase();
+  });
+  $('btnLive').addEventListener('click', () => { S.viewing = null; S.gauge = false; $('gaugeToggle').checked = false; S.running = true; S.replay = false; S.phase = PHASES.length - 1; S.t = 1; setRunBtn(); });
+  $('logBody').addEventListener('click', (e) => { const tr = e.target.closest('tr[data-i]'); if (tr) viewLogged(+tr.dataset.i); });
+  $('logNewest').addEventListener('click', () => { S.logTop = null; renderLog(); });
+  $('logPrev').addEventListener('click', () => { const n = S.log.n; const top = S.logTop == null ? n - 1 : S.logTop; S.logTop = Math.max(Math.min(PAGE - 1, n - 1), top - PAGE); renderLog(); });
+  $('logNext').addEventListener('click', () => { const n = S.log.n; if (S.logTop == null) return; const t = S.logTop + PAGE; S.logTop = t >= n - 1 ? null : t; renderLog(); });
+  $('logGo').addEventListener('change', (e) => { const n = S.log.n; if (!n) return; const i = Math.max(1, Math.min(n, +e.target.value || 1)) - 1; S.logTop = Math.min(n - 1, i + Math.floor(PAGE / 2)); viewLogged(i); });
+  $('logCsv').addEventListener('click', csv);
+  function applyAngles() {
+    const v = ['angA0', 'angA1', 'angB0', 'angB1'].map((id) => { const x = parseFloat($(id).value); return Number.isFinite(x) ? x : 0; });
+    S.angles = { a: [v[0], v[1]], b: [v[2], v[3]] };
+    resetRun();
+  }
+  for (const id of ['angA0', 'angA1', 'angB0', 'angB1']) $(id).addEventListener('change', applyAngles);
+  $('btnCHSH').addEventListener('click', () => { [['angA0', 0], ['angA1', 45], ['angB0', 22.5], ['angB1', 67.5]].forEach(([id, v]) => ($(id).value = v)); applyAngles(); });
+  $('btnEqual').addEventListener('click', () => { [['angA0', 30], ['angA1', 30], ['angB0', 30], ['angB1', 30]].forEach(([id, v]) => ($(id).value = v)); applyAngles(); });
+
+  // ------------------------------------------------------------------ the code on the page
+  function showSource(id, fns) {
+    const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const hl = (s) => esc(s)
+      .replace(/(\/\*\*[\s\S]*?\*\/|\/\/[^\n]*)/g, '<span class="c">$1</span>')
+      .replace(/\b(function|const|let|return|if|else|for|of)\b(?![^<]*<\/span>)/g, '<span class="k">$1</span>');
+    $(id).innerHTML = fns.map(hl).join('\n\n');
+  }
+  // print each function exactly as the browser holds it, with its doc comment from the script element
+  function docFor(scriptId, name) {
+    const src = document.getElementById(scriptId).textContent;
+    const re = new RegExp('(/\\*\\*(?:(?!\\*/)[\\s\\S])*\\*/)\\s*(?:function\\s+' + name + '\\b|const\\s+' + name + '\\b)');
+    const m = src.match(re);
+    return m ? m[1] + '\n' : '';
+  }
+  const withDoc = (sid, name, body) => docFor(sid, name) + body;
+  showSource('srcParts', [
+    withDoc('model-src', 'vecMul', vecMul.toString()), withDoc('model-src', 'rotMul', rotMul.toString()), withDoc('model-src', 'polarizer', polarizer.toString()),
+    withDoc('model-src', 'source', source.toString()), withDoc('model-src', 'choose', choose.toString()),
+    withDoc('model-src', 'aliceRecord', aliceRecord.toString()), withDoc('model-src', 'bobRecord', bobRecord.toString()), withDoc('model-src', 'clickOf', clickOf.toString()),
+  ]);
+  showSource('srcMeet', [
+    withDoc('meet-src', 'meeting', meeting.toString()),
+    withDoc('meet-src', 'MODELS', 'const MODELS = {\n' + Object.entries(MODELS).map(([k, fn]) => '  ' + fn.toString().replace(/\n/g, '\n')).join(',\n') + ',\n};'),
+    withDoc('meet-src', 'runPair', runPair.toString()), withDoc('meet-src', 'audit', audit.toString()),
+    withDoc('meet-src', 'mulberry32', mulberry32.toString()), withDoc('meet-src', 'streamSeed', streamSeed.toString()),
+  ]);
+
+  window.bell = { vecMul, rotMul, polarizer, source, choose, aliceRecord, bobRecord, clickOf, meeting, MODELS, runPair, audit, mulberry32, streamSeed, state: S, logDraws };
+
+  $('speed').value = S.speedIdx; setSpeed(S.speedIdx);
+  resetRun();
+  requestAnimationFrame(frame);
+})();
+</script>
+<script src="analytics.js" defer></script>
+</body>
+</html>
