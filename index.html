@@ -481,7 +481,7 @@
         <p class="pitch">Nothing divided away, and <em>everything proved</em>.</p>
         <p>COTT keeps a number as the pair of integers it came from, <code>T(p,&nbsp;q)</code>, and <strong>never cancels the common factor</strong>: <code>T(1, 2)</code> and <code>T(2, 4)</code> are different values. What ordinary arithmetic divides away (a determinant, a norm, the residue of a cancellation) stays in the coordinates, where it can be reasoned about.</p>
         <p>On that one carrier, cott-lean proves that a single product gives every quadratic ring over ℤ with no quotient, that each inverse returns to 1 scaled by its norm and fails exactly where information is lost, and which of those products are Clifford algebras.</p>
-        <p>The same discipline then goes where exact integer arithmetic is rarely taken: spinors and Lorentz covariance, lattice gauge fields with an overlap index computed exactly in 4D, a quantum circuit simulator proved against the full state vector, and Bell correlations. <a href="#proofs">Mathematics and formal proof</a>, below, has the results.</p>
+        <p>The same discipline then goes where exact integer arithmetic is rarely taken: spinors and Lorentz covariance, lattice gauge fields with an overlap index computed exactly in 4D, a quantum circuit simulator proved against the full state vector, and Bell correlations, which you can <a href="bell.html">run and audit in your browser</a>. <a href="#proofs">Mathematics and formal proof</a>, below, has the results.</p>
         <ul class="points">
           <li><b>Proved for every case.</b> 3,400+ theorems across four Lean 4 libraries, none checked on a sample. CI checks that every declaration uses only Lean's standard axioms.</li>
           <li><b>Trusted kernel, untrusted search.</b> Large computations are found outside Lean by lattice-exact and checked inside it, so only the kernel's check has to be right.</li>
@@ -869,7 +869,7 @@ ui.<span class="f">drain</span>();                                      <span cl
         <span class="count">458<small>theorems</small></span>
         <h3><a href="https://github.com/sibarum/cott-lean/blob/develop/CliffordMachine/docs/representation.md">A quantum simulator proved against the state vector</a></h3>
         <p>A stabilizer tableau, proved as the specification for GPU kernels for any number of qubits. It is also proved equal to the textbook simulator that keeps all 2ⁿ amplitudes, adaptive circuits included. The Walsh–Hadamard transform is read off the tableau, H₂ is solved, and H₄ is certified.</p>
-        <span class="meta-line">kernels in SupirVast, on the GPU</span>
+        <span class="meta-line">kernels in SupirVast, on the GPU · <a href="bell.html">Bell correlations as rotors, run in your browser</a></span>
       </article>
       <article class="card reveal" style="--c:var(--atch)">
         <span class="tag">Experiment · BellCorrelations</span>
