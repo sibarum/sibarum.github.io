@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knowledge Engine: rows, graphs and vectors, one commit · sibarum</title>
+<meta name="description" content="The VexelRay Knowledge Engine: a pure-Java database for relational, graph and vector data behind one transaction model. Graph structure and vectors are indexes over rows, so everything built from a row changes in its commit. Its commit protocol is proved in Lean 4 before it is built.">
+<meta property="og:title" content="Knowledge Engine: one store, one commit">
+<meta property="og:description" content="Rows, edges and embeddings in one MVCC store and one log, used like JPA, built with native-image, and a commit protocol proved in Lean before it was written in Java.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sibarum.github.io/knowledge.html">
+<meta property="og:image" content="https://sibarum.github.io/img/portfolio/og-knowledge.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/portfolio/knowledge.svg">
+<link rel="stylesheet" href="project.css">
+<!-- Its facts come from vexelray-knowledge-engine's README, docs/features.md, docs/queries.md, docs/roadmap.md, docs/building.md and proofs/README.md, on develop. Check them there when they change. The proof counts are of the pushed proofs/ .lean files, counted 2026-12-19: 223 theorems in 4,856 lines. The log in the hero is a sketch of one commit, not a dump. -->
+<style>
+  .split { display: grid; gap: 32px; align-items: start; }
+  .split > * { min-width: 0; }
+  @media (min-width: 1000px) { .split { grid-template-columns: 1fr 1.2fr; gap: 56px; } }
+  .prose { color: #c4cbd8; font-size: 1.04rem; max-width: 60ch; }
+  .prose p { margin: 0 0 16px; }
+  .prose strong { color: var(--text); font-weight: 600; }
+  .note { color: var(--dim); font-size: 0.84rem; margin: 10px 0 0; }
+  .frame.code { margin-top: 14px; }
+  .table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 8px; }
+  .table th, .table td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .table th { font: 700 0.7rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); }
+  .table td { color: var(--muted); }
+  .table td:first-child { color: var(--text); }
+  .state { font: 700 0.7rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+  .state.yes { color: var(--c); }
+  .state.part { color: var(--c-2); }
+  .state.plan { color: var(--dim); }
+  .scroll { overflow-x: auto; }
+  .band .grid + .split, .band .split + .grid { margin-top: 48px; }
+
+  /* the hero's log: one commit, opened up */
+  .log { margin: 0; padding: 14px 0 10px; list-style: none; font: 0.8rem/1.5 var(--mono); background: #080a0e; }
+  .log > li { padding: 4px 18px; color: var(--dim); display: flex; gap: 14px; white-space: nowrap; overflow: hidden; }
+  .log .ts { color: #4a5263; flex: none; }
+  .log > li.this { color: var(--text); background: linear-gradient(90deg, rgba(143,168,255,0.12), transparent 80%); box-shadow: inset 3px 0 0 var(--c); padding-top: 8px; padding-bottom: 8px; }
+  .log > li.this .ts { color: var(--c); }
+  .log ul { list-style: none; margin: 0 0 6px; padding: 0 18px 0 30px; border-left: 1px dashed rgba(143,168,255,0.35); margin-left: 36px; }
+  .log ul li { display: grid; grid-template-columns: 64px 1fr; gap: 10px; padding: 5px 0; color: #c4cbd8; white-space: normal; }
+  .log ul li span { overflow-wrap: anywhere; }
+  .wk { font: 700 0.66rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase; border-radius: 4px; padding: 2px 0; text-align: center; height: fit-content; }
+  .wk.row { background: rgba(143,168,255,0.16); color: #b9c8ff; }
+  .wk.idx { background: rgba(255,255,255,0.06); color: var(--muted); }
+  .wk.edge { background: rgba(192,132,252,0.18); color: #dcc2ff; }
+  .wk.vec { background: rgba(62,224,255,0.14); color: #7feaff; }
+
+  .proofs-list { display: grid; gap: 14px; }
+  @media (min-width: 720px) { .proofs-list { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .proofs-list { grid-template-columns: repeat(3, 1fr); } }
+  .thm { background: var(--panel); border: 1px solid var(--line-2); border-radius: 12px; padding: 18px 20px; }
+  .thm b { display: block; font-size: 1rem; margin-bottom: 4px; }
+  .thm p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+  .thm code { display: inline-block; margin-top: 10px; font-size: 0.72rem; color: var(--c); }
+  .thm.caught { border-left: 3px solid var(--c-2); }
+  .thm.caught code { color: var(--c-2); }
+  .figures { display: grid; gap: 14px; margin: 0 0 40px; grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 900px) { .figures { grid-template-columns: repeat(4, 1fr); } }
+  .figures.two { grid-template-columns: repeat(2, 1fr); }
+  .fig { border-top: 1px solid var(--line-2); padding-top: 14px; }
+  .fig b { display: block; font: 850 clamp(1.8rem, 3.6vw, 2.6rem)/1 var(--sans); letter-spacing: -0.04em; color: var(--c); }
+  .fig span { display: block; color: var(--muted); font-size: 0.86rem; margin-top: 6px; }
+</style>
+</head>
+<body class="p-know">
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="img/portfolio/sibarum.svg" alt="">sibarum</a>
+    <nav aria-label="Projects">
+      <a href="pontif.html">Pontif</a>
+      <a href="cott.html">COTT</a>
+      <a href="vexelray-stack.html">VexelRay</a>
+      <a href="supirvast.html">SupirVast</a>
+      <a href="atchung.html">Atchung!</a>
+      <a href="sdg.html">SDG</a>
+      <a href="intrabuf.html">Intrabuf</a>
+      <span class="here" aria-current="page">Knowledge</span>
+      <a class="opt" href="https://github.com/sibarum">GitHub</a>
+      <a class="opt" href="https://x.com/DoozerDiffuser" rel="me">X</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" aria-labelledby="title">
+  <div class="wrap">
+    <div>
+      <div class="phead">
+        <img src="img/portfolio/knowledge.svg" alt="" width="56" height="56">
+        <div><span class="num">From the workshop · Knowledge Engine</span><span class="kind">A database for rows, graphs and vectors, in pure Java</span></div>
+      </div>
+      <h1 id="title">One store. <em>One commit.</em></h1>
+      <p class="lead">The <strong>Knowledge Engine</strong> keeps relational, graph and vector data behind one transaction model. Edges and embeddings aren't a second database kept in step: they are <strong>indexes over rows</strong>, so a row and everything built from it change in <strong>one atomic commit</strong>. You use it like JPA, with Java records, and its commit protocol was <strong>proved in Lean before it was written</strong>.</p>
+      <ul class="meta" aria-label="Facts">
+        <li>Java 25 · native image</li><li>no reflection</li><li>rows · graph · vectors</li><li>embedded or server</li><li>223 Lean theorems</li>
+      </ul>
+      <div class="links">
+        <a class="btn primary" href="https://github.com/sibarum/vexelray-knowledge-engine">Knowledge Engine on GitHub</a>
+        <a class="btn" href="https://github.com/sibarum/vexelray-knowledge-engine/blob/develop/proofs/README.md">Read the proofs</a>
+        <a class="btn" href="index.html#workshop">On the portfolio</a>
+      </div>
+    </div>
+
+    <figure class="frame">
+      <div class="bar"><i></i><i></i><i></i><span>shard log · one commit, opened</span></div>
+      <ol class="log" aria-label="A sketch of a shard's log: commits in timestamp order, one of them opened to show the four kinds of key it writes.">
+        <li><span class="ts">…41.000·2</span><span>commit · 1 key</span></li>
+        <li><span class="ts">…41.003·0</span><span>commit · 3 keys</span></li>
+        <li class="this"><span class="ts">…41.007·0</span><span>commit · Ada joins, and is embedded</span></li>
+        <li style="padding:0;display:block;overflow:visible">
+          <ul>
+            <li><span class="wk row">row</span><span>person/ada → { name: "Ada", age: 36 }</span></li>
+            <li><span class="wk idx">index</span><span>person_email/ada@example.org → ada</span></li>
+            <li><span class="wk edge">edge</span><span>knows/ada→grace, and its adjacency both ways</span></li>
+            <li><span class="wk vec">vector</span><span>bio@v1/ada → float32 × 384</span></li>
+          </ul>
+        </li>
+        <li><span class="ts">…41.012·1</span><span>commit · 2 keys</span></li>
+        <li><span class="ts">…41.012·2</span><span>watermark</span></li>
+      </ol>
+      <figcaption>A sketch, not a dump. A row, its index entry, an edge and an embedding are all keys in one MVCC store, so they reach the log as one commit at one timestamp. A reader at any snapshot sees all four or none of them.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<nav class="jump" aria-label="On this page">
+  <div class="wrap">
+    <ol>
+      <li><a href="#store"><span class="k">01</span><b>One store</b><span class="d">Everything else is an index</span></a></li>
+      <li><a href="#typed"><span class="k">02</span><b>Typed, not SQL</b><span class="d">Records in, queries out</span></a></li>
+      <li><a href="#mixed"><span class="k">03</span><b>Graph and vectors</b><span class="d">In the same query</span></a></li>
+      <li><a href="#txn"><span class="k">04</span><b>Transactions</b><span class="d">Embedded, server, streams</span></a></li>
+      <li><a href="#proved"><span class="k">05</span><b>Proved, then built</b><span class="d">And what the proofs caught</span></a></li>
+      <li><a href="#status"><span class="k">06</span><b>Status</b><span class="d">Done, next, later</span></a></li>
+      <li><a href="#docs"><span class="k">07</span><b>Documents</b><span class="d">Design, plans, proofs</span></a></li>
+    </ol>
+  </div>
+</nav>
+
+<section class="band" id="store" aria-labelledby="store-title">
+  <div class="wrap">
+    <span class="eyebrow">One store</span>
+    <h2 id="store-title">No second copy, <em>so nothing drifts.</em></h2>
+    <div class="split">
+      <div class="prose">
+        <p>The usual way to get relational, graph and vector search is three systems and a pipeline between them, and then a lot of care that they agree. Here there is <strong>one source of truth: the row store and its log</strong>. Secondary indexes, graph adjacency and vector indexes are all kept by the same transaction that writes the row, the way a B-tree is.</p>
+        <p>Every entity has one 96-bit <strong>entity ID</strong> that names it as a row, as a graph node or edge, and as the owner of its embeddings. A transaction knows a new entity's ID before it commits, so it can point edges and vectors at it in the same breath.</p>
+        <p>Because it is all rows in one log, a <strong>changefeed carries every kind of data</strong>, and recovery, retention and checksums are done once, for everything.</p>
+      </div>
+      <div class="grid">
+        <article class="card start">
+          <span class="step">Rows</span>
+          <span class="tag">Relational</span>
+          <h3>Entities and references</h3>
+          <p><code>Ref&lt;T&gt;</code> is a foreign key with <code>RESTRICT</code>, <code>CASCADE</code> or <code>SET NULL</code>. Unique and secondary indexes, check constraints, hierarchies as one range scan, optional typed extensions.</p>
+        </article>
+        <article class="card start">
+          <span class="step">Graph</span>
+          <span class="tag">Edges are rows</span>
+          <h3>Edge entities and <code>@Graph</code></h3>
+          <p>Edges with their own properties, hops along one or more labels, bounded breadth-first reach, edges co-located under their source. Delete rules mean no edge ever dangles.</p>
+        </article>
+        <article class="card start">
+          <span class="step">Vectors</span>
+          <span class="tag">Embeddings are rows</span>
+          <h3>Spaces and versions</h3>
+          <p><code>float32</code>, <code>float16</code> and <code>int8</code>; dot, cosine and L2; flat search and HNSW, re-scored exactly at the query's snapshot. Several versions per space, switched in one catalog commit.</p>
+        </article>
+        <article class="card start">
+          <span class="step">Log</span>
+          <span class="tag">Storage</span>
+          <h3>One log per shard</h3>
+          <p>A write-ahead log, a sorted buffer flushed to immutable segments, background merges. Every file versioned and checksummed, and a shard recovers from its log after a crash.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="typed" aria-labelledby="typed-title">
+  <div class="wrap">
+    <span class="eyebrow">Typed, not SQL</span>
+    <h2 id="typed-title">Used like JPA, <em>compiled like a codec.</em></h2>
+    <div class="split">
+      <div>
+        <p class="prose">Types are Java records. An annotation processor compiles them <strong>at build time</strong> into codecs, catalog definitions and typed metamodels such as <code>Person_.name</code>, so nothing is reflected on at runtime and every deployable builds with GraalVM native image and <strong>empty reachability config</strong>. Registering a schema creates or changes its tables in one schema transaction, and refuses an incompatible change by naming each difference.</p>
+        <figure class="frame code">
+          <div class="bar"><i></i><i></i><i></i><span>Org.java</span></div>
+<pre class="code"><span class="c">// the processor generates Person_, Knows_, Org_ and OrgSchema from these</span>
+<span class="t">@Entity</span> <span class="k">record</span> <span class="t">Person</span>(<span class="t">@Id</span> <span class="t">Ref</span>&lt;<span class="t">Person</span>&gt; id, <span class="t">String</span> name, <span class="k">int</span> age) {}
+<span class="t">@Edge</span>   <span class="k">record</span> <span class="t">Knows</span>(<span class="t">@Id</span> <span class="t">Ref</span>&lt;<span class="t">Knows</span>&gt; id, <span class="t">@Source</span> <span class="t">Ref</span>&lt;<span class="t">Person</span>&gt; from,
+                     <span class="t">@Target</span> <span class="t">Ref</span>&lt;<span class="t">Person</span>&gt; to) {}
+<span class="t">@Graph</span>(nodes = <span class="t">Person</span>.<span class="k">class</span>, edges = <span class="t">Knows</span>.<span class="k">class</span>) <span class="k">interface</span> <span class="t">Org</span> {}
+
+<span class="k">try</span> (<span class="t">Engine</span> engine = <span class="t">KnowledgeEmbedded</span>.<span class="f">start</span>(<span class="t">Path</span>.<span class="f">of</span>(<span class="s">"data"</span>))) {
+    engine.<span class="f">register</span>(<span class="t">OrgSchema</span>.INSTANCE);
+
+    <span class="k">try</span> (<span class="t">Txn</span> t = engine.<span class="f">begin</span>(<span class="t">TxnOptions</span>.<span class="f">snapshot</span>())) {
+        <span class="t">Ref</span>&lt;<span class="t">Person</span>&gt; ada = t.<span class="f">newRef</span>(<span class="t">Person_</span>.TYPE);   <span class="c">// the ID is known before commit</span>
+        t.<span class="f">put</span>(<span class="k">new</span> <span class="t">Person</span>(ada, <span class="s">"Ada"</span>, <span class="n">36</span>));
+        t.<span class="f">commit</span>(<span class="t">CommitOptions</span>.<span class="f">sync</span>());
+    }
+}</pre>
+        </figure>
+      </div>
+      <div>
+        <h3 style="margin:0 0 6px;font-size:1.2rem">The plan IR is the contract</h3>
+        <p class="prose" style="font-size:0.96rem">There is no SQL. A query is a <strong>plan IR</strong> value: plain data with a versioned codec, analysed against the catalog and trusted in no other way. You build one with the typed API, or write it in the IR's text form, which also covers joins, projections and grouping. Both run in a transaction, at its snapshot, and see its own writes.</p>
+        <figure class="frame code">
+          <div class="bar"><i></i><i></i><i></i><span>the same query, three ways</span></div>
+<pre class="code"><span class="c">-- SQL, for comparison</span>
+SELECT * FROM person WHERE age &gt;= <span class="n">30</span> AND team IS NOT NULL
+ORDER BY name LIMIT <span class="n">50</span>;
+
+<span class="c">// the typed API</span>
+t.<span class="f">query</span>(<span class="t">Query</span>.<span class="f">from</span>(<span class="t">Person_</span>.TYPE)
+        .<span class="f">where</span>(<span class="t">Person_</span>.age.<span class="f">ge</span>(<span class="n">30</span>).<span class="f">and</span>(<span class="t">Person_</span>.team.<span class="f">isNotNull</span>()))
+        .<span class="f">orderBy</span>(<span class="t">Person_</span>.name.<span class="f">asc</span>())
+        .<span class="f">limit</span>(<span class="n">50</span>));
+
+<span class="c">; the IR's text form</span>
+(<span class="k">limit</span> (<span class="k">sort</span> (<span class="k">filter</span> (<span class="k">scan</span> person p)
+                      (and (&gt;= p.age <span class="n">30</span>) (not (is-null p.team))))
+              (asc p.name)) <span class="n">50</span> <span class="n">0</span>)</pre>
+        </figure>
+        <p class="note"><code>Txn.explain</code> answers the physical plan as data, and every result carries an audit record of the plan as run, the snapshot, the rows touched per step and the timings.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="mixed" aria-labelledby="mixed-title">
+  <div class="wrap">
+    <span class="eyebrow">Graph and vectors</span>
+    <h2 id="mixed-title">Filter, traverse and rank by meaning, <em>at one snapshot.</em></h2>
+    <p class="intro">Relational filters, graph steps and vector search are operators in the same IR, planned together over the indexes the engine already keeps. So a question that would cross three systems elsewhere is one query here, in one transaction.</p>
+    <div class="split">
+      <div>
+        <figure class="frame code">
+          <div class="bar"><i></i><i></i><i></i><span>graph · bounded reach</span></div>
+<pre class="code"><span class="c">// everyone within three hops of Ada along "knows",</span>
+<span class="c">// either way, each once at their shortest depth</span>
+t.<span class="f">query</span>(<span class="t">Query</span>.<span class="f">from</span>(<span class="t">Person_</span>.TYPE).<span class="f">where</span>(<span class="t">Person_</span>.name.<span class="f">eq</span>(<span class="s">"Ada"</span>))
+        .<span class="f">reach</span>(<span class="t">Org_</span>.knows, <span class="t">Rel</span>.<span class="t">Direction</span>.BOTH, <span class="n">1</span>, <span class="n">3</span>).<span class="f">distinct</span>());</pre>
+        </figure>
+        <figure class="frame code">
+          <div class="bar"><i></i><i></i><i></i><span>all three · the IR</span></div>
+<pre class="code"><span class="c">; the ten products Ada bought that are nearest to a query vector</span>
+(<span class="k">nearest</span> (<span class="k">expand</span> (<span class="k">filter</span> (<span class="k">scan</span> customer c) (= c.name <span class="s">"Ada"</span>))
+                 c market (bought) out - p inner)
+         p product@v1 cosine (vec float32 <span class="n">8</span> <span class="s">"..."</span>) <span class="n">10</span> s)</pre>
+        </figure>
+      </div>
+      <div>
+        <div class="scroll">
+          <table class="table">
+            <thead><tr><th>Vectors</th><th>How</th></tr></thead>
+            <tbody>
+              <tr><td>Determinism</td><td>Every scoring kernel gives the same bits as one fixed-order reference kernel, on every machine</td></tr>
+              <tr><td>Filtered search</td><td>A filter never quietly returns fewer than <i>k</i>: the planner pre-filters selective queries</td></tr>
+              <tr><td>HNSW</td><td>Approximate, then re-scored exactly from the rows at the query's snapshot. An index can cost recall, never correctness</td></tr>
+              <tr><td>Recall</td><td>At least 0.95 against flat search on embedding-like data, held by tests</td></tr>
+              <tr><td>Versions</td><td><code>doc@v1</code> and <code>doc@v2</code> side by side; switching the default is one catalog commit</td></tr>
+              <tr><td>Durability</td><td>HNSW checkpointed to its own files, caught up from the log after a restart</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Graph traversals use the adjacency indexes the engine already keeps, and <code>EXPLAIN</code> names them. A reach is bounded by the query's row limit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="txn" aria-labelledby="txn-title">
+  <div class="wrap">
+    <span class="eyebrow">Transactions</span>
+    <h2 id="txn-title">Snapshots, optimistic commits, <em>and a link that loses nothing.</em></h2>
+    <div class="split">
+      <div>
+        <p class="prose">Multi-version concurrency with <strong>hybrid-logical-clock</strong> timestamps. Writes are buffered, then validated at commit by one sequencer per shard, which decides commits in batches. A committed version always wins; within a batch, a fixed ranking picks the winner.</p>
+        <div class="scroll">
+          <table class="table">
+            <thead><tr><th>Feature</th><th>What it does</th></tr></thead>
+            <tbody>
+              <tr><td>Isolation</td><td><code>SNAPSHOT</code> by default, or <code>READ COMMITTED</code>, per transaction</td></tr>
+              <tr><td>Commit modes</td><td>Synchronous, when durable, or a future that reports every failure</td></tr>
+              <tr><td>Deadline X</td><td>A write must reach commit within 10 s of its snapshot, so old versions are cleaned promptly</td></tr>
+              <tr><td>Idempotency keys</td><td>A resent commit is applied once and answered with its first outcome</td></tr>
+              <tr><td>Read-your-writes</td><td>A client's next read never sees below its own last commit</td></tr>
+              <tr><td>Changefeeds</td><td>Every change once, in timestamp order, with watermarks; no gap or repeat between replay and live</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin:0 0 6px;font-size:1.2rem">Embedded or remote, same API</h3>
+        <p class="prose" style="font-size:0.96rem"><code>KnowledgeEmbedded.start(dir)</code> and <code>KnowledgeClient.connect(address)</code> answer the same <code>Engine</code>, so an application moves between them by changing one call. The engine runs on <a href="https://github.com/sibarum/vexelray-runtime" style="color:var(--text)">vexelray-runtime</a> daemons, each parked until work wakes it, so <strong>an idle shard does nothing</strong>. A lost link loses nothing: the client settles each commit whose outcome it missed by its idempotency key.</p>
+        <div class="figures two" style="margin-top:22px">
+          <div class="fig"><b>0.04 ms</b><span>added to a read by the client, in-VM</span></div>
+          <div class="fig"><b>0.07 ms</b><span>over loopback TCP</span></div>
+          <div class="fig"><b>22–31k</b><span>streamed micro-commits a second, in process</span></div>
+          <div class="fig"><b>9–18k</b><span>a second, through the client</span></div>
+        </div>
+        <figure class="frame code">
+          <div class="bar"><i></i><i></i><i></i><span>as a server</span></div>
+<pre class="code">knowledge-server --knowledge.dir=data --accept.clients.address=tcp:<span class="n">0.0.0.0</span>:<span class="n">7400</span>
+
+<span class="c">// one binary: the server spawns its shard as a child, and restarts it if it dies</span>
+<span class="k">try</span> (<span class="t">Engine</span> engine = <span class="t">KnowledgeClient</span>.<span class="f">connect</span>(<span class="s">"tcp:db.example:7400"</span>)) { ... }</pre>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="proved" aria-labelledby="proved-title">
+  <div class="wrap">
+    <span class="eyebrow">Proved, then built</span>
+    <h2 id="proved-title">The protocol had proofs <em>before it had code.</em></h2>
+    <p class="intro">The rule in the engine's architecture is that protocols are proved before they are built. The commit protocol is an <strong style="color:var(--text)">executable Lean 4 model</strong>, so it doubles as an oracle: the Java sequencer and changefeed are tested against it, line for line, by a differential test. The proofs cover every execution: any interleaving of clock ticks, reads, batch decisions and log forces.</p>
+    <div class="figures">
+      <div class="fig"><b>223</b><span>theorems and lemmas</span></div>
+      <div class="fig"><b>4,856</b><span>lines of Lean</span></div>
+      <div class="fig"><b>0</b><span><code>sorry</code>, and only the standard axioms</span></div>
+      <div class="fig"><b>17</b><span>Lean files, outside the Maven build</span></div>
+    </div>
+    <div class="proofs-list">
+      <div class="thm"><b>The log is in timestamp order</b><p>Commit timestamps strictly increase along the log and the batches waiting behind it, so a changefeed in log order is in time order.</p><code>log_ordered</code></div>
+      <div class="thm"><b>No lost updates</b><p>Of two accepted commits that write a common key, it is never the case that each began before the other committed. Under every configuration.</p><code>no_lost_update</code></div>
+      <div class="thm"><b>Resending is safe</b><p>A commit resent within the window changes nothing else in its batch and is answered with its original outcome.</p><code>resubmit</code></div>
+      <div class="thm"><b>References never dangle</b><p>At every timestamp of any log the sequencer produces, no reference in a present row names an absent one.</p><code>no_dangling_ref</code></div>
+      <div class="thm"><b>Feeds miss nothing</b><p>Every entry above the start, once each, in order, with nothing missed or repeated at the seam, and every watermark final.</p><code>feed_seam · feed_final</code></div>
+      <div class="thm"><b>A clock bound no algorithm beats</b><p>With delays known only within <i>u</i>, <i>n</i> clocks can't be synchronised better than <i>u</i>(1 − 1/<i>n</i>): Lundelius and Lynch's bound, so the protocol's offset term is the right shape.</p><code>precision_lower_bound</code></div>
+    </div>
+    <h3 style="margin:48px 0 6px;font-size:1.2rem">What the proofs caught</h3>
+    <p class="prose" style="font-size:0.96rem;margin-bottom:18px">Some readings of the design turned out to be wrong. Each is a counterexample in the model: an execution, checked by Lean, in which that reading breaks, with the fix beside it.</p>
+    <div class="proofs-list">
+      <div class="thm caught"><b>Reads that wait only for the clock</b><p>A batch stamped and waiting for its force is already under the clock, so a read could be served and then see the batch appear beneath it. Reads wait for an applied watermark instead.</p><code>clock_wait_not_enough</code></div>
+      <div class="thm caught"><b>A trusted stamp in the past</b><p>Honouring a trusted client's timestamp below the clock breaks log order and can hide an acknowledged write from every reader. A trusted stamp may only move a commit later.</p><code>honour_past_hides_write</code></div>
+      <div class="thm caught"><b>A retrying client can starve</b><p>A client can lose every round, forever, to a rival one tick newer, for any deadline of two ticks or more. The fix on the roadmap: escalate to a short pessimistic transaction.</p><code>starvation</code></div>
+      <div class="thm caught"><b>The trusted window is an advantage</b><p>Stamping at the window's lower end ranks a client ahead of ten seconds of commits however good its clock. Ranking by a clamped stamp caps it.</p><code>window_admits_advantage</code></div>
+      <div class="thm caught"><b>A handoff that forgets</b><p>Moving a unit between owners must carry its read floor and its idempotency keys, or a commit lands beneath a served read, or commits twice.</p><code>forget_floor_breaks_read</code></div>
+      <div class="thm caught"><b>An index published early</b><p>An index read before its backfill finishes misses a row. Built online, it is published only once every row present at its start is in.</p><code>early_publish_misses</code></div>
+    </div>
+    <p class="note" style="margin-top:18px">The proofs also model what distribution will need, ahead of it: copies with leading closed timestamps, expiry under clock drift, moving ownership, and partial copies. More, with what is not yet covered, in <a href="https://github.com/sibarum/vexelray-knowledge-engine/blob/develop/proofs/README.md" style="color:var(--muted)">proofs/README.md</a>; the home page's <a href="index.html#proofs" style="color:var(--muted)">mathematics and formal proof</a> sets them beside COTT's.</p>
+
+    <div class="split" style="margin-top:56px">
+      <div class="prose">
+        <h3 style="margin:0 0 8px;font-size:1.2rem;color:var(--text)">And checked the other ways too</h3>
+        <p>The shared suites run <strong>three ways round</strong>: on stepped objects, on daemons, and through a client over a link. Files, physical time and randomness sit behind interfaces, which is how the crash tests inject faults. An architecture-guard module enforces the ground rules, and each guard is shown red on a planted violation.</p>
+      </div>
+      <div class="scroll">
+        <table class="table">
+          <thead><tr><th>Suite</th><th>What it checks</th></tr></thead>
+          <tbody>
+            <tr><td>Crash</td><td>Faults injected into the file layer, and real kills of the native binary mid-write</td></tr>
+            <tr><td>Anomaly</td><td>Concurrent workloads through history checkers: no lost updates, no inconsistent snapshots</td></tr>
+            <tr><td>Fuzzers</td><td>Every query, graph and vector plan against a naive evaluator, under churn and across restarts</td></tr>
+            <tr><td>Lost links</td><td>Links cut at random under streams and transactions: every commit applied exactly once</td></tr>
+            <tr><td>Native</td><td>The server, client and acceptance binaries, built and run with empty reachability config</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="status" aria-labelledby="status-title">
+  <div class="wrap">
+    <span class="eyebrow">Status</span>
+    <h2 id="status-title">A single node, built. <em>Distribution, designed in.</em></h2>
+    <p class="intro">The MVP is a complete single-node engine, embedded and as a server, with the full transaction model. Distribution is designed in throughout and switched on afterwards, under one rule: <strong style="color:var(--text)">never worse than a single shard</strong>.</p>
+    <div class="scroll">
+      <table class="table">
+        <thead><tr><th>Slice</th><th>What</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Storage, transactions, indexes, the Java API</td><td><span class="state yes">done</span></td></tr>
+          <tr><td>2</td><td>Entities, references, checks, hierarchies, the plan IR, planner and executor</td><td><span class="state yes">done</span></td></tr>
+          <tr><td>3</td><td>Edge entities, graph declarations, hops and bounded reach</td><td><span class="state yes">done</span></td></tr>
+          <tr><td>4</td><td>Embedding versions, scoring modes, flat search and HNSW</td><td><span class="state yes">done</span></td></tr>
+          <tr><td>R</td><td>The shard on vexelray-runtime daemons; the server runtime</td><td><span class="state yes">done</span></td></tr>
+          <tr><td>5</td><td>The wire, sessions, the client, embedded mode, changefeeds, micro-commits</td><td><span class="state yes">done</span></td></tr>
+          <tr><td>M6</td><td>Authentication, roles and grants, row-level security</td><td><span class="state part">next</span></td></tr>
+          <tr><td>6</td><td>Priority transactions, proved in Lean first; asynchronous embedding versions</td><td><span class="state part">next</span></td></tr>
+          <tr><td>M8</td><td>Replication: Raft per shard, follower reads by watermark</td><td><span class="state plan">later</span></td></tr>
+          <tr><td>M9</td><td>Sharding: placement, ownership handoff, cross-shard commits</td><td><span class="state plan">later</span></td></tr>
+          <tr><td>M10–M11</td><td>Index nodes fed from the log; LDAP, OIDC and SAML</td><td><span class="state plan">later</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Not yet: SQL text, JDBC or the Postgres wire protocol, subqueries, set-based writes, shortest paths and pattern matching. From the repository's <a href="https://github.com/sibarum/vexelray-knowledge-engine/blob/develop/docs/roadmap.md" style="color:var(--muted)">roadmap</a>.</p>
+  </div>
+</section>
+
+<section class="band" id="docs" aria-labelledby="docs-title">
+  <div class="wrap">
+    <span class="eyebrow">Documents</span>
+    <h2 id="docs-title">The design, <em>and how it was built.</em></h2>
+    <div class="groups">
+      <div class="group">
+        <h3>The engine <span>docs/</span></h3>
+        <ul class="docs">
+          <li><a href="https://github.com/sibarum/vexelray-knowledge-engine#readme"><b>Knowledge Engine</b><code>README.md</code><span>Key features, a taste of the API, status, and where to read on.</span></a></li>
+          <li><a href="https://github.com/sibarum/vexelray-knowledge-engine/blob/develop/docs/features.md"><b>Features</b><code>docs/features.md</code><span>What the engine does today, area by area, each linked to its design.</span></a></li>
+          <li><a href="https://github.com/sibarum/vexelray-knowledge-engine/blob/develop/docs/queries.md"><b>Queries</b><code>docs/queries.md</code><span>The typed API and the plan IR, each example beside the SQL it corresponds to.</span></a></li>
+          <li><a href="https://github.com/sibarum/vexelray-knowledge-engine/blob/develop/docs/architecture.md"><b>Architecture</b><code>docs/architecture.md</code><span>The full design and decision record, milestones, and the open questions.</span></a></li>
+          <li><a href="https://github.com/sibarum/vexelray-knowledge-engine/blob/develop/docs/building.md"><b>Building, running and testing</b><code>docs/building.md</code><span>Requirements, deployment, the modules, the test suites and the proofs.</span></a></li>
+          <li><a href="https://github.com/sibarum/vexelray-knowledge-engine/blob/develop/docs/roadmap.md"><b>Roadmap</b><code>docs/roadmap.md</code><span>What is next, distribution after the MVP, and planned features without a slice.</span></a></li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>Plans and proofs <span>docs/plans/ · proofs/</span></h3>
+        <ul class="docs">
+          <li><a href="https://github.com/sibarum/vexelray-knowledge-engine/blob/develop/proofs/README.md"><b>Proofs</b><code>proofs/README.md</code><span>The Lean model of the commit protocol, every result, the counterexamples, and what is not covered.</span></a></li>
+          <li><a href="https://github.com/sibarum/vexelray-knowledge-engine/blob/develop/docs/plans/slice-1-single-node-core.md"><b>Slice 1: the single-node core</b><code>docs/plans/slice-1-single-node-core.md</code><span>Storage, transactions and indexes.</span></a></li>
+          <li><a href="https://github.com/sibarum/vexelray-knowledge-engine/blob/develop/docs/plans/slice-2-objects-and-queries.md"><b>Slice 2: objects and queries</b><code>docs/plans/slice-2-objects-and-queries.md</code><span>Entities, references, the plan IR, planner and executor.</span></a></li>
+          <li><a href="https://github.com/sibarum/vexelray-knowledge-engine/blob/develop/docs/plans/slice-3-graph.md"><b>Slice 3: graph</b><code>docs/plans/slice-3-graph.md</code><span>Edge entities, graph declarations, hops and reach.</span></a></li>
+          <li><a href="https://github.com/sibarum/vexelray-knowledge-engine/blob/develop/docs/plans/slice-4-vectors.md"><b>Slice 4: vectors</b><code>docs/plans/slice-4-vectors.md</code><span>Embedding versions, scoring, flat search and HNSW.</span></a></li>
+          <li><a href="https://github.com/sibarum/vexelray-knowledge-engine/blob/develop/docs/plans/slice-5-server.md"><b>Slices R and 5: runtime and server</b><code>docs/plans/slice-5-server.md</code><span>The daemons, the wire, sessions, the client, changefeeds and micro-commits.</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="next" aria-label="Other projects">
+  <div class="wrap">
+    <a class="to" href="intrabuf.html" style="--to:var(--ibuf)"><img src="img/portfolio/intrabuf.svg" alt=""><span><small>What it speaks</small><b>Intrabuf</b></span></a>
+    <a class="to" href="vexelray-stack.html" style="--to:var(--vex)"><img src="img/logo.svg" alt=""><span><small>What it runs on</small><b>The VexelRay stack</b></span></a>
+    <a class="to" href="./" style="--to:var(--warm-1)"><img src="img/portfolio/sibarum.svg" alt=""><span><small>Back</small><b>All projects</b></span></a>
+  </div>
+</nav>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Designed by James · written with <a href="https://claude.com/claude-code">Claude Code</a> · code Apache-2.0, docs CC BY 4.0</span>
+    <nav aria-label="More">
+      <a href="./">All projects</a>
+      <a href="method.html">How it's made</a>
+      <a href="nanobuf-golf.html">Nanobuf golf</a>
+      <a href="https://github.com/sibarum">GitHub</a>
+      <a href="https://x.com/DoozerDiffuser" rel="me">@DoozerDiffuser on X</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="analytics.js" defer></script>
+</body>
+</html>
