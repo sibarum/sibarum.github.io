@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bell correlations, audited · sibarum</title>
-<meta name="description" content="Run the rotor model of Bell correlations pair by pair, at any speed, and inspect every value: the photon, the four polarizer settings, both records, the meeting where the photon drops out, the clicks and the CHSH score.">
+<meta name="description" content="Run the rotor model of Bell correlations pair by pair, at any speed, and inspect every value: the photon, the four polarizer settings, both records, their comparison, where the photon drops out, the clicks and the CHSH score.">
 <meta property="og:title" content="Bell correlations, audited: where the correlation comes from">
-<meta property="og:description" content="One rotor, two records, and the photon dropping out when they meet: (ap)(pb) = ab. Run it at your own speed and check every number.">
+<meta property="og:description" content="One rotor, two records, and the photon dropping out when they are compared: (ap)(pb) = ab. Run it at your own speed and check every number.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sibarum.github.io/bell.html">
 <meta property="og:image" content="https://sibarum.github.io/img/portfolio/og-cott.png">
@@ -174,7 +174,7 @@
 
     <div class="stage">
       <div class="scroll"><svg id="stage" viewBox="0 0 1200 640" role="img" aria-labelledby="stage-title">
-        <title id="stage-title">The apparatus. A source in the middle emits two photons that carry the same rotor state p. Each flies to its own analyzer: Alice's on the left, set to a or a-prime, and Bob's on the right, set to b or b-prime. Each detector turns its setting and its photon into a record, ap for Alice and pb for Bob. The two records travel to the meeting at the bottom, which sees nothing else. There the records are multiplied and the photon drops out. The narration below the picture says what happens at each step, with the numbers.</title>
+        <title id="stage-title">The apparatus. A source in the middle emits two photons that carry the same rotor state p. Each flies to its own analyzer: Alice's on the left, set to a or a-prime, and Bob's on the right, set to b or b-prime. Each detector turns its setting and its photon into a record, ap for Alice and pb for Bob. The two records are brought together at the bottom, by ordinary means, after both detections; comparing them sees nothing else. There the records are multiplied and the photon drops out. The narration below the picture says what happens at each step, with the numbers.</title>
         <defs>
           <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#10151d" stroke-width="1"/></pattern>
           <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
@@ -303,18 +303,18 @@
           <text id="rBt2" x="950" y="443" fill="#c9d0dc" font-size="11" text-anchor="middle">⟨pb⟩₂ = —</text>
         </g>
 
-        <!-- channels to the meeting -->
+        <!-- the records, brought together for comparison -->
         <path id="chanA" d="M262 452C262 522 330 540 392 540" fill="none" stroke="#2a3140" stroke-width="1.6" stroke-dasharray="2 5"/>
         <path id="chanB" d="M938 452C938 522 870 540 808 540" fill="none" stroke="#2a3140" stroke-width="1.6" stroke-dasharray="2 5"/>
         <g id="pktA" opacity="0"><rect x="-17" y="-11" width="34" height="22" rx="5" fill="#0f1218" stroke="#3ee6a0"/><text y="4.5" fill="#3ee6a0" font-size="12" font-weight="800" text-anchor="middle">ap</text></g>
         <g id="pktB" opacity="0"><rect x="-17" y="-11" width="34" height="22" rx="5" fill="#0f1218" stroke="#8fa8ff"/><text y="4.5" fill="#8fa8ff" font-size="12" font-weight="800" text-anchor="middle">pb</text></g>
         <path id="setArrow" d="" fill="none" stroke="#e8edf5" stroke-width="1.6" stroke-dasharray="5 5" opacity="0" marker-end="url(#ahW)"/>
-        <text id="setLbl" fill="#e8edf5" font-size="10.5" opacity="0">set at the meeting</text>
+        <text id="setLbl" fill="#e8edf5" font-size="10.5" opacity="0">its sign against the other click</text>
 
-        <!-- the meeting -->
+        <!-- the comparison: the "meeting" of the records, in the common future of both detections -->
         <g id="meet">
           <rect x="392" y="456" width="416" height="172" rx="12" fill="#0b0e14" stroke="#e8edf5" stroke-opacity="0.35"/>
-          <text x="408" y="478" fill="#e8edf5" font-size="11.5" font-weight="800" letter-spacing="2">THE MEETING</text>
+          <text x="408" y="478" fill="#e8edf5" font-size="11.5" font-weight="800" letter-spacing="2">THE COMPARISON</text>
           <text x="792" y="478" fill="#5e6778" font-size="10.5" text-anchor="end">knows: the two records, nothing else</text>
           <circle cx="462" cy="556" r="46" fill="#07090d" stroke="#2a3140"/>
           <path d="M412 556H512M462 506V606" stroke="#161c26"/>
@@ -399,8 +399,8 @@
       <div class="grp">
         <label for="model">Model</label>
         <select id="model">
-          <option value="D">Rotor meeting · Alice's click read locally</option>
-          <option value="E">Rotor meeting · Bob's click read locally</option>
+          <option value="D">Rotor · Alice's click read locally</option>
+          <option value="E">Rotor · Bob's click read locally</option>
           <option value="L">Local: each writes sign⟨record⟩₀</option>
           <option value="M">Local: each passes by Malus's law</option>
         </select>
@@ -457,7 +457,7 @@
         <ul class="checks" id="checkList"></ul>
         <div class="minicharts">
           <figure><svg id="corrChart" viewBox="0 0 400 220" role="img" aria-label="Measured correlation against the angle between the analyzers, with three curves: the rotor rule cos 2Δ, the local sign model's straight line, and local Malus's half-strength cosine"></svg><figcaption>E against Δ = β − α: the four cells (dots, ±2σ) over cos 2Δ (white), the local straight line (dashed) and local Malus, ½ cos 2Δ (dotted).</figcaption></figure>
-          <figure><svg id="uHist" viewBox="0 0 400 110" role="img" aria-label="Histogram of the meeting's number u over all pairs; it should be flat"></svg><figcaption id="uCap">The meeting's number u over every pair so far, in 20 bins: flat if the source is uniform.</figcaption></figure>
+          <figure><svg id="uHist" viewBox="0 0 400 110" role="img" aria-label="Histogram of the number u that comparing the records gives, over all pairs; it should be flat"></svg><figcaption id="uCap">The comparison's number u over every pair so far, in 20 bins: flat if the source is uniform.</figcaption></figure>
         </div>
       </div>
     </div>
@@ -490,14 +490,14 @@
   <div class="wrap">
     <span class="eyebrow">Why it works · rotors-and-bell.md</span>
     <h2 id="why-title">The photon meets itself, <em>and drops out.</em></h2>
-    <p class="intro">A polarizer at angle α is the unit vector <code>a</code> at 2α on the polarization plane, and the photon is a unit vector <code>p</code> there. That vector is what the detectors read. Its spinor is the half-angle <code>s</code> with <code>s² = p</code> (<code>pol_eq_sq</code>): <code>s</code> and <code>−s</code> give the same <code>p</code>, and carrying <code>p</code> once round the circle turns <code>s</code> into <code>−s</code>, so it takes two turns to bring <code>s</code> back. The page draws <code>s</code> beside <code>p</code> and can turn the source to show it, but nothing in the run reads <code>s</code>. The spinor that does the work is the meeting's <code>R</code>, the half-angle of <code>M</code> with <code>R R = M</code>. A relation between two directions is their geometric product, <code>uv = u·v + u∧v</code>: a rotor, the angle from one to the other. Each detector forms the rotor between its setting and the photon. Neither record says anything about the other setting, and each alone is random.</p>
+    <p class="intro">A polarizer at angle α is the unit vector <code>a</code> at 2α on the polarization plane, and the photon is a unit vector <code>p</code> there. That vector is what the detectors read. Its spinor is the half-angle <code>s</code> with <code>s² = p</code> (<code>pol_eq_sq</code>): <code>s</code> and <code>−s</code> give the same <code>p</code>, and carrying <code>p</code> once round the circle turns <code>s</code> into <code>−s</code>, so it takes two turns to bring <code>s</code> back. The page draws <code>s</code> beside <code>p</code> and can turn the source to show it, but nothing in the run reads <code>s</code>. The spinor that does the work is <code>R</code>, from comparing the records: the half-angle of <code>M</code> with <code>R R = M</code>. A relation between two directions is their geometric product, <code>uv = u·v + u∧v</code>: a rotor, the angle from one to the other. Each detector forms the rotor between its setting and the photon. Neither record says anything about the other setting, and each alone is random.</p>
     <div class="eq" aria-label="a p times p b equals a times p p times b equals a b"><span class="al">a</span><span class="ph">p</span> · <span class="ph">p</span><span class="bo">b</span> = <span class="al">a</span>(<span class="ph">pp</span>)<span class="bo">b</span> = <span class="al">a</span><span class="bo">b</span> <span class="dim">   since pp = 1</span></div>
     <div class="grid three">
       <article class="card start">
         <span class="step">01</span>
         <span class="tag">The middle drops out</span>
         <h3>Each list random, the comparison fixed</h3>
-        <p>In the meeting's dial the green arc is Alice's record, the angle from <code>a</code> to <code>p</code>, and the blue arc is Bob's, from <code>p</code> to <code>b</code>. Laid end to end they always reach the same place, the angle from <code>a</code> to <code>b</code>, wherever <code>p</code> was. That is <code>middle_drops</code>, proved in any Clifford algebra.</p>
+        <p>In the comparison's dial the green arc is Alice's record, the angle from <code>a</code> to <code>p</code>, and the blue arc is Bob's, from <code>p</code> to <code>b</code>. Laid end to end they always reach the same place, the angle from <code>a</code> to <code>b</code>, wherever <code>p</code> was. That is <code>middle_drops</code>, proved in any Clifford algebra.</p>
       </article>
       <article class="card start">
         <span class="step">02</span>
@@ -519,17 +519,17 @@
   <div class="wrap">
     <span class="eyebrow">What a click is</span>
     <h2 id="click-title">One click is read at its detector. <em>The other is its relation to the first.</em></h2>
-    <p class="intro">A detector fires in one port, so a click is ±1. In the rotor model (models D and E above) one end's click is read from its own record alone, the sign of the record's bivector part, <code>sign⟨ap⟩₂</code>. That sign flips with <code>p → −p</code>, so reading it chooses the gauge. The other end's click is the first click times the joint fact, and the joint fact is set at the meeting, from the two records. Which end is read first is that gauge choice: switch between D and E and the statistics do not move.</p>
+    <p class="intro">A detector fires in one port, so a click is ±1. In the rotor model (models D and E above) one end's click is read from its own record alone, the sign of the record's bivector part, <code>sign⟨ap⟩₂</code>. That sign flips with <code>p → −p</code>, so reading it chooses the gauge. The other end fires at its detector too, and its click is definite there, but only in its own sign convention: on its own, a sign is a gauge (<code>gauge_alice</code>, <code>gauge_bob</code>, <code>sign_gauge</code>). What the model gives is that click's sign against the first, the first click times the joint fact, and that relation exists only when the two records are compared. Which end is read first is that gauge choice: switch between D and E and the statistics do not move.</p>
     <div class="grid three">
       <article class="card">
         <span class="tag">The joint fact, deterministic</span>
         <h3>Nothing is drawn but the source</h3>
-        <p>The records carry the photon's phase as well as the relation. The meeting reads <code>u = frac((arg ap − arg pb)/2π)</code>, which is unchanged by <code>p → −p</code> and the same from either end, and over a uniform source is uniform. "Same" exactly when <code>u &lt; ⟨R⟩₀²</code>. The histogram in the audit panel shows <code>u</code> staying flat.</p>
+        <p>The records carry the photon's phase as well as the relation. Comparing the records gives <code>u = frac((arg ap − arg pb)/2π)</code>, which is unchanged by <code>p → −p</code> and the same from either end, and over a uniform source is uniform. "Same" exactly when <code>u &lt; ⟨R⟩₀²</code>. The histogram in the audit panel shows <code>u</code> staying flat.</p>
       </article>
       <article class="card">
         <span class="tag">What it costs</span>
-        <h3>Bob's click is set where the records meet</h3>
-        <p>In model D, Bob's port lights only after the meeting, and the stage draws that arrow. That is the one place this model departs from "each detector holds its own result", Bell's third assumption, and <code>local_chsh_le</code> proves some departure is needed for the cosine. Each list stays 50/50 and blind to the far setting; the audit checks show it.</p>
+        <h3>The relation exists only when the records are compared</h3>
+        <p>A correlation is in neither list: it needs both settings, and appears only when someone holds both records. That comparison is all the “meeting” is. It lies in the common future of both detections, the records reach it no faster than light, and nothing passes between the detectors. Comparing cannot create a correlation the lists lack: were each click an absolute ±1, CHSH would stop at 2 (<code>local_chsh_le</code>). So the premise of Bell's theorem given up is that each result is a fact at its detector <em>relative to every other</em>. Only the comparison is invariant (<code>gauge_compare</code>). Each list stays 50/50 and blind to the far setting; the audit checks show it.</p>
       </article>
       <article class="card">
         <span class="tag">The control runs</span>
@@ -570,11 +570,12 @@
       <div>
         <h3>Checked, not proved · and what the run assumes</h3>
         <ul class="ledger">
-          <li><b>That the deterministic meeting gives that distribution</b> is checked by <code>RotorBellBench</code> (models D and E, CHSH 2.831 and 2.828 over 400,000 pairs per setting) and by this page, not proved in Lean.</li>
-          <li><b>One click is set at the meeting.</b> In model D Bob's, in model E Alice's. The stage draws it so; this is the departure from Bell's third assumption, not hidden.</li>
+          <li><b>That the deterministic comparison, the joint fact read from <code>u</code>, gives that distribution</b> is checked by <code>RotorBellBench</code> (models D and E, CHSH 2.831 and 2.828 over 400,000 pairs per setting) and by this page, not proved in Lean.</li>
+          <li><b>One click's sign is known only against the other.</b> In model D Bob's, in model E Alice's: it is definite in its own convention, and its sign against the other end's exists only once the records are compared. That comparison is ordinary, in the common future of both detections; nothing passes between the detectors. The premise of Bell's theorem given up is that each result is a fact at its detector relative to every other. The stage draws this; it is not hidden.</li>
+          <li><b>Local by the light-cone standard.</b> No list depends on the far setting (<code>relJoint_marg_left</code>, proved; the audit checks it live), the source takes no setting, and every step depends only on what lies in its own past light cone. Bell's factorization fails, as it must for these correlations (<code>local_chsh_le</code>), but only for results taken as facts at the detectors.</li>
           <li><b>The settings are chosen by each side's own generator</b>, seeded apart from the source's; the source function takes no setting, and each draw is in the log.</li>
           <li><b>Pseudo-random numbers.</b> The source and the choosers use <code>mulberry32</code>, seeded from the text in the Seed box, so the same seed gives the same run, pair for pair. Its state only counts up, so <code>mulberry32At</code> can read any pair's draws straight from the seed; that is how the log holds every pair without storing them, and an audit check compares the two for every pair.</li>
-          <li><b>The photon goes in as the vector <code>p</code>.</b> Its spinor <code>s</code>, with <code>s² = p</code>, is drawn for the half-angle and the 720° turn; no detector and not the meeting reads it, and its sign could not change anything they compute. The working note calls the photon a rotor; in the bench, in <code>Rotors.lean</code> and here, the rotors are the records, <code>M</code> and <code>R</code>.</li>
+          <li><b>The photon goes in as the vector <code>p</code>.</b> Its spinor <code>s</code>, with <code>s² = p</code>, is drawn for the half-angle and the 720° turn; neither the detectors nor the comparison reads it, and its sign could not change anything they compute. The working note calls the photon a rotor; in the bench, in <code>Rotors.lean</code> and here, the rotors are the records, <code>M</code> and <code>R</code>.</li>
           <li><b>Polarization only, settings in a plane.</b> Spin-½ in space is proved too (<code>compare3</code>, <code>born3</code>) but not run here.</li>
         </ul>
       </div>
@@ -655,7 +656,7 @@ function source(draw) {
 
 /**
  * The photon's spinor: the half-angle s with s² = p, the plane read as complex numbers (Rotors.lean's pol_eq_sq).
- * Drawn on the page only. No detector reads it and neither does the meeting; −s squares to the same p.
+ * Drawn on the page only. No detector reads it, and comparing the records does not; −s squares to the same p.
  */
 function spinorOf(photon) {
   const h = Math.atan2(photon.y, photon.x) / 2;
@@ -688,7 +689,11 @@ function clickOf(record) {
 }
 </script>
 <script id="meet-src">
-/** The meeting. Knows only the two records: never a setting, never the photon. */
+/**
+ * The meeting: the ordinary comparison of the two records, once someone holds both, in the common future of the two
+ * detections. Not an event between the detectors and not an influence on them. Knows only the two records: never a
+ * setting, never the photon.
+ */
 function meeting(recA, recB) {
   const M = rotMul(recA, recB);                           // (ap)(pb) = a(pp)b = ab
   const n = Math.hypot(1 + M.s, M.b);                      // |1 + M|
@@ -702,20 +707,21 @@ function meeting(recA, recB) {
 
 /**
  * The four ways of turning records into clicks.
- * D, E: one click read locally from its own record, the other set at the meeting as that click times the fact.
- * L, M: each detector writes its own click from its own record; the meeting only compares the two bits.
+ * D, E: one click read locally from its own record. The other end's click is definite in its own convention; what is
+ *       returned is its sign against the first, that click times the fact, which exists only once the records are compared.
+ * L, M: each detector writes an absolute click from its own record; comparing only shows the two bits side by side.
  * coinA, coinB are local draws, used by model M only.
  */
 const MODELS = {
   D(recA, recB) {
     const x = clickOf(recA);                               // at Alice's detector
     const m = meeting(recA, recB);
-    return { x, y: x * (m.same ? 1 : -1), m };             // Bob's click: written at the meeting
+    return { x, y: x * (m.same ? 1 : -1), m };             // Bob's click, against Alice's: by comparing
   },
   E(recA, recB) {
     const y = clickOf(recB);                               // at Bob's detector
     const m = meeting(recA, recB);
-    return { x: y * (m.same ? 1 : -1), y, m };             // Alice's click: written at the meeting
+    return { x: y * (m.same ? 1 : -1), y, m };             // Alice's click, against Bob's: by comparing
   },
   L(recA, recB) {
     return { x: recA.s >= 0 ? 1 : -1, y: recB.s >= 0 ? 1 : -1, m: null };
@@ -789,7 +795,7 @@ function streamSeed(seedText, part) {
   const $ = (id) => document.getElementById(id);
   const DEG = 180 / Math.PI, TAU = 2 * Math.PI;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const MODEL_NAMES = { D: 'Rotor meeting, Alice read locally', E: 'Rotor meeting, Bob read locally', L: 'Local sign', M: 'Local Malus' };
+  const MODEL_NAMES = { D: 'Rotor, Alice read locally', E: 'Rotor, Bob read locally', L: 'Local sign', M: 'Local Malus' };
   const SPEEDS = [
     { pps: 0.1, label: '1 pair per 10 s · narrated' }, { pps: 0.2, label: '1 pair per 5 s' }, { pps: 0.4, label: '1 pair per 2.5 s' },
     { pps: 1, label: '1 pair per second' }, { pps: 2, label: '2 pairs per second' }, { pps: 5, label: '5 pairs/s' },
@@ -797,7 +803,7 @@ function streamSeed(seedText, part) {
     { pps: 5000, label: '5,000 pairs/s' }, { pps: 20000, label: '20,000 pairs/s' }, { pps: 100000, label: '100,000 pairs/s' },
   ];
   const ANIMATED_MAX = 2;   // at or below this many pairs per second, every pair is animated stage by stage
-  const PHASES = ['Emission', 'In flight', 'Analyzers', 'Local click', 'Records sent', 'The meeting', 'Tallied'];
+  const PHASES = ['Emission', 'In flight', 'Analyzers', 'Local click', 'Records sent', 'The comparison', 'Tallied'];
   const LOG_MAX = 4294967296;   // 2³²: each stream's period; past it the draws would repeat
 
   // ------------------------------------------------------------------ state
@@ -923,7 +929,7 @@ function streamSeed(seedText, part) {
     const k = TURN.findIndex(([a, b]) => T.t < b);
     if (k < 0) {
       S.turn = null;
-      narrate('The turn', 'Done. Whatever sign s had, the detectors and the meeting saw the same p: nothing downstream reads s. <b>Turn the source</b> again to watch it once more.');
+      narrate('The turn', 'Done. Whatever sign s had, the detectors saw the same p and the comparison the same records: nothing downstream reads s. <b>Turn the source</b> again to watch it once more.');
       return;
     }
     const [a, b, n0, n1] = TURN[k], u = ease((T.t - a) / (b - a));
@@ -1035,16 +1041,16 @@ function streamSeed(seedText, part) {
       () => `In flight. Alice's chooser draws <b>${fu(pr.d.chA)}</b> → <b>${nm.a[pr.ia]}</b> (${pr.alpha}°); Bob's draws <b>${fu(pr.d.chB)}</b> → <b>${nm.b[pr.ib]}</b> (${pr.beta}°). Each chooser has its own generator; neither knows p or the other's choice.`,
       () => `Each photon meets its own analyzer. Alice's detector forms <b>ap</b> = ${f(pr.recA.s)} ${f(pr.recA.b)}e₁₂, the angle from a to p; Bob's forms <b>pb</b> = ${f(pr.recB.s)} ${f(pr.recB.b)}e₁₂, from p to b. Each alone is as random as p is.`,
       () => S.model === 'D' || S.model === 'E'
-        ? `${loc}'s click is read from ${loc === 'Alice' ? 'her' : 'his'} own record alone: sign⟨${loc === 'Alice' ? 'ap' : 'pb'}⟩₂ = <b>${sgn(loc === 'Alice' ? pr.x : pr.y)}</b>. ${other}'s port stays dark: ${other === 'Alice' ? 'her' : 'his'} click has no sign relative to this one until the records meet.`
+        ? `${loc}'s click is read from ${loc === 'Alice' ? 'her' : 'his'} own record alone: sign⟨${loc === 'Alice' ? 'ap' : 'pb'}⟩₂ = <b>${sgn(loc === 'Alice' ? pr.x : pr.y)}</b>. ${other}'s detector fires too, and ${other === 'Alice' ? 'her' : 'his'} click is definite in ${other === 'Alice' ? 'her' : 'his'} own sign convention. A single sign is a gauge (sign_gauge), so ${other === 'Alice' ? 'her' : 'his'} click has no sign relative to this one until the records are compared.`
         : S.model === 'L'
           ? `Each detector writes its own click now, from its own record: x = sign⟨ap⟩₀ = <b>${sgn(pr.x)}</b>, y = sign⟨pb⟩₀ = <b>${sgn(pr.y)}</b>.`
           : `Each detector passes its photon by Malus's law with its own coin: Alice's coin ${fu(pr.d.coinA)} vs ${fu((1 + pr.recA.s) / 2)} → <b>${sgn(pr.x)}</b>; Bob's ${fu(pr.d.coinB)} vs ${fu((1 + pr.recB.s) / 2)} → <b>${sgn(pr.y)}</b>.`,
       () => S.model === 'D' || S.model === 'E'
-        ? `The records, not the settings, go to the meeting: <b>ap</b> and <b>pb</b>. ${loc}'s click goes nowhere; it is already written.`
-        : `The two clicks go to the meeting, which only compares them.`,
+        ? `The records, not the settings, are brought together: <b>ap</b> and <b>pb</b>, by ordinary means, no faster than light. This comparison is all the "meeting" is. It lies in the common future of both detections, and nothing passes between the detectors.`
+        : `The two clicks are brought together to be compared.`,
       () => pr.m
-        ? `The meeting multiplies the records: M = (ap)(pb) = <b>${f(pr.m.M.s)} ${f(pr.m.M.b)}e₁₂</b>. p has dropped out: the arcs add to the angle from a to b, wherever p was. P(same) = ⟨R⟩₀² = <b>${fu(pr.m.pSame)}</b>; the photon's phase u = <b>${fu(pr.m.u)}</b> ${pr.m.same ? '&lt;' : '≥'} ${fu(pr.m.pSame)}, so the joint fact is <b>${pr.m.same ? 'same' : 'different'}</b>, and ${other}'s click is ${loc === 'Alice' ? 'x' : 'y'} × fact = <b>${sgn(S.model === 'E' ? pr.x : pr.y)}</b>.`
-        : `The meeting compares the bits: x·y = <b>${sgn(pr.x * pr.y)}</b>. In a local model nothing else happens here.`,
+        ? `Comparing multiplies the records: M = (ap)(pb) = <b>${f(pr.m.M.s)} ${f(pr.m.M.b)}e₁₂</b>. p has dropped out: the arcs add to the angle from a to b, wherever p was. P(same) = ⟨R⟩₀² = <b>${fu(pr.m.pSame)}</b>; the photon's phase u = <b>${fu(pr.m.u)}</b> ${pr.m.same ? '&lt;' : '≥'} ${fu(pr.m.pSame)}, so the joint fact is <b>${pr.m.same ? 'same' : 'different'}</b>, and ${other}'s click, read against ${loc}'s, is ${loc === 'Alice' ? 'x' : 'y'} × fact = <b>${sgn(S.model === 'E' ? pr.x : pr.y)}</b>.`
+        : `Comparing the bits: x·y = <b>${sgn(pr.x * pr.y)}</b>. Here each click is an absolute fact, so comparing can only show what the two lists already hold, and CHSH stops at 2 (local_chsh_le).`,
       () => S.replay ? `Replayed only; this pair was counted once already, as #${pr.idx.toLocaleString()}.` : `Pair <b>#${pr.idx.toLocaleString()}</b> counted in cell (${nm.a[pr.ia]}, ${nm.b[pr.ib]}): x·y = <b>${sgn(pr.x * pr.y)}</b>.`,
     ];
     narrate(tag + `${ph + 1}/7 · ${PHASES[ph]}`, lines[ph]());
@@ -1192,10 +1198,13 @@ function streamSeed(seedText, part) {
     const showX = has && (localA ? clickLocal : clickSet), showY = has && (localB ? clickLocal : clickSet);
     lamp('lampAp', showX && pr.x > 0, AL); lamp('lampAm', showX && pr.x < 0, AL);
     lamp('lampBp', showY && pr.y > 0, BO); lamp('lampBm', showY && pr.y < 0, BO);
-    $('lampAnote').textContent = !has ? 'click' : showX ? `x = ${sgn(pr.x)}${localA ? '  (local)' : '  (set at meeting)'}` : (localA ? 'click: not yet' : 'click: set at the meeting');
-    $('lampBnote').textContent = !has ? 'click' : showY ? `y = ${sgn(pr.y)}${localB ? '  (local)' : '  (set at meeting)'}` : (localB ? 'click: not yet' : 'click: set at the meeting');
+    // The far end fires at its detector too, definite in its own sign convention; a single sign is a gauge (sign_gauge),
+    // so what the model gives is its sign against the other click, which exists only once the records are compared.
+    const firedNote = 'fired · sign in its own convention';
+    $('lampAnote').textContent = !has ? 'click' : showX ? `x = ${sgn(pr.x)}${localA ? '  (local)' : '  against y'}` : (localA || !clickLocal ? 'click: not yet' : firedNote);
+    $('lampBnote').textContent = !has ? 'click' : showY ? `y = ${sgn(pr.y)}${localB ? '  (local)' : '  against x'}` : (localB || !clickLocal ? 'click: not yet' : firedNote);
 
-    // packets to the meeting
+    // the records, brought together
     const pk = has && ph === 4;
     const pkT = te(4);
     if (pk) { const [ax, ay] = along('chanA', pkT), [bx, by] = along('chanB', pkT); set('pktA', { transform: `translate(${ax} ${ay})`, opacity: 1 }); set('pktB', { transform: `translate(${bx} ${by})`, opacity: 1 }); }
@@ -1204,7 +1213,7 @@ function streamSeed(seedText, part) {
     set('chanA', { stroke: has && ph >= 4 ? '#3ee6a0' : '#2a3140', 'stroke-opacity': has && ph >= 4 ? 0.5 : 1 });
     set('chanB', { stroke: has && ph >= 4 ? '#8fa8ff' : '#2a3140', 'stroke-opacity': has && ph >= 4 ? 0.5 : 1 });
 
-    // the meeting
+    // the comparison
     const meet = at(5), mT = te(5), m = has ? pr.m : null;
     if (meet && m) {
       const a0 = 0, a1 = Math.atan2(pr.recA.b, pr.recA.s), a2 = a1 + Math.atan2(pr.recB.b, pr.recB.s);
@@ -1241,13 +1250,13 @@ function streamSeed(seedText, part) {
       }
     }
 
-    // the click set at the meeting
+    // the far click's sign against the near one, known by comparing (an annotation, not a signal: nothing goes back)
     const showSet = relational && has && (ph === 6 || done(5));
     if (relational) {
       const toBob = S.model === 'D';
       set('setArrow', { d: toBob ? 'M808 510C1040 510 1196 330 1102 212' : 'M392 510C160 510 4 330 98 212', opacity: showSet ? 0.85 : 0 });
       set('setLbl', { x: toBob ? 960 : 240, y: 532, 'text-anchor': 'middle', opacity: showSet ? 1 : 0 });
-      $('setLbl').textContent = toBob ? 'y written at the meeting' : 'x written at the meeting';
+      $('setLbl').textContent = toBob ? 'y: Bob\'s sign against x' : 'x: Alice\'s sign against y';
     } else { set('setArrow', { opacity: 0 }); set('setLbl', { opacity: 0 }); }
   }
 
@@ -1285,7 +1294,7 @@ function streamSeed(seedText, part) {
     h += row('−s', `(${f(-sp.x)}, ${f(-sp.y)})`, 'squares to the same p');
     h += row('|s² − p|', Math.hypot(sq.x - pr.p.x, sq.y - pr.p.y).toExponential(1), 'pol_eq_sq: p is the square of s');
     h += row('polarization line', deg(Pd / 2, 3), 's without its sign: the same light');
-    h += `<tr><td colspan="3" class="f">s is drawn, not used: the detectors and the meeting read p.</td></tr>`;
+    h += `<tr><td colspan="3" class="f">s is drawn, not used: the detectors read p.</td></tr>`;
     const lv = S.phase + (S.t >= 0.5 ? 0.5 : 0);
     const later = (t) => `<tr><td colspan="3" style="color:var(--dim)">${t}</td></tr>`;
     const stop = (t) => { $('insTable').innerHTML = `<tbody>${h}${later(t)}</tbody>`; };
@@ -1308,8 +1317,8 @@ function streamSeed(seedText, part) {
     if (S.model === 'E' && lc) h += row('click y', sgn(pr.y), 'sign⟨pb⟩₂, read here', 'ok');
     if (S.model === 'L' && lc) h += row('click y', sgn(pr.y), 'sign⟨pb⟩₀, written here');
     if (S.model === 'M' && lc) h += row('click y', sgn(pr.y), `coin ${fu(pr.d.coinB)} < (1+⟨pb⟩₀)/2 = ${fu((1 + pr.recB.s) / 2)}?`);
-    if (lv < 5) return stop(lv < 4 ? 'Nothing has reached the meeting yet.' : 'On the way to the meeting.');
-    h += head('The meeting', '', 'knows ap and pb');
+    if (lv < 5) return stop(lv < 4 ? 'Nothing has been compared yet.' : 'The records are being brought together.');
+    h += head('The comparison', '', 'knows ap and pb');
     if (pr.m) {
       const m = pr.m;
       h += row('M = (ap)(pb)', `${f(m.M.s, 6)} ${f(m.M.b, 6)}e₁₂`, 'the product of the records');
@@ -1322,8 +1331,8 @@ function streamSeed(seedText, part) {
       h += row('arg ap, arg pb', `${deg(Math.atan2(pr.recA.b, pr.recA.s) * DEG, 2)}, ${deg(Math.atan2(pr.recB.b, pr.recB.s) * DEG, 2)}`, '');
       h += row('u', fu(m.u, 6), 'frac((arg ap − arg pb)/2π)');
       h += row('joint fact', m.same ? 'same (+1)' : 'different (−1)', `u ${m.same ? '<' : '≥'} P(same)`, m.same ? 'ok' : 'bad');
-      if (S.model === 'D') h += row('click y', sgn(pr.y), 'x × fact, written here');
-      if (S.model === 'E') h += row('click x', sgn(pr.x), 'y × fact, written here');
+      if (S.model === 'D') h += row('click y', sgn(pr.y), 'x × fact: Bob\'s sign against Alice\'s');
+      if (S.model === 'E') h += row('click x', sgn(pr.x), 'y × fact: Alice\'s sign against Bob\'s');
     } else {
       h += row('x·y', sgn(pr.x * pr.y), 'compares the two bits only');
     }
@@ -1476,7 +1485,7 @@ function streamSeed(seedText, part) {
     h += `<li>${mk(T.agree === T.agreeN, !T.n)}<div><b>Two implementations agree.</b> The auditor's complex-number version, written as in <code>Rotors.lean</code>, gives the same x and y in ${mono(T.agree.toLocaleString() + ' of ' + T.agreeN.toLocaleString())} pairs.</div></li>`;
     h += `<li>${mk(T.replayOk === T.replayN, !T.replayN)}<div><b>The log gives back what was drawn.</b> The log stores no numbers: it reads pair i's draws from the seed with <code>mulberry32At</code>. Every pair's live draws were checked against that as it was logged: ${mono(T.replayOk.toLocaleString() + ' of ' + T.replayN.toLocaleString())} identical.</div></li>`;
     const draws = S.model === 'M' ? 5 : 3;
-    h += `<li><span class="mk ok">✓</span><div><b>What is drawn.</b> ${draws} numbers per pair: the source's, Alice's chooser's, Bob's chooser's${S.model === 'M' ? ", and each detector's own Malus coin" : ''}. ${S.model === 'D' || S.model === 'E' ? 'The meeting draws nothing: it is a function of the two records.' : ''} Total so far: ${mono((T.n * draws).toLocaleString())}.</div></li>`;
+    h += `<li><span class="mk ok">✓</span><div><b>What is drawn.</b> ${draws} numbers per pair: the source's, Alice's chooser's, Bob's chooser's${S.model === 'M' ? ", and each detector's own Malus coin" : ''}. ${S.model === 'D' || S.model === 'E' ? 'Comparing draws nothing: it is a function of the two records.' : ''} Total so far: ${mono((T.n * draws).toLocaleString())}.</div></li>`;
     $('checkList').innerHTML = h;
     // u histogram
     const H = T.uHist, tot = H.reduce((a, b) => a + b, 0), mx = Math.max(1, ...H);
@@ -1486,10 +1495,10 @@ function streamSeed(seedText, part) {
       for (let i = 0; i < 20; i++) { const hgt = 80 * H[i] / Math.max(mx, exp * 1.25); s += `<rect x="${14 + i * 18.6}" y="${90 - hgt}" width="16" height="${hgt}" fill="#ffd166" fill-opacity="0.55"/>`; }
       if (tot) { const y = 90 - 80 * exp / Math.max(mx, exp * 1.25); s += `<line x1="12" x2="388" y1="${y}" y2="${y}" stroke="#e8edf5" stroke-dasharray="4 4" stroke-opacity="0.7"/>`; }
       s += `<text x="14" y="104" fill="#5e6778" font-size="10" font-family="ui-monospace,Consolas,monospace">0</text><text x="388" y="104" fill="#5e6778" font-size="10" font-family="ui-monospace,Consolas,monospace" text-anchor="end">1</text>`;
-      $('uCap').textContent = `The meeting's number u over all ${tot.toLocaleString()} pairs, in 20 bins; the dashed line is a flat source's share.`;
+      $('uCap').textContent = `The comparison's number u over all ${tot.toLocaleString()} pairs, in 20 bins; the dashed line is a flat source's share.`;
     } else {
-      s = `<text x="200" y="60" fill="#5e6778" font-size="11" font-family="ui-monospace,Consolas,monospace" text-anchor="middle">a local model has no meeting number</text>`;
-      $('uCap').textContent = 'The meeting\'s number u, used by the rotor models only.';
+      s = `<text x="200" y="60" fill="#5e6778" font-size="11" font-family="ui-monospace,Consolas,monospace" text-anchor="middle">a local model compares bits only</text>`;
+      $('uCap').textContent = 'The comparison\'s number u, used by the rotor models only.';
     }
     $('uHist').innerHTML = s;
   }
