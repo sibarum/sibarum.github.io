@@ -280,9 +280,13 @@
 
         <!-- records -->
         <g id="recA">
-          <text x="250" y="280" fill="#3ee6a0" font-size="11" font-weight="700" letter-spacing="1.5" text-anchor="middle">ALICE'S RECORD  ap</text>
+          <text x="250" y="268" fill="#3ee6a0" font-size="11" font-weight="700" letter-spacing="1.5" text-anchor="middle">ALICE'S RECORD  ap</text>
+          <text x="250" y="283" fill="#5e6778" font-size="9.5" text-anchor="middle">on the Poincaré circle: angles doubled</text>
           <circle cx="250" cy="350" r="56" fill="#0b0e14" stroke="#2a3140"/>
           <path d="M188 350H312M250 288V412" stroke="#161c26"/>
+          <line id="rAaxis" x1="250" y1="350" x2="250" y2="350" stroke="#3ee6a0" stroke-opacity="0.4" stroke-width="5" stroke-linecap="round"/>
+          <path id="rAdbl" d="" fill="none" stroke="#3ee6a0" stroke-width="1.3" stroke-dasharray="2 3" marker-end="url(#ahAl)"/>
+          <text id="rAdbll" fill="#3ee6a0" font-size="9.5" text-anchor="middle">×2</text>
           <path id="rAarc" d="" fill="none" stroke="#e8edf5" stroke-width="3" stroke-opacity="0.85"/>
           <line id="rAneg" x1="250" y1="350" x2="250" y2="350" stroke="#ffd166" stroke-width="1.2" stroke-dasharray="3 4" stroke-opacity="0.5"/>
           <line id="rAa" x1="250" y1="350" x2="250" y2="350" stroke="#3ee6a0" stroke-width="2.2" marker-end="url(#ahAl)"/>
@@ -293,9 +297,13 @@
           <text id="rAt2" x="250" y="443" fill="#c9d0dc" font-size="11" text-anchor="middle">⟨ap⟩₂ = —</text>
         </g>
         <g id="recB">
-          <text x="950" y="280" fill="#8fa8ff" font-size="11" font-weight="700" letter-spacing="1.5" text-anchor="middle">BOB'S RECORD  pb</text>
+          <text x="950" y="268" fill="#8fa8ff" font-size="11" font-weight="700" letter-spacing="1.5" text-anchor="middle">BOB'S RECORD  pb</text>
+          <text x="950" y="283" fill="#5e6778" font-size="9.5" text-anchor="middle">on the Poincaré circle: angles doubled</text>
           <circle cx="950" cy="350" r="56" fill="#0b0e14" stroke="#2a3140"/>
           <path d="M888 350H1012M950 288V412" stroke="#161c26"/>
+          <line id="rBaxis" x1="950" y1="350" x2="950" y2="350" stroke="#8fa8ff" stroke-opacity="0.4" stroke-width="5" stroke-linecap="round"/>
+          <path id="rBdbl" d="" fill="none" stroke="#8fa8ff" stroke-width="1.3" stroke-dasharray="2 3" marker-end="url(#ahBo)"/>
+          <text id="rBdbll" fill="#8fa8ff" font-size="9.5" text-anchor="middle">×2</text>
           <path id="rBarc" d="" fill="none" stroke="#e8edf5" stroke-width="3" stroke-opacity="0.85"/>
           <line id="rBneg" x1="950" y1="350" x2="950" y2="350" stroke="#ffd166" stroke-width="1.2" stroke-dasharray="3 4" stroke-opacity="0.5"/>
           <line id="rBb" x1="950" y1="350" x2="950" y2="350" stroke="#8fa8ff" stroke-width="2.2" marker-end="url(#ahBo)"/>
@@ -343,6 +351,7 @@
         <span><i style="background:var(--ph)"></i>photon p (its rotor state)</span>
         <span><i style="background:repeating-linear-gradient(90deg,var(--ph) 0 3px,transparent 3px 6px)"></i>−p, the same emission</span>
         <span><i style="background:var(--ph);opacity:.45;height:5px"></i>its polarization line, at half the angle</span>
+        <span><i style="background:var(--al);opacity:.45;height:5px"></i>an analyzer's physical axis, at half its vector's angle</span>
         <span><i style="background:var(--al)"></i>Alice's setting a</span>
         <span><i style="background:var(--bo)"></i>Bob's setting b</span>
         <span><i style="background:var(--meet)"></i>a record, or M</span>
@@ -998,6 +1007,14 @@ function streamSeed(seedText, part) {
     const t = degAngle * Math.PI / 180, dx = len * Math.cos(t), dy = -len * Math.sin(t);
     set(id, { x1: show ? cx - dx : cx, y1: show ? cy - dy : cy, x2: show ? cx + dx : cx, y2: show ? cy + dy : cy });
   }
+  /** In a record dial: the analyzer's physical axis at half the vector's angle (as on the disc above), and an arc doubling it to the vector. */
+  function recAxis(k, cx, ang, show) {
+    const h = ang / 2, [x, y] = pt(0, 0, 40, h);
+    set('r' + k + 'axis', { x1: show ? cx - x : cx, y1: show ? 350 - y : 350, x2: show ? cx + x : cx, y2: show ? 350 + y : 350 });
+    set('r' + k + 'dbl', { d: show && ang > 0.05 ? arcPath(cx, 350, 16, h, ang - 0.12) : '' });
+    const [lx, ly] = pt(cx, 350, 24, (h + ang) / 2);
+    set('r' + k + 'dbll', { x: lx.toFixed(1), y: (ly + 3).toFixed(1), opacity: show && ang > 0.05 ? 1 : 0 });
+  }
   function along(pathId, t) { const p = $(pathId), L = p.getTotalLength(), q = p.getPointAtLength(L * t); return [q.x, q.y]; }
 
   function setLabels() {
@@ -1059,10 +1076,12 @@ function streamSeed(seedText, part) {
     // records
     const rec = at(2), recT = te(2);
     const Aa = chosen ? 2 * pr.alpha * Math.PI / 180 : 0, Bb = chosen ? 2 * pr.beta * Math.PI / 180 : 0;
+    recAxis('A', 250, Aa, rec);
     ray('rAa', 250, 350, 48, Aa, rec); ray('rAp', 250, 350, 48, P, rec); ray('rAneg', 250, 350, 48, P + Math.PI, rec);
     label('rAal', 250, 350, 64, Aa, rec); label('rApl', 250, 350, 64, P, rec);
     const dA = wrapPi(P - Aa), dB = wrapPi(Bb - P);
     set('rAarc', { d: rec ? arcPath(250, 350, 30, Aa, Aa + dA * recT) : '' });
+    recAxis('B', 950, Bb, rec);
     ray('rBb', 950, 350, 48, Bb, rec); ray('rBp', 950, 350, 48, P, rec); ray('rBneg', 950, 350, 48, P + Math.PI, rec);
     label('rBbl', 950, 350, 64, Bb, rec); label('rBpl', 950, 350, 64, P, rec);
     set('rBarc', { d: rec ? arcPath(950, 350, 30, P, P + dB * recT) : '' });
