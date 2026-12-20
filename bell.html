@@ -214,24 +214,13 @@
 
         <!-- the relation between the two photons -->
         <path id="relArc" d="" fill="none" stroke="#ffd166" stroke-width="1.4" stroke-dasharray="4 5" opacity="0"/>
-        <text id="relLbl" x="600" y="246" fill="#ffd166" font-size="12" text-anchor="middle" opacity="0">one relation, two ends: p · p = 1</text>
+        <text id="relLbl" x="600" y="246" fill="#ffd166" font-size="12" text-anchor="middle" opacity="0">one relation, two ends: p p = 1, with p = s²</text>
 
         <!-- emitted state dial -->
-        <g id="srcDial">
-          <text x="600" y="276" fill="#9aa3b5" font-size="11" text-anchor="middle" font-weight="700" letter-spacing="1.5">EMITTED STATE</text>
-          <circle cx="600" cy="336" r="48" fill="#0b0e14" stroke="#2a3140"/>
-          <path d="M546 336H654M600 282V390" stroke="#161c26"/>
-          <line id="sdLine" x1="600" y1="336" x2="600" y2="336" stroke="#ffd166" stroke-opacity="0.45" stroke-width="5" stroke-linecap="round"/>
-          <line id="sdNeg" x1="600" y1="336" x2="600" y2="336" stroke="#ffd166" stroke-width="1.6" stroke-dasharray="3 4" stroke-opacity="0.6" marker-end="url(#ahPh)"/>
-          <line id="sdP" x1="600" y1="336" x2="600" y2="336" stroke="#ffd166" stroke-width="2.6" marker-end="url(#ahPh)"/>
-          <text id="sdPl" x="600" y="336" fill="#ffd166" font-size="12" font-weight="800" text-anchor="middle">p</text>
-          <text id="sdNl" x="600" y="336" fill="#ffd166" font-size="11" text-anchor="middle" opacity="0.6">−p</text>
-          <text id="sdTxt" x="600" y="404" fill="#c9d0dc" font-size="11" text-anchor="middle">P = —</text>
-        </g>
 
         <!-- photons in flight -->
-        <g id="phA" opacity="0"><circle r="22" fill="url(#glowPh)"/><circle r="13" fill="#07090d" stroke="#ffd166" stroke-width="1.6"/><line id="phAarr" x1="0" y1="0" x2="10" y2="0" stroke="#ffd166" stroke-width="2" marker-end="url(#ahPh)"/><text y="30" fill="#ffd166" font-size="12" font-weight="800" text-anchor="middle">p</text></g>
-        <g id="phB" opacity="0"><circle r="22" fill="url(#glowPh)"/><circle r="13" fill="#07090d" stroke="#ffd166" stroke-width="1.6"/><line id="phBarr" x1="0" y1="0" x2="10" y2="0" stroke="#ffd166" stroke-width="2" marker-end="url(#ahPh)"/><text y="30" fill="#ffd166" font-size="12" font-weight="800" text-anchor="middle">p</text></g>
+        <g id="phA" opacity="0"><circle r="22" fill="url(#glowPh)"/><circle r="13" fill="#07090d" stroke="#ffd166" stroke-width="1.6"/><line id="phAarr" x1="0" y1="0" x2="10" y2="0" stroke="#ffd166" stroke-width="2" marker-end="url(#ahPh)"/><text y="30" fill="#ffd166" font-size="12" font-weight="800" text-anchor="middle">s</text></g>
+        <g id="phB" opacity="0"><circle r="22" fill="url(#glowPh)"/><circle r="13" fill="#07090d" stroke="#ffd166" stroke-width="1.6"/><line id="phBarr" x1="0" y1="0" x2="10" y2="0" stroke="#ffd166" stroke-width="2" marker-end="url(#ahPh)"/><text y="30" fill="#ffd166" font-size="12" font-weight="800" text-anchor="middle">s</text></g>
 
         <!-- Alice's chooser -->
         <g id="chA">
@@ -336,7 +325,7 @@
           <text id="mMl" fill="#e8edf5" font-size="11" font-weight="800" text-anchor="middle">M</text>
           <text id="mRl" fill="#9aa3b5" font-size="10" text-anchor="middle">R</text>
           <text id="mT1" x="540" y="504" fill="#c9d0dc" font-size="11.5">M = (ap)(pb) = —</text>
-          <text id="mT2" x="540" y="522" fill="#c9d0dc" font-size="11.5">R = (1+M)/|1+M| = —</text>
+          <text id="mT2" x="540" y="522" fill="#c9d0dc" font-size="11.5">R = √M, the spinor = —</text>
           <text id="mT3" x="540" y="540" fill="#c9d0dc" font-size="11.5">P(same) = ⟨R⟩₀² = —</text>
           <rect x="540" y="552" width="252" height="14" rx="3" fill="#ff7a4d" fill-opacity="0.22" stroke="#ff7a4d" stroke-opacity="0.45"/>
           <rect id="mBar" x="540" y="552" width="0" height="14" rx="3" fill="#3ee6a0" fill-opacity="0.4" stroke="#3ee6a0" stroke-opacity="0.8"/>
@@ -345,10 +334,40 @@
           <text id="mT4" x="540" y="598" fill="#c9d0dc" font-size="11.5">u = —</text>
           <text id="mT5" x="540" y="616" fill="#e8edf5" font-size="11.5" font-weight="700">joint fact: —</text>
         </g>
+
+        <!-- dims the rest of the apparatus while the source is turned -->
+        <rect id="dim" width="1200" height="640" fill="#07090d" opacity="0" pointer-events="none"/>
+
+        <!-- the emitted state: the spinor s, and the vector p = s² that the detectors read -->
+        <g id="srcDial">
+          <text x="600" y="264" fill="#9aa3b5" font-size="11" text-anchor="middle" font-weight="700" letter-spacing="1.5">EMITTED STATE</text>
+          <text x="505" y="284" fill="#ffd166" font-size="9.5" text-anchor="middle">spinor s · half angle</text>
+          <text x="695" y="284" fill="#ffd166" font-size="9.5" text-anchor="middle">p = s² · Poincaré circle</text>
+          <circle cx="505" cy="344" r="44" fill="#0b0e14" stroke="#2a3140"/>
+          <path d="M455 344H555M505 294V394" stroke="#161c26"/>
+          <circle cx="695" cy="344" r="44" fill="#0b0e14" stroke="#2a3140"/>
+          <path d="M645 344H745M695 294V394" stroke="#161c26"/>
+          <line id="sdLine" x1="505" y1="344" x2="505" y2="344" stroke="#ffd166" stroke-opacity="0.16" stroke-width="9" stroke-linecap="round"/>
+          <line id="sdSneg" x1="505" y1="344" x2="505" y2="344" stroke="#ffd166" stroke-width="2" stroke-dasharray="3 3" stroke-opacity="0.75" marker-end="url(#ahPh)"/>
+          <line id="sdS" x1="505" y1="344" x2="505" y2="344" stroke="#ffd166" stroke-width="2.6" marker-end="url(#ahPh)"/>
+          <text id="sdSl" fill="#ffd166" font-size="12" font-weight="800" text-anchor="middle">s</text>
+          <text id="sdSnl" fill="#ffd166" font-size="11" text-anchor="middle" opacity="0.75">−s</text>
+          <line id="sdNeg" x1="695" y1="344" x2="695" y2="344" stroke="#ffd166" stroke-width="1.2" stroke-dasharray="2 4" stroke-opacity="0.4"/>
+          <line id="sdP" x1="695" y1="344" x2="695" y2="344" stroke="#ffd166" stroke-width="2.6" marker-end="url(#ahPh)"/>
+          <text id="sdPl" fill="#ffd166" font-size="12" font-weight="800" text-anchor="middle">p</text>
+          <text id="sdNl" fill="#ffd166" font-size="10" text-anchor="middle" opacity="0.45">−p</text>
+          <path d="M556 344H636" stroke="#ffd166" stroke-opacity="0.6" stroke-width="1.4" marker-end="url(#ahPh)"/>
+          <text x="597" y="336" fill="#ffd166" font-size="10.5" text-anchor="middle">square</text>
+          <text x="597" y="360" fill="#9aa3b5" font-size="9.5" text-anchor="middle">s² = (−s)²</text>
+          <text id="sdTxtS" x="505" y="408" fill="#c9d0dc" font-size="10.5" text-anchor="middle">s —</text>
+          <text id="sdTxt" x="695" y="408" fill="#c9d0dc" font-size="10.5" text-anchor="middle">P = —</text>
+          <text id="sdTurn" x="600" y="430" fill="#ffd166" font-size="11" font-weight="700" text-anchor="middle"></text>
+        </g>
       </svg></div>
       <div class="narr" aria-live="polite"><span class="ph" id="narrPh">Ready</span><span id="narrTx">Press <b>Run</b>, or <b>Step</b> to go one stage at a time. Nothing is drawn until you do.</span></div>
       <div class="legend" aria-hidden="true">
-        <span><i style="background:var(--ph)"></i>photon p (its rotor state)</span>
+        <span><i style="background:var(--ph)"></i>p, the photon as a vector: what the detectors read</span>
+        <span><i style="background:var(--ph);height:2px"></i>s, its spinor: s² = p</span>
         <span><i style="background:repeating-linear-gradient(90deg,var(--ph) 0 3px,transparent 3px 6px)"></i>−p, the same emission</span>
         <span><i style="background:var(--ph);opacity:.45;height:5px"></i>its polarization line, at half the angle</span>
         <span><i style="background:var(--al);opacity:.45;height:5px"></i>an analyzer's physical axis, at half its vector's angle</span>
@@ -363,6 +382,7 @@
         <button class="primary" id="btnRun">▶ Run</button>
         <button id="btnStep" title="One stage of the current pair">Step</button>
         <button id="btnPair" title="Finish this pair and start the next">Next pair</button>
+        <button id="btnTurn" title="Carry p twice round the Poincaré circle and watch its spinor s go once round">Turn the source 720°</button>
       </div>
       <span class="sep"></span>
       <div class="grp">
@@ -470,7 +490,7 @@
   <div class="wrap">
     <span class="eyebrow">Why it works · rotors-and-bell.md</span>
     <h2 id="why-title">The photon meets itself, <em>and drops out.</em></h2>
-    <p class="intro">A polarizer at angle α is the unit vector <code>a</code> at 2α on the polarization plane, and the photon is a unit vector <code>p</code> there. A relation between two directions is their geometric product, <code>uv = u·v + u∧v</code>: a rotor, the angle from one to the other. Each detector forms the rotor between its setting and the photon. Neither record says anything about the other setting, and each alone is random.</p>
+    <p class="intro">A polarizer at angle α is the unit vector <code>a</code> at 2α on the polarization plane, and the photon is a unit vector <code>p</code> there. That vector is what the detectors read. Its spinor is the half-angle <code>s</code> with <code>s² = p</code> (<code>pol_eq_sq</code>): <code>s</code> and <code>−s</code> give the same <code>p</code>, and carrying <code>p</code> once round the circle turns <code>s</code> into <code>−s</code>, so it takes two turns to bring <code>s</code> back. The page draws <code>s</code> beside <code>p</code> and can turn the source to show it, but nothing in the run reads <code>s</code>. The spinor that does the work is the meeting's <code>R</code>, the half-angle of <code>M</code> with <code>R R = M</code>. A relation between two directions is their geometric product, <code>uv = u·v + u∧v</code>: a rotor, the angle from one to the other. Each detector forms the rotor between its setting and the photon. Neither record says anything about the other setting, and each alone is random.</p>
     <div class="eq" aria-label="a p times p b equals a times p p times b equals a b"><span class="al">a</span><span class="ph">p</span> · <span class="ph">p</span><span class="bo">b</span> = <span class="al">a</span>(<span class="ph">pp</span>)<span class="bo">b</span> = <span class="al">a</span><span class="bo">b</span> <span class="dim">   since pp = 1</span></div>
     <div class="grid three">
       <article class="card start">
@@ -554,6 +574,7 @@
           <li><b>One click is set at the meeting.</b> In model D Bob's, in model E Alice's. The stage draws it so; this is the departure from Bell's third assumption, not hidden.</li>
           <li><b>The settings are chosen by each side's own generator</b>, seeded apart from the source's; the source function takes no setting, and each draw is in the log.</li>
           <li><b>Pseudo-random numbers.</b> The source and the choosers use <code>mulberry32</code>, seeded from the text in the Seed box, so the same seed gives the same run, pair for pair.</li>
+          <li><b>The photon goes in as the vector <code>p</code>.</b> Its spinor <code>s</code>, with <code>s² = p</code>, is drawn for the half-angle and the 720° turn; no detector and not the meeting reads it, and its sign could not change anything they compute. The working note calls the photon a rotor; in the bench, in <code>Rotors.lean</code> and here, the rotors are the records, <code>M</code> and <code>R</code>.</li>
           <li><b>Polarization only, settings in a plane.</b> Spin-½ in space is proved too (<code>compare3</code>, <code>born3</code>) but not run here.</li>
         </ul>
       </div>
@@ -630,6 +651,20 @@ function polarizer(deg) {
 function source(draw) {
   const P = 2 * Math.PI * draw;
   return { x: Math.cos(P), y: Math.sin(P) };
+}
+
+/**
+ * The photon's spinor: the half-angle s with s² = p, the plane read as complex numbers (Rotors.lean's pol_eq_sq).
+ * Drawn on the page only. No detector reads it and neither does the meeting; −s squares to the same p.
+ */
+function spinorOf(photon) {
+  const h = Math.atan2(photon.y, photon.x) / 2;
+  return { x: Math.cos(h), y: Math.sin(h) };
+}
+
+/** The complex square, s ↦ s², which doubles the angle. */
+function square(s) {
+  return { x: s.x * s.x - s.y * s.y, y: 2 * s.x * s.y };
 }
 
 /** A setting chooser. Knows only its own draw and its two options. */
@@ -800,7 +835,7 @@ function streamSeed(seedText, part) {
       coinA: mulberry32(streamSeed(S.seed, 'alice-coin')),
       coinB: mulberry32(streamSeed(S.seed, 'bob-coin')),
     };
-    S.tally = newTally(); S.log = newLog();
+    S.tally = newTally(); S.log = newLog(); S.turn = null;
     S.cur = null; S.phase = -1; S.t = 0; S.replay = false; S.viewing = null; S.acc = 0; S.logTop = null;
     $('gaugeToggle').checked = false; S.gauge = false;
     setLabels();
@@ -861,9 +896,47 @@ function streamSeed(seedText, part) {
   }
 
   // ------------------------------------------------------------------ loop
+  // ------------------------------------------------------------------ the turn: p twice round, s once
+  // A demonstration on the source alone: the pair's records are not recomputed, and the rest of the apparatus is dimmed.
+  const TURN = [[0, 4, 0, 1], [4, 6.5, 1, 1], [6.5, 10.5, 1, 2], [10.5, 13, 2, 2]]; // [from s, to s, turns of p at start, at end]
+  function startTurn() {
+    if (!S.cur || S.phase < 0) finishPair();
+    S.running = false; setRunBtn();
+    S.turn = { t: 0, psi: 0, caption: '', stage: -1 };
+  }
+  function turnTick(dt) {
+    const T = S.turn;
+    T.t += dt;
+    const k = TURN.findIndex(([a, b]) => T.t < b);
+    if (k < 0) {
+      S.turn = null;
+      narrate('The turn', 'Done. Whatever sign s had, the detectors and the meeting saw the same p: nothing downstream reads s. <b>Turn the source</b> again to watch it once more.');
+      return;
+    }
+    const [a, b, n0, n1] = TURN[k], u = ease((T.t - a) / (b - a));
+    const turns = n0 + (n1 - n0) * u;
+    T.psi = turns * 2 * Math.PI;
+    const pd = Math.round(turns * 360), sd = Math.round(turns * 180);
+    T.caption = k === 1 ? 'p has turned 360° and is back.  s has turned 180°: it is now −s.'
+      : k === 3 ? 'p has turned 720°.  s has turned 360°: only now is it back.'
+      : `p turned ${pd}°  ·  s turned ${sd}°`;
+    if (k !== T.stage) {
+      T.stage = k;
+      const msg = [
+        'Turning p once round the Poincaré circle. Watch s: it follows at half the rate, as the half-angle of p must.',
+        'One full turn. <b>p is exactly where it started, but s is not: it points the other way, to −s.</b> Both square to the same p, so nothing that reads p can tell. That is what makes s a spinor.',
+        'A second full turn of p.',
+        '<b>Two full turns of p, and s is back where it started.</b> A spinor needs 720° to return; a vector needs 360°.',
+      ][k];
+      narrate('The turn', msg);
+    }
+  }
+
   function frame(now) {
     const dt = Math.min(0.25, (now - (S.last || now)) / 1000);
     S.last = now;
+    if (S.turn && S.running) S.turn = null;
+    if (S.turn) turnTick(dt);
     if (S.running) {
       const pps = SPEEDS[S.speedIdx].pps;
       if (pps <= ANIMATED_MAX && !reduceMotion) {
@@ -945,7 +1018,7 @@ function streamSeed(seedText, part) {
     const loc = S.model === 'E' ? 'Bob' : 'Alice', other = S.model === 'E' ? 'Alice' : 'Bob';
     const tag = (S.replay ? 'Replay · ' : '') + (S.gauge ? '−p view · ' : '');
     const lines = [
-      () => `The source draws <b>${fu(pr.d.src)}</b>, so the photon is <b>p</b> at P = <b>${deg(P)}</b> on the Poincaré circle (polarization line at ${deg(P / 2)}). Both photons leave carrying this one p. No setting has been chosen yet, and the source never sees one.`,
+      () => `The source draws <b>${fu(pr.d.src)}</b>, so the photon is <b>p</b> at P = <b>${deg(P)}</b> on the Poincaré circle. Its spinor <b>s</b> is the half-angle, at ${deg(P / 2)} or, with the other sign, ${deg(P / 2 + 180)}: both square to p. Both photons leave carrying this one state. No setting has been chosen yet, and the source never sees one.`,
       () => `In flight. Alice's chooser draws <b>${fu(pr.d.chA)}</b> → <b>${nm.a[pr.ia]}</b> (${pr.alpha}°); Bob's draws <b>${fu(pr.d.chB)}</b> → <b>${nm.b[pr.ib]}</b> (${pr.beta}°). Each chooser has its own generator; neither knows p or the other's choice.`,
       () => `Each photon meets its own analyzer. Alice's detector forms <b>ap</b> = ${f(pr.recA.s)} ${f(pr.recA.b)}e₁₂, the angle from a to p; Bob's forms <b>pb</b> = ${f(pr.recB.s)} ${f(pr.recB.b)}e₁₂, from p to b. Each alone is as random as p is.`,
       () => S.model === 'D' || S.model === 'E'
@@ -1038,11 +1111,20 @@ function streamSeed(seedText, part) {
     // source and emitted state
     set('srcGlow', { opacity: has && ph === 0 ? (1 - Math.abs(t - 0.5) * 2) * 0.9 : 0 });
     const showP = has;
-    ray('sdP', 600, 336, 40, P, showP); ray('sdNeg', 600, 336, 40, P + Math.PI, showP);
-    label('sdPl', 600, 336, 56, P, showP); label('sdNl', 600, 336, 56, P + Math.PI, showP);
-    const [lx, ly] = pt(0, 0, 30, P / 2);
-    set('sdLine', { x1: showP ? 600 - lx : 600, y1: showP ? 336 - ly : 336, x2: showP ? 600 + lx : 600, y2: showP ? 336 + ly : 336 });
-    $('sdTxt').textContent = showP ? `P = ${deg((P * DEG + 360) % 360)}  ·  line at ${deg(((P * DEG + 360) % 360) / 2)}` : 'P = —';
+    // during the turn, p is carried round by psi and s follows continuously at half the rate
+    const psi = S.turn ? S.turn.psi : 0;
+    const sA = has ? Math.atan2(spinorOf(pr.p).y, spinorOf(pr.p).x) + psi / 2 : 0, pA = P + psi;
+    ray('sdS', 505, 344, 36, sA, showP); ray('sdSneg', 505, 344, 36, sA + Math.PI, showP);
+    label('sdSl', 505, 344, 52, sA, showP); label('sdSnl', 505, 344, 52, sA + Math.PI, showP);
+    const [lx, ly] = pt(0, 0, 40, sA);
+    set('sdLine', { x1: showP ? 505 - lx : 505, y1: showP ? 344 - ly : 344, x2: showP ? 505 + lx : 505, y2: showP ? 344 + ly : 344 });
+    ray('sdP', 695, 344, 36, pA, showP); ray('sdNeg', 695, 344, 30, pA + Math.PI, showP);
+    label('sdPl', 695, 344, 52, pA, showP); label('sdNl', 695, 344, 52, pA + Math.PI, showP);
+    const d360 = (a) => ((a * DEG) % 360 + 360) % 360;
+    $('sdTxtS').textContent = showP ? `s at ${deg(d360(sA))} · −s at ${deg(d360(sA + Math.PI))}` : 's —';
+    $('sdTxt').textContent = showP ? `p at P = ${deg(d360(pA))}` : 'P = —';
+    $('sdTurn').textContent = S.turn ? S.turn.caption : '';
+    set('dim', { opacity: S.turn ? 0.8 : 0 });
 
     // photons in flight: from the source (phase 0) to the analyzers (end of phase 1)
     const flight = te(1);
@@ -1050,7 +1132,7 @@ function streamSeed(seedText, part) {
     const xA = 600 - (600 - 360) * flight, xB = 600 + (840 - 600) * flight;
     set('phA', { transform: `translate(${xA} 170)`, opacity: inFlight ? 1 : 0 });
     set('phB', { transform: `translate(${xB} 170)`, opacity: inFlight ? 1 : 0 });
-    ray('phAarr', 0, 0, 10, P, true); ray('phBarr', 0, 0, 10, P, true);
+    ray('phAarr', 0, 0, 10, sA, true); ray('phBarr', 0, 0, 10, sA, true);
     set('relArc', { d: `M${xA} 186Q600 ${200 + 40 * (0.3 + flight)} ${xB} 186`, opacity: inFlight && xB - xA > 40 ? 0.9 : 0 });
     set('relLbl', { opacity: inFlight && xB - xA > 300 ? 1 : 0 });
 
@@ -1120,7 +1202,7 @@ function streamSeed(seedText, part) {
       ray('mM', 462, 556, 38, aM, mT >= 1); ray('mR', 462, 556, 38, aR, mT >= 1);
       label('mMl', 462, 556, 50, aM, mT >= 1); label('mRl', 462, 556, 50, aR, mT >= 1);
       $('mT1').textContent = `M = (ap)(pb) = ${f(m.M.s)} ${f(m.M.b)}e₁₂`;
-      $('mT2').textContent = `R = (1+M)/|1+M| = ${f(m.R.s)} ${f(m.R.b)}e₁₂`;
+      $('mT2').textContent = `R = √M, the spinor = ${f(m.R.s)} ${f(m.R.b)}e₁₂`;
       $('mT3').textContent = `P(same) = ⟨R⟩₀² = ${fu(m.pSame)}`;
       set('mBar', { width: (252 * m.pSame * Math.min(1, mT * 1.5)).toFixed(1) });
       const showU = mT >= 0.6;
@@ -1140,7 +1222,7 @@ function streamSeed(seedText, part) {
         $('mT3').textContent = 'no rotor, no records: a local model';
         $('mT4').textContent = ''; $('mT5').textContent = '';
       } else {
-        $('mT1').textContent = 'M = (ap)(pb) = —'; $('mT2').textContent = 'R = (1+M)/|1+M| = —';
+        $('mT1').textContent = 'M = (ap)(pb) = —'; $('mT2').textContent = 'R = √M, the spinor = —';
         $('mT3').textContent = 'P(same) = ⟨R⟩₀² = —'; $('mT4').textContent = 'u = —'; $('mT5').textContent = 'joint fact: —';
         $('mT5').setAttribute('fill', '#e8edf5');
       }
@@ -1185,7 +1267,12 @@ function streamSeed(seedText, part) {
     h += row('draw', fu(pr.d.src, 6), S.gauge ? 'the logged draw + 0.5: p → −p' : 'mulberry32, stream "source"');
     h += row('P', deg(Pd, 3), '2π · draw, on the Poincaré circle');
     h += row('p', `(${f(pr.p.x)}, ${f(pr.p.y)})`, 'cos P e₁ + sin P e₂, |p| = 1');
-    h += row('polarization line', deg(Pd / 2, 3), 'half the angle: the same light');
+    const sp = spinorOf(pr.p), sq = square(sp);
+    h += row('s, its spinor', `(${f(sp.x)}, ${f(sp.y)})`, `half-angle, at ${deg((Math.atan2(sp.y, sp.x) * DEG + 360) % 360, 3)}`);
+    h += row('−s', `(${f(-sp.x)}, ${f(-sp.y)})`, 'squares to the same p');
+    h += row('|s² − p|', Math.hypot(sq.x - pr.p.x, sq.y - pr.p.y).toExponential(1), 'pol_eq_sq: p is the square of s');
+    h += row('polarization line', deg(Pd / 2, 3), 's without its sign: the same light');
+    h += `<tr><td colspan="3" class="f">s is drawn, not used: the detectors and the meeting read p.</td></tr>`;
     const lv = S.phase + (S.t >= 0.5 ? 0.5 : 0);
     const later = (t) => `<tr><td colspan="3" style="color:var(--dim)">${t}</td></tr>`;
     const stop = (t) => { $('insTable').innerHTML = `<tbody>${h}${later(t)}</tbody>`; };
@@ -1214,7 +1301,7 @@ function streamSeed(seedText, part) {
       const m = pr.m;
       h += row('M = (ap)(pb)', `${f(m.M.s, 6)} ${f(m.M.b, 6)}e₁₂`, 'the product of the records');
       h += row('|1 + M|', fu(Math.hypot(1 + m.M.s, m.M.b), 6), '');
-      h += row('R', `${f(m.R.s, 6)} ${f(m.R.b, 6)}e₁₂`, '(1 + M)/|1 + M|, the half-angle');
+      h += row('R, spinor of M', `${f(m.R.s, 6)} ${f(m.R.b, 6)}e₁₂`, '(1 + M)/|1 + M|, the half-angle of M');
       const RR = rotMul(m.R, m.R);
       h += row('R R − M', Math.hypot(RR.s - m.M.s, RR.b - m.M.b).toExponential(1), 'two halves make the whole (rotor_sq)');
       h += row('P(same)', fu(m.pSame, 6), '⟨R⟩₀²');
@@ -1459,8 +1546,8 @@ function streamSeed(seedText, part) {
     if (S.running && S.replay && SPEEDS[S.speedIdx].pps > ANIMATED_MAX) S.replay = false;
     setRunBtn();
   });
-  $('btnStep').addEventListener('click', () => { S.running = false; if (S.viewing != null) { S.viewing = null; S.cur = null; } stepPhase(); setRunBtn(); renderStage(); });
-  $('btnPair').addEventListener('click', () => { S.running = false; if (S.viewing != null) { S.viewing = null; S.cur = null; } finishPair(); setRunBtn(); });
+  $('btnStep').addEventListener('click', () => { S.turn = null; S.running = false; if (S.viewing != null) { S.viewing = null; S.cur = null; } stepPhase(); setRunBtn(); renderStage(); });
+  $('btnPair').addEventListener('click', () => { S.turn = null; S.running = false; if (S.viewing != null) { S.viewing = null; S.cur = null; } finishPair(); setRunBtn(); });
   $('btnK').addEventListener('click', () => { const l = bulk(1000); S.cur = l; S.phase = PHASES.length - 1; S.t = 1; S.viewing = null; narrateFast(); renderPanels(true); });
   $('btnM').addEventListener('click', () => { const l = bulk(100000); S.cur = l; S.phase = PHASES.length - 1; S.t = 1; S.viewing = null; narrateFast(); renderPanels(true); });
   $('speed').addEventListener('input', (e) => setSpeed(+e.target.value));
@@ -1485,6 +1572,7 @@ function streamSeed(seedText, part) {
     if (SPEEDS[S.speedIdx].pps > ANIMATED_MAX) { S.speedIdx = 2; $('speed').value = 2; setSpeed(2); }
     S.running = true; setRunBtn(); narratePhase();
   });
+  $('btnTurn').addEventListener('click', () => { if (S.turn) { S.turn = null; narrate('The turn', 'Stopped.'); } else startTurn(); });
   $('btnLive').addEventListener('click', () => { S.viewing = null; S.gauge = false; $('gaugeToggle').checked = false; S.running = true; S.replay = false; S.phase = PHASES.length - 1; S.t = 1; setRunBtn(); });
   $('logBody').addEventListener('click', (e) => { const tr = e.target.closest('tr[data-i]'); if (tr) viewLogged(+tr.dataset.i); });
   $('logNewest').addEventListener('click', () => { S.logTop = null; renderLog(); });
@@ -1519,7 +1607,7 @@ function streamSeed(seedText, part) {
   const withDoc = (sid, name, body) => docFor(sid, name) + body;
   showSource('srcParts', [
     withDoc('model-src', 'vecMul', vecMul.toString()), withDoc('model-src', 'rotMul', rotMul.toString()), withDoc('model-src', 'polarizer', polarizer.toString()),
-    withDoc('model-src', 'source', source.toString()), withDoc('model-src', 'choose', choose.toString()),
+    withDoc('model-src', 'source', source.toString()), withDoc('model-src', 'spinorOf', spinorOf.toString()), withDoc('model-src', 'square', square.toString()), withDoc('model-src', 'choose', choose.toString()),
     withDoc('model-src', 'aliceRecord', aliceRecord.toString()), withDoc('model-src', 'bobRecord', bobRecord.toString()), withDoc('model-src', 'clickOf', clickOf.toString()),
   ]);
   showSource('srcMeet', [
@@ -1529,7 +1617,7 @@ function streamSeed(seedText, part) {
     withDoc('meet-src', 'mulberry32', mulberry32.toString()), withDoc('meet-src', 'streamSeed', streamSeed.toString()),
   ]);
 
-  window.bell = { vecMul, rotMul, polarizer, source, choose, aliceRecord, bobRecord, clickOf, meeting, MODELS, runPair, audit, mulberry32, streamSeed, state: S, logDraws };
+  window.bell = { vecMul, rotMul, polarizer, source, spinorOf, square, choose, aliceRecord, bobRecord, clickOf, meeting, MODELS, runPair, audit, mulberry32, streamSeed, state: S, logDraws };
 
   $('speed').value = S.speedIdx; setSpeed(S.speedIdx);
   resetRun();
