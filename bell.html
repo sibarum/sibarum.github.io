@@ -470,7 +470,7 @@
         <button id="logNext">Newer →</button>
         <label>Go to pair # <input type="number" id="logGo" min="1" value="1"></label>
         <button id="logCsv">Download CSV</button>
-        <span id="logNote">The log keeps only the draws. Every other column is recomputed from them, by the functions below, when you look.</span>
+        <span id="logNote">The log keeps every pair of the run, up to 2³² (about 4.3 billion). It stores only the seed: each pair's draws are read back from it, and every other column is recomputed from them, by the functions below, when you look. The CSV holds the newest 500,000 pairs.</span>
       </div>
       <div class="logscroll">
         <table class="log">
@@ -573,7 +573,7 @@
           <li><b>That the deterministic meeting gives that distribution</b> is checked by <code>RotorBellBench</code> (models D and E, CHSH 2.831 and 2.828 over 400,000 pairs per setting) and by this page, not proved in Lean.</li>
           <li><b>One click is set at the meeting.</b> In model D Bob's, in model E Alice's. The stage draws it so; this is the departure from Bell's third assumption, not hidden.</li>
           <li><b>The settings are chosen by each side's own generator</b>, seeded apart from the source's; the source function takes no setting, and each draw is in the log.</li>
-          <li><b>Pseudo-random numbers.</b> The source and the choosers use <code>mulberry32</code>, seeded from the text in the Seed box, so the same seed gives the same run, pair for pair.</li>
+          <li><b>Pseudo-random numbers.</b> The source and the choosers use <code>mulberry32</code>, seeded from the text in the Seed box, so the same seed gives the same run, pair for pair. Its state only counts up, so <code>mulberry32At</code> can read any pair's draws straight from the seed; that is how the log holds every pair without storing them, and an audit check compares the two for every pair.</li>
           <li><b>The photon goes in as the vector <code>p</code>.</b> Its spinor <code>s</code>, with <code>s² = p</code>, is drawn for the half-angle and the 720° turn; no detector and not the meeting reads it, and its sign could not change anything they compute. The working note calls the photon a rotor; in the bench, in <code>Rotors.lean</code> and here, the rotors are the records, <code>M</code> and <code>R</code>.</li>
           <li><b>Polarization only, settings in a plane.</b> Spin-½ in space is proved too (<code>compare3</code>, <code>born3</code>) but not run here.</li>
         </ul>
@@ -768,6 +768,14 @@ function mulberry32(seed) {
   };
 }
 
+/** Draw number k (counting from 0) of a mulberry32 stream, without drawing the ones before it: the generator's state only counts up, by 0x6D2B79F5 a draw. The log keeps no numbers; it asks this for them. */
+function mulberry32At(seed, k) {
+  let t = (seed + Math.imul(k + 1, 0x6D2B79F5)) >>> 0;
+  t = Math.imul(t ^ (t >>> 15), t | 1);
+  t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
+
 /** Each part's stream gets its own seed: FNV-1a of the seed text and the part's name. */
 function streamSeed(seedText, part) {
   let h = 0x811c9dc5;
@@ -790,7 +798,7 @@ function streamSeed(seedText, part) {
   ];
   const ANIMATED_MAX = 2;   // at or below this many pairs per second, every pair is animated stage by stage
   const PHASES = ['Emission', 'In flight', 'Analyzers', 'Local click', 'Records sent', 'The meeting', 'Tallied'];
-  const LOG_MAX = 2000000;
+  const LOG_MAX = 4294967296;   // 2³²: each stream's period; past it the draws would repeat
 
   // ------------------------------------------------------------------ state
   const S = {
@@ -804,26 +812,31 @@ function streamSeed(seedText, part) {
   function newTally() {
     return {
       n: 0, cells: [0, 1, 2, 3].map(() => ({ n: 0, xy: 0, x: 0, y: 0, same: 0 })),
-      maxMid: 0, gaugeOk: 0, gaugeN: 0, agree: 0, agreeN: 0, uHist: new Array(20).fill(0), lastCell: -1,
+      maxMid: 0, gaugeOk: 0, gaugeN: 0, agree: 0, agreeN: 0, replayOk: 0, replayN: 0, uHist: new Array(20).fill(0), lastCell: -1,
     };
   }
-  function newLog() {
-    const cap = 4096;
-    return { n: 0, cap, src: new Float64Array(cap), chA: new Float64Array(cap), chB: new Float64Array(cap), coinA: new Float64Array(cap), coinB: new Float64Array(cap) };
+  // The log keeps the five streams' seeds and a count, nothing else: pair i's draws are draw i of each stream,
+  // which mulberry32At reads straight from the seed. So it holds every pair of a run, up to 2³², in a few bytes.
+  function newLog(seedText) {
+    const seeds = {};
+    for (const [k, part] of [['src', 'source'], ['chA', 'alice-chooser'], ['chB', 'bob-chooser'], ['coinA', 'alice-coin'], ['coinB', 'bob-coin']]) seeds[k] = streamSeed(seedText, part);
+    return { n: 0, seeds, model: S.model };
   }
+  function logDraws(i) {
+    const L = S.log, s = L.seeds, m = L.model === 'M';
+    return { src: mulberry32At(s.src, i), chA: mulberry32At(s.chA, i), chB: mulberry32At(s.chB, i),
+      coinA: m ? mulberry32At(s.coinA, i) : NaN, coinB: m ? mulberry32At(s.coinB, i) : NaN };
+  }
+  /** Log one pair: check that what was just drawn is what the log will give back for it, then count it. */
   function logPush(d) {
-    const L = S.log;
+    const L = S.log, T = S.tally;
     if (L.n >= LOG_MAX) return false;
-    if (L.n === L.cap) {
-      const cap = Math.min(LOG_MAX, L.cap * 2);
-      for (const k of ['src', 'chA', 'chB', 'coinA', 'coinB']) { const a = new Float64Array(cap); a.set(L[k]); L[k] = a; }
-      L.cap = cap;
-    }
-    L.src[L.n] = d.src; L.chA[L.n] = d.chA; L.chB[L.n] = d.chB; L.coinA[L.n] = d.coinA; L.coinB[L.n] = d.coinB;
+    const r = logDraws(L.n), same = (x, y) => x === y || (Number.isNaN(x) && Number.isNaN(y));
+    T.replayN++;
+    if (same(r.src, d.src) && same(r.chA, d.chA) && same(r.chB, d.chB) && same(r.coinA, d.coinA) && same(r.coinB, d.coinB)) T.replayOk++;
     L.n++;
     return true;
   }
-  function logDraws(i) { const L = S.log; return { src: L.src[i], chA: L.chA[i], chB: L.chB[i], coinA: L.coinA[i], coinB: L.coinB[i] }; }
 
   function resetRun() {
     S.seed = $('seed').value.trim() || '0';
@@ -835,7 +848,7 @@ function streamSeed(seedText, part) {
       coinA: mulberry32(streamSeed(S.seed, 'alice-coin')),
       coinB: mulberry32(streamSeed(S.seed, 'bob-coin')),
     };
-    S.tally = newTally(); S.log = newLog(); S.turn = null;
+    S.tally = newTally(); S.log = newLog(S.seed); S.turn = null;
     S.cur = null; S.phase = -1; S.t = 0; S.replay = false; S.viewing = null; S.acc = 0; S.logTop = null;
     $('gaugeToggle').checked = false; S.gauge = false;
     setLabels();
@@ -1461,6 +1474,7 @@ function streamSeed(seedText, part) {
     h += `<li>${mk(within(ax_b, nB) && within(ax_b2, nB2), !(nB && nB2))}<div><b>Alice's list is blind to Bob's setting.</b> Mean of x when Bob chose b: ${mono(fmt(ax_b))}; when he chose b′: ${mono(fmt(ax_b2))}. Both should sit within ±3/√N of 0.</div></li>`;
     h += `<li>${mk(within(by_a, nA) && within(by_a2, nA2), !(nA && nA2))}<div><b>Bob's list is blind to Alice's setting.</b> Mean of y when Alice chose a: ${mono(fmt(by_a))}; a′: ${mono(fmt(by_a2))}.</div></li>`;
     h += `<li>${mk(T.agree === T.agreeN, !T.n)}<div><b>Two implementations agree.</b> The auditor's complex-number version, written as in <code>Rotors.lean</code>, gives the same x and y in ${mono(T.agree.toLocaleString() + ' of ' + T.agreeN.toLocaleString())} pairs.</div></li>`;
+    h += `<li>${mk(T.replayOk === T.replayN, !T.replayN)}<div><b>The log gives back what was drawn.</b> The log stores no numbers: it reads pair i's draws from the seed with <code>mulberry32At</code>. Every pair's live draws were checked against that as it was logged: ${mono(T.replayOk.toLocaleString() + ' of ' + T.replayN.toLocaleString())} identical.</div></li>`;
     const draws = S.model === 'M' ? 5 : 3;
     h += `<li><span class="mk ok">✓</span><div><b>What is drawn.</b> ${draws} numbers per pair: the source's, Alice's chooser's, Bob's chooser's${S.model === 'M' ? ", and each detector's own Malus coin" : ''}. ${S.model === 'D' || S.model === 'E' ? 'The meeting draws nothing: it is a function of the two records.' : ''} Total so far: ${mono((T.n * draws).toLocaleString())}.</div></li>`;
     $('checkList').innerHTML = h;
@@ -1614,10 +1628,10 @@ function streamSeed(seedText, part) {
     withDoc('meet-src', 'meeting', meeting.toString()),
     withDoc('meet-src', 'MODELS', 'const MODELS = {\n' + Object.entries(MODELS).map(([k, fn]) => '  ' + fn.toString().replace(/\n/g, '\n')).join(',\n') + ',\n};'),
     withDoc('meet-src', 'runPair', runPair.toString()), withDoc('meet-src', 'audit', audit.toString()),
-    withDoc('meet-src', 'mulberry32', mulberry32.toString()), withDoc('meet-src', 'streamSeed', streamSeed.toString()),
+    withDoc('meet-src', 'mulberry32', mulberry32.toString()), withDoc('meet-src', 'mulberry32At', mulberry32At.toString()), withDoc('meet-src', 'streamSeed', streamSeed.toString()),
   ]);
 
-  window.bell = { vecMul, rotMul, polarizer, source, spinorOf, square, choose, aliceRecord, bobRecord, clickOf, meeting, MODELS, runPair, audit, mulberry32, streamSeed, state: S, logDraws };
+  window.bell = { vecMul, rotMul, polarizer, source, spinorOf, square, choose, aliceRecord, bobRecord, clickOf, meeting, MODELS, runPair, audit, mulberry32, mulberry32At, streamSeed, state: S, logDraws };
 
   $('speed').value = S.speedIdx; setSpeed(S.speedIdx);
   resetRun();
