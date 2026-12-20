@@ -27,9 +27,10 @@
   .stage .scroll svg { min-width: 880px; }
   .stage svg { display: block; width: 100%; height: auto; }
   .stage svg text { font-family: var(--mono); }
-  .narr { border-top: 1px solid var(--line); padding: 12px 16px; min-height: 3.6em; font-size: 0.93rem; color: #c9d0dc; display: flex; gap: 12px; align-items: baseline; }
+  .narr { border-top: 1px solid var(--line); padding: 12px 16px; min-height: calc(3lh + 25px); font-size: 0.93rem; color: #c9d0dc; display: flex; gap: 12px; align-items: baseline; }
   .narr .ph { flex: none; font: 700 0.7rem var(--mono); letter-spacing: 0.14em; color: var(--c); text-transform: uppercase; min-width: 9.5em; }
   .narr b { color: var(--text); }
+  @media (max-width: 640px) { .narr { flex-direction: column; gap: 4px; min-height: calc(8lh + 29px); } .narr .ph { min-width: 0; } }
   .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 10px 16px; border-top: 1px solid var(--line); font: 600 0.72rem var(--mono); color: var(--muted); }
   .legend span { display: inline-flex; align-items: center; gap: 7px; }
   .legend i { width: 18px; height: 3px; border-radius: 2px; display: inline-block; }
@@ -43,7 +44,7 @@
   .controls button.primary { background: var(--c); color: #04110b; border-color: transparent; min-width: 92px; }
   .controls label { font: 600 0.74rem var(--mono); color: var(--muted); letter-spacing: 0.04em; }
   .controls input[type=range] { width: 190px; accent-color: var(--c); }
-  .controls .speed { min-width: 13.5em; font: 600 0.8rem var(--mono); color: var(--text); }
+  .controls .speed { width: 37ch; white-space: nowrap; font: 600 0.8rem var(--mono); color: var(--text); }
   .controls input[type=text] { width: 9em; font-family: var(--mono); }
 
   .panels { display: grid; gap: 14px; }
@@ -60,7 +61,8 @@
   table.vals th.al { color: var(--al); } table.vals th.bo { color: var(--bo); } table.vals th.ph { color: var(--ph); } table.vals th.au { color: #c084fc; }
   table.vals td { padding: 3px 6px 3px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
   table.vals td:first-child { color: var(--muted); white-space: nowrap; }
-  table.vals td.v { text-align: right; color: var(--text); white-space: nowrap; }
+  table.vals td.v { text-align: right; color: var(--text); white-space: nowrap; min-width: 23ch; }
+  table.vals td.v.pend { color: var(--dim); }
   table.vals td.f { color: var(--dim); font-size: 0.74rem; }
   .ok { color: var(--same) !important; } .bad { color: var(--diff) !important; }
   .inspect-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 4px; }
@@ -76,7 +78,7 @@
   table.cells td { background: var(--panel-2); border: 1px solid var(--line-2); border-radius: 8px; padding: 8px 9px; vertical-align: top; transition: border-color 0.25s; }
   table.cells td.hit { border-color: var(--c); }
   table.cells td .e { font-size: 1.05rem; font-weight: 700; color: var(--text); }
-  table.cells td .s { color: var(--dim); font-size: 0.7rem; }
+  table.cells td .s { color: var(--dim); font-size: 0.7rem; white-space: nowrap; }
   table.cells td .sg { float: right; font-weight: 800; color: var(--c); }
   .chsh { margin-top: 12px; }
   .chsh .big { font: 800 1.9rem/1 var(--sans); letter-spacing: -0.03em; }
@@ -103,13 +105,14 @@
   .logbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; font: 600 0.76rem var(--mono); color: var(--muted); }
   .logbar input { width: 7em; font: 600 0.8rem var(--mono); color: var(--text); background: var(--panel-2); border: 1px solid var(--line-2); border-radius: 7px; padding: 4px 8px; }
   .logscroll { overflow-x: auto; border: 1px solid var(--line-2); border-radius: 10px; }
-  table.log { width: 100%; border-collapse: collapse; font: 0.74rem/1.3 var(--mono); white-space: nowrap; }
+  table.log { width: 100%; min-width: 66rem; border-collapse: collapse; font: 0.74rem/1.3 var(--mono); white-space: nowrap; }
   table.log th { position: sticky; top: 0; background: var(--panel-2); color: var(--muted); font-weight: 700; text-align: right; padding: 7px 8px; border-bottom: 1px solid var(--line-2); }
   table.log td { text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--line); color: #c9d0dc; }
   table.log th.al, table.log td.al { color: var(--al); } table.log th.bo, table.log td.bo { color: var(--bo); } table.log th.ph, table.log td.ph { color: var(--ph); }
   table.log tbody tr { cursor: pointer; }
   table.log tbody tr:hover td { background: var(--panel); }
   table.log tbody tr.sel td { background: rgba(62,230,160,0.08); }
+  table.log tbody tr.pad { cursor: default; } table.log tbody tr.pad:hover td { background: none; }
 
   pre.code.src { font-size: 0.76rem; max-height: 560px; }
   .split { display: grid; gap: 14px; }
@@ -857,10 +860,28 @@ function streamSeed(seedText, part) {
     S.tally = newTally(); S.log = newLog(S.seed); S.turn = null;
     S.cur = null; S.phase = -1; S.t = 0; S.replay = false; S.viewing = null; S.acc = 0; S.logTop = null;
     $('gaugeToggle').checked = false; S.gauge = false;
+    releaseHolds();
     setLabels();
     renderStage();
+    reserveRoom();
     renderPanels(true);
     narrate('Ready', 'Press <b>Run</b>, or <b>Step</b> to go one stage at a time. Nothing is drawn until you do.');
+  }
+
+  /** Lay the tallies and checks out once with the largest counts a run can reach and hold that height,
+   *  so they do not grow a line at a time as the numbers lengthen. The real tally is drawn straight after. */
+  function reserveRoom() {
+    const real = S.tally, big = LOG_MAX - 1, T = newTally();
+    T.n = big; T.maxMid = 1.1e-16;
+    T.gaugeOk = T.gaugeN = T.agree = T.agreeN = T.replayOk = T.replayN = big;
+    for (const c of T.cells) { c.n = big; c.same = Math.floor(big / 2); }
+    // and the inspector, once, with a whole pair (the longer setting names, a three-digit angle)
+    const keep = { cur: S.cur, phase: S.phase, t: S.t, viewing: S.viewing };
+    S.cur = runPair(S.model, S.angles, { src: 0.9, chA: 0.9, chB: 0.9, coinA: 0.5, coinB: 0.5 });
+    S.cur.idx = big; S.phase = PHASES.length - 1; S.t = 1; S.viewing = null;
+    S.tally = T; talKey = chkKey = insKey = ''; renderInspector(); renderTallies(); renderChecks(); holdAll();
+    Object.assign(S, keep);
+    S.tally = real; talKey = chkKey = insKey = '';
   }
 
   /** Draw the next pair's numbers, in the order they happen: the source first, then each chooser. */
@@ -1025,7 +1046,7 @@ function streamSeed(seedText, part) {
   const angOf = (pr) => ({ P: Math.atan2(pr.p.y, pr.p.x) });
   const names = () => ({ a: ['a', 'a′'], b: ['b', 'b′'] });
 
-  function narrate(ph, html) { $('narrPh').textContent = ph; $('narrTx').innerHTML = html; }
+  function narrate(ph, html) { $('narrPh').textContent = ph; $('narrTx').innerHTML = html; holdAll(); }
   function narrateFast() {
     const pr = S.cur;
     narrate('Running fast', `Pair <b>#${pr.idx.toLocaleString()}</b> shown, the last of this frame. At this speed pairs are counted without animation; pause, or click any row of the log, to inspect one.`);
@@ -1267,85 +1288,109 @@ function streamSeed(seedText, part) {
     if (!force && now - lastPanel < 120) return;
     lastPanel = now;
     renderInspector(); renderTallies(); renderChecks(); renderLog();
+    holdAll();
   }
+
+  // A box whose text changes with every pair (the narration, the panels) is held at the tallest it has
+  // been, so the page below it does not jump while the run goes on. A reset, or a new page width,
+  // lets them all go again.
+  function heldBoxes() { return document.querySelectorAll('.narr, #inspector, #tallies, #checks'); }
+  function holdAll() {
+    for (const el of heldBoxes()) {
+      const h = el.getBoundingClientRect().height;
+      if (h > (parseFloat(el.style.minHeight) || 0)) el.style.minHeight = h + 'px';
+    }
+  }
+  function releaseHolds() { for (const el of heldBoxes()) el.style.minHeight = ''; }
+  let heldWidth = innerWidth;
+  addEventListener('resize', () => {
+    if (innerWidth === heldWidth) return;
+    heldWidth = innerWidth;
+    releaseHolds(); reserveRoom(); insKey = logKey = ""; renderPanels(true);
+  });
 
   function row(k, v, fm, cls = '') { return `<tr><td>${k}</td><td class="v ${cls}">${v}</td><td class="f">${fm || ''}</td></tr>`; }
   function head(t, cls, who) { return `<tr><th class="${cls}" colspan="3">${t}<span style="color:var(--dim);letter-spacing:0;text-transform:none;font-weight:600"> · ${who}</span></th></tr>`; }
 
   let insKey = '';
   function renderInspector() {
-    const pr = S.cur;
-    if (!pr || S.phase < 0) { $('insWhich').textContent = 'no pair yet'; $('insPill').textContent = '—'; return; }
-    const key = `${pr.idx}|${S.phase}|${S.gauge}|${S.model}|${S.viewing}|${S.running}|${S.t >= 0.5}`;
+    // Every row is always there, so the panel keeps its height; a value not computed yet shows a dot.
+    // Before the first pair the rows are laid out from a stand-in pair whose values are never shown.
+    const live = S.cur != null && S.phase >= 0;
+    const pr = live ? S.cur : runPair(S.model, S.angles, { src: 0, chA: 0, chB: 0, coinA: 0.5, coinB: 0.5 });
+    const key = live ? `${pr.idx}|${S.phase}|${S.gauge}|${S.model}|${S.viewing}|${S.running}|${S.t >= 0.5}` : `none|${S.model}`;
     if (key === insKey) return;
     insKey = key;
-    $('insWhich').textContent = `pair #${pr.idx.toLocaleString()}${S.gauge ? ' · with −p' : ''}`;
+    $('insWhich').textContent = live ? `pair #${pr.idx.toLocaleString()}${S.gauge ? ' · with −p' : ''}` : 'no pair yet';
     const pill = $('insPill');
-    pill.textContent = S.viewing != null ? 'from the log' : S.running ? 'live' : 'paused';
-    pill.className = 'pill' + (S.viewing == null ? ' live' : '');
+    pill.textContent = !live ? '—' : S.viewing != null ? 'from the log' : S.running ? 'live' : 'paused';
+    pill.className = 'pill' + (live && S.viewing == null ? ' live' : '');
+    const R = (ready, k, v, fm, cls = '', pend) => (ready ? row(k, v, fm, cls) : row(k, '·', pend == null ? fm : pend, 'pend'));
+    const dots = (...xs) => '·'.repeat(Math.max(...xs.map((x) => String(x).length)));
     const nm = names(), P = Math.atan2(pr.p.y, pr.p.x), Pd = (P * DEG + 360) % 360;
     let h = '';
     h += head('Source', 'ph', 'knows its draw');
-    h += row('draw', fu(pr.d.src, 6), S.gauge ? 'the logged draw + 0.5: p → −p' : 'mulberry32, stream "source"');
-    h += row('P', deg(Pd, 3), '2π · draw, on the Poincaré circle');
-    h += row('p', `(${f(pr.p.x)}, ${f(pr.p.y)})`, 'cos P e₁ + sin P e₂, |p| = 1');
+    h += R(live, 'draw', fu(pr.d.src, 6), S.gauge ? 'the logged draw + 0.5: p → −p' : 'mulberry32, stream "source"');
+    h += R(live, 'P', deg(Pd, 3), '2π · draw, on the Poincaré circle');
+    h += R(live, 'p', `(${f(pr.p.x)}, ${f(pr.p.y)})`, 'cos P e₁ + sin P e₂, |p| = 1');
     const sp = spinorOf(pr.p), sq = square(sp);
-    h += row('s, its spinor', `(${f(sp.x)}, ${f(sp.y)})`, `half-angle, at ${deg((Math.atan2(sp.y, sp.x) * DEG + 360) % 360, 3)}`);
-    h += row('−s', `(${f(-sp.x)}, ${f(-sp.y)})`, 'squares to the same p');
-    h += row('|s² − p|', Math.hypot(sq.x - pr.p.x, sq.y - pr.p.y).toExponential(1), 'pol_eq_sq: p is the square of s');
-    h += row('polarization line', deg(Pd / 2, 3), 's without its sign: the same light');
+    h += R(live, 's, its spinor', `(${f(sp.x)}, ${f(sp.y)})`, `half-angle, at ${deg((Math.atan2(sp.y, sp.x) * DEG + 360) % 360, 3)}`, '', 'half-angle, at ···.···°');
+    h += R(live, '−s', `(${f(-sp.x)}, ${f(-sp.y)})`, 'squares to the same p');
+    h += R(live, '|s² − p|', Math.hypot(sq.x - pr.p.x, sq.y - pr.p.y).toExponential(1), 'pol_eq_sq: p is the square of s');
+    h += R(live, 'polarization line', deg(Pd / 2, 3), 's without its sign: the same light');
     h += `<tr><td colspan="3" class="f">s is drawn, not used: the detectors read p.</td></tr>`;
-    const lv = S.phase + (S.t >= 0.5 ? 0.5 : 0);
-    const later = (t) => `<tr><td colspan="3" style="color:var(--dim)">${t}</td></tr>`;
-    const stop = (t) => { $('insTable').innerHTML = `<tbody>${h}${later(t)}</tbody>`; };
-    if (lv < 1.5) return stop('Settings not chosen yet: the photons are in flight.');
+    const lv = live ? S.phase + (S.t >= 0.5 ? 0.5 : 0) : -1;
+    const status = !live ? 'Run a pair to see its values.'
+      : lv < 1.5 ? 'Settings not chosen yet: the photons are in flight.'
+      : lv < 2 ? 'The photons have not reached the analyzers yet.'
+      : lv < 4 ? 'Nothing has been compared yet.'
+      : lv < 5 ? 'The records are being brought together.' : 'Every stage of this pair is shown.';
+    const ch = lv >= 1.5, an = lv >= 2, lc = lv >= 3, cmp = lv >= 5;
     h += head('Choosers', 'al', 'each knows its own draw');
-    h += row('Alice draws', fu(pr.d.chA, 6), `${pr.d.chA < 0.5 ? '< 0.5 → ' + nm.a[0] : '≥ 0.5 → ' + nm.a[1]}, α = ${pr.alpha}°`);
-    h += row('Bob draws', fu(pr.d.chB, 6), `${pr.d.chB < 0.5 ? '< 0.5 → ' + nm.b[0] : '≥ 0.5 → ' + nm.b[1]}, β = ${pr.beta}°`);
-    if (lv < 2) return stop('The photons have not reached the analyzers yet.');
-    const lc = lv >= 3;
+    h += R(ch, 'Alice draws', fu(pr.d.chA, 6), `${pr.d.chA < 0.5 ? '< 0.5 → ' + nm.a[0] : '≥ 0.5 → ' + nm.a[1]}, α = ${pr.alpha}°`, '', `· 0.5 → ··, α = ${dots(S.angles.a[0], S.angles.a[1])}°`);
+    h += R(ch, 'Bob draws', fu(pr.d.chB, 6), `${pr.d.chB < 0.5 ? '< 0.5 → ' + nm.b[0] : '≥ 0.5 → ' + nm.b[1]}, β = ${pr.beta}°`, '', `· 0.5 → ··, β = ${dots(S.angles.b[0], S.angles.b[1])}°`);
     h += head('Alice\'s detector', 'al', 'knows α and p');
     const a = polarizer(pr.alpha), b = polarizer(pr.beta);
-    h += row('a', `(${f(a.x)}, ${f(a.y)})`, `unit vector at 2α = ${2 * pr.alpha}°`);
-    h += row('ap', `${f(pr.recA.s, 6)} ${f(pr.recA.b, 6)}e₁₂`, 'a·p + (a∧p) e₁₂');
-    if (S.model === 'D' && lc) h += row('click x', sgn(pr.x), 'sign⟨ap⟩₂, read here', 'ok');
-    if (S.model === 'L' && lc) h += row('click x', sgn(pr.x), 'sign⟨ap⟩₀, written here');
-    if (S.model === 'M' && lc) h += row('click x', sgn(pr.x), `coin ${fu(pr.d.coinA)} < (1+⟨ap⟩₀)/2 = ${fu((1 + pr.recA.s) / 2)}?`);
+    h += R(an, 'a', `(${f(a.x)}, ${f(a.y)})`, `unit vector at 2α = ${2 * pr.alpha}°`, '', `unit vector at 2α = ${dots(2 * S.angles.a[0], 2 * S.angles.a[1])}°`);
+    h += R(an, 'ap', `${f(pr.recA.s, 6)} ${f(pr.recA.b, 6)}e₁₂`, 'a·p + (a∧p) e₁₂');
+    if (S.model === 'D') h += R(lc, 'click x', sgn(pr.x), 'sign⟨ap⟩₂, read here', 'ok');
+    if (S.model === 'L') h += R(lc, 'click x', sgn(pr.x), 'sign⟨ap⟩₀, written here');
+    if (S.model === 'M') h += R(lc, 'click x', sgn(pr.x), `coin ${fu(pr.d.coinA)} < (1+⟨ap⟩₀)/2 = ${fu((1 + pr.recA.s) / 2)}?`, '', 'coin < (1+⟨ap⟩₀)/2?');
     h += head('Bob\'s detector', 'bo', 'knows β and p');
-    h += row('b', `(${f(b.x)}, ${f(b.y)})`, `unit vector at 2β = ${2 * pr.beta}°`);
-    h += row('pb', `${f(pr.recB.s, 6)} ${f(pr.recB.b, 6)}e₁₂`, 'p·b + (p∧b) e₁₂');
-    if (S.model === 'E' && lc) h += row('click y', sgn(pr.y), 'sign⟨pb⟩₂, read here', 'ok');
-    if (S.model === 'L' && lc) h += row('click y', sgn(pr.y), 'sign⟨pb⟩₀, written here');
-    if (S.model === 'M' && lc) h += row('click y', sgn(pr.y), `coin ${fu(pr.d.coinB)} < (1+⟨pb⟩₀)/2 = ${fu((1 + pr.recB.s) / 2)}?`);
-    if (lv < 5) return stop(lv < 4 ? 'Nothing has been compared yet.' : 'The records are being brought together.');
+    h += R(an, 'b', `(${f(b.x)}, ${f(b.y)})`, `unit vector at 2β = ${2 * pr.beta}°`, '', `unit vector at 2β = ${dots(2 * S.angles.b[0], 2 * S.angles.b[1])}°`);
+    h += R(an, 'pb', `${f(pr.recB.s, 6)} ${f(pr.recB.b, 6)}e₁₂`, 'p·b + (p∧b) e₁₂');
+    if (S.model === 'E') h += R(lc, 'click y', sgn(pr.y), 'sign⟨pb⟩₂, read here', 'ok');
+    if (S.model === 'L') h += R(lc, 'click y', sgn(pr.y), 'sign⟨pb⟩₀, written here');
+    if (S.model === 'M') h += R(lc, 'click y', sgn(pr.y), `coin ${fu(pr.d.coinB)} < (1+⟨pb⟩₀)/2 = ${fu((1 + pr.recB.s) / 2)}?`, '', 'coin < (1+⟨pb⟩₀)/2?');
     h += head('The comparison', '', 'knows ap and pb');
     if (pr.m) {
       const m = pr.m;
-      h += row('M = (ap)(pb)', `${f(m.M.s, 6)} ${f(m.M.b, 6)}e₁₂`, 'the product of the records');
-      h += row('|1 + M|', fu(Math.hypot(1 + m.M.s, m.M.b), 6), '');
-      h += row('R, spinor of M', `${f(m.R.s, 6)} ${f(m.R.b, 6)}e₁₂`, '(1 + M)/|1 + M|, the half-angle of M');
+      h += R(cmp, 'M = (ap)(pb)', `${f(m.M.s, 6)} ${f(m.M.b, 6)}e₁₂`, 'the product of the records');
+      h += R(cmp, '|1 + M|', fu(Math.hypot(1 + m.M.s, m.M.b), 6), '');
+      h += R(cmp, 'R, spinor of M', `${f(m.R.s, 6)} ${f(m.R.b, 6)}e₁₂`, '(1 + M)/|1 + M|, the half-angle of M');
       const RR = rotMul(m.R, m.R);
-      h += row('R R − M', Math.hypot(RR.s - m.M.s, RR.b - m.M.b).toExponential(1), 'two halves make the whole (rotor_sq)');
-      h += row('P(same)', fu(m.pSame, 6), '⟨R⟩₀²');
-      h += row('(1 + ⟨M⟩₀)/2', fu((1 + m.M.s) / 2, 6), 'the same, by pSame_eq');
-      h += row('arg ap, arg pb', `${deg(Math.atan2(pr.recA.b, pr.recA.s) * DEG, 2)}, ${deg(Math.atan2(pr.recB.b, pr.recB.s) * DEG, 2)}`, '');
-      h += row('u', fu(m.u, 6), 'frac((arg ap − arg pb)/2π)');
-      h += row('joint fact', m.same ? 'same (+1)' : 'different (−1)', `u ${m.same ? '<' : '≥'} P(same)`, m.same ? 'ok' : 'bad');
-      if (S.model === 'D') h += row('click y', sgn(pr.y), 'x × fact: Bob\'s sign against Alice\'s');
-      if (S.model === 'E') h += row('click x', sgn(pr.x), 'y × fact: Alice\'s sign against Bob\'s');
+      h += R(cmp, 'R R − M', Math.hypot(RR.s - m.M.s, RR.b - m.M.b).toExponential(1), 'two halves make the whole (rotor_sq)');
+      h += R(cmp, 'P(same)', fu(m.pSame, 6), '⟨R⟩₀²');
+      h += R(cmp, '(1 + ⟨M⟩₀)/2', fu((1 + m.M.s) / 2, 6), 'the same, by pSame_eq');
+      h += R(cmp, 'arg ap, arg pb', `${deg(Math.atan2(pr.recA.b, pr.recA.s) * DEG, 2)}, ${deg(Math.atan2(pr.recB.b, pr.recB.s) * DEG, 2)}`, '');
+      h += R(cmp, 'u', fu(m.u, 6), 'frac((arg ap − arg pb)/2π)');
+      h += R(cmp, 'joint fact', m.same ? 'same (+1)' : 'different (−1)', `u ${m.same ? '<' : '≥'} P(same)`, m.same ? 'ok' : 'bad', 'u against P(same)');
+      if (S.model === 'D') h += R(cmp, 'click y', sgn(pr.y), 'x × fact: Bob\'s sign against Alice\'s');
+      if (S.model === 'E') h += R(cmp, 'click x', sgn(pr.x), 'y × fact: Alice\'s sign against Bob\'s');
     } else {
-      h += row('x·y', sgn(pr.x * pr.y), 'compares the two bits only');
+      h += R(cmp, 'x·y', sgn(pr.x * pr.y), 'compares the two bits only');
     }
     h += head('Auditor', 'au', 'knows everything; checks, not inputs');
     const ab = vecMul(a, b), err = pr.m ? Math.hypot(pr.m.M.s - ab.s, pr.m.M.b - ab.b) : Math.hypot(rotMul(pr.recA, pr.recB).s - ab.s, rotMul(pr.recA, pr.recB).b - ab.b);
-    h += row('ab', `${f(ab.s, 6)} ${f(ab.b, 6)}e₁₂`, 'from the settings directly');
-    h += row('|(ap)(pb) − ab|', err.toExponential(1), 'p dropped out', err < 1e-12 ? 'ok' : 'bad');
-    h += row('cos²(α − β)', fu(Math.cos((pr.alpha - pr.beta) * Math.PI / 180) ** 2, 6), 'Malus, = P(same)');
+    h += R(cmp, 'ab', `${f(ab.s, 6)} ${f(ab.b, 6)}e₁₂`, 'from the settings directly');
+    h += R(cmp, '|(ap)(pb) − ab|', err.toExponential(1), 'p dropped out', err < 1e-12 ? 'ok' : 'bad');
+    h += R(cmp, 'cos²(α − β)', fu(Math.cos((pr.alpha - pr.beta) * Math.PI / 180) ** 2, 6), 'Malus, = P(same)');
     const g = pairFor(pr.d, !S.gauge);
-    h += row(S.gauge ? 'with +p: x, y' : 'with −p: x, y', `${sgn(g.x)}, ${sgn(g.y)}`, `x·y ${g.x * g.y === pr.x * pr.y ? 'unchanged' : 'CHANGED'}`, g.x * g.y === pr.x * pr.y ? 'ok' : 'bad');
+    h += R(cmp, S.gauge ? 'with +p: x, y' : 'with −p: x, y', `${sgn(g.x)}, ${sgn(g.y)}`, `x·y ${g.x * g.y === pr.x * pr.y ? 'unchanged' : 'CHANGED'}`, g.x * g.y === pr.x * pr.y ? 'ok' : 'bad', 'x·y kept?');
     const a2 = audit(S.model, S.angles, pr.d);
     const same2 = a2.x === pr.x && a2.y === pr.y;
-    h += row('second implementation', `x ${sgn(a2.x)}, y ${sgn(a2.y)}`, same2 ? 'agrees' : 'DISAGREES', same2 ? 'ok' : 'bad');
+    h += R(cmp, 'second implementation', `x ${sgn(a2.x)}, y ${sgn(a2.y)}`, same2 ? 'agrees' : 'DISAGREES', same2 ? 'ok' : 'bad', 'agrees?');
+    h += `<tr><td colspan="3" style="color:var(--dim)">${status}</td></tr>`;
     $('insTable').innerHTML = `<tbody>${h}</tbody>`;
   }
 
@@ -1365,8 +1410,9 @@ function streamSeed(seedText, part) {
       E.push(e); sig.push(s);
       const sign = i === 0 && j === 1 ? '−' : '+';
       el.innerHTML = `<span class="sg">${sign}</span><div class="e">${c.n ? f(e, 3) : '—'}</div>` +
-        `<div class="s">${c.n ? '± ' + s.toFixed(3) : ''}</div>` +
-        `<div class="s">N ${c.n.toLocaleString()} · same ${c.same.toLocaleString()} · diff ${(c.n - c.same).toLocaleString()}</div>` +
+        `<div class="s">${c.n ? '± ' + s.toFixed(3) : '&nbsp;'}</div>` +
+        `<div class="s">N ${c.n.toLocaleString()}</div>` +
+        `<div class="s">same ${c.same.toLocaleString()} · diff ${(c.n - c.same).toLocaleString()}</div>` +
         `<div class="s">Δ ${Dl}° · expect ${f(exp, 3)}</div>`;
       el.classList.toggle('hit', T.lastCell === i * 2 + j);
     }
@@ -1526,7 +1572,11 @@ function streamSeed(seedText, part) {
         `<td>${m ? f(m.M.s) : '—'}</td><td>${m ? f(m.M.b) : '—'}</td><td>${m ? fu(m.pSame) : '—'}</td><td>${m ? fu(m.u) : '—'}</td><td>${m ? (m.same ? 'same' : 'diff') : '—'}</td>` +
         `<td class="al">${sgn(pr.x)}</td><td class="bo">${sgn(pr.y)}</td><td>${sgn(pr.x * pr.y)}</td></tr>`;
     }
-    $('logBody').innerHTML = h || '<tr><td colspan="19" style="text-align:left;color:var(--dim)">No pairs yet.</td></tr>';
+    // The page always has PAGE rows, blank ones below the last pair, so the log does not grow under the reader.
+    let shown = Math.max(0, Math.min(PAGE, top + 1));
+    if (!shown) { h = '<tr class="pad"><td colspan="19" style="text-align:left;color:var(--dim)">No pairs yet.</td></tr>'; shown = 1; }
+    for (; shown < PAGE; shown++) h += '<tr class="pad"><td colspan="19">&nbsp;</td></tr>';
+    $('logBody').innerHTML = h;
   }
 
   function viewLogged(i) {
