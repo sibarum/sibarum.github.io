@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arithmetic from one pair · sibarum</title>
+<meta name="description" content="A graph algebra of binary partitions: one pair with two closings, + and *, and a branch. Counting numbers, fractions, roots and logarithms are what you get by asking the same relation from different places. Checked in Lean 4.">
+<meta property="og:title" content="Arithmetic from one pair">
+<meta property="og:description" content="One pair, two closings and a branch. Counting numbers, fractions, roots and logarithms as different uses of the same few pieces, checked in Lean 4.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sibarum.github.io/one-pair.html">
+<meta property="og:image" content="https://sibarum.github.io/img/portfolio/og-cott.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/portfolio/cott.svg">
+<link rel="stylesheet" href="project.css">
+<!-- A web version of cott-lean's Distinctions/docs/arithmetic-from-one-pair.md. Its claims and its theorem names come from there; change them together. In every figure + is green, * is blue and a branch is yellow. -->
+<style>
+  :root { --plus: #3ee6a0; --times: #8fa8ff; --branch: #ffd166; }
+  .plus, .lead .plus { color: var(--plus); } .times, .lead .times { color: var(--times); } .branch { color: var(--branch); }
+  .band { padding: clamp(48px, 7vw, 80px) 0; }
+  .band .wrap, .next .wrap { max-width: 1000px; }
+  .band h2 { max-width: none; text-wrap: balance; }
+  .band .intro { margin-bottom: 24px; }
+  .band .after { color: #c4cbd8; max-width: 66ch; margin: 24px 0 0; }
+  .band .after + .after { margin-top: 14px; }
+  .band .wrap code { font-size: 0.88em; }
+  .band .intro code, .band .after code, .ledger code { background: var(--panel-2); border: 1px solid var(--line); padding: 1px 6px; border-radius: 4px; color: var(--text); white-space: nowrap; }
+  .scroll { overflow-x: auto; }
+  .frame .scroll svg { min-width: 560px; }
+  .frame svg text { font-family: var(--mono); }
+  .frame + .frame { margin-top: 14px; }
+  table.t { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  table.t th:not(.plus):not(.times) { color: var(--muted); }
+  table.t th { text-align: left; font: 700 0.72rem var(--mono); letter-spacing: 0.12em; text-transform: uppercase; padding: 0 16px 10px 0; border-bottom: 1px solid var(--line-2); }
+  table.t td { padding: 11px 16px 11px 0; border-bottom: 1px solid var(--line); color: var(--muted); vertical-align: top; }
+  table.t td:first-child, table.t td.to { color: var(--text); }
+  table.t td b { font-weight: 650; }
+  table.t a { text-decoration-color: var(--c); text-underline-offset: 2px; }
+  table.t td.names code { color: var(--muted); margin-right: 0.6em; overflow-wrap: anywhere; }
+  .halves { display: grid; gap: 36px 40px; }
+  @media (min-width: 860px) { .halves { grid-template-columns: 1fr 1fr; } }
+  .halves h3 { font: 700 0.76rem var(--mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin: 0; padding-bottom: 10px; border-bottom: 1px solid var(--line-2); }
+  .ledger { list-style: none; margin: 0; padding: 0; }
+  .ledger li { border-bottom: 1px solid var(--line); padding: 12px 2px; color: var(--muted); font-size: 0.94rem; }
+  .ledger li b { color: var(--text); font-weight: 650; }
+  .band h2 + .halves { margin-top: 36px; }
+</style>
+</head>
+<body class="p-cott">
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="img/portfolio/sibarum.svg" alt="">sibarum</a>
+    <nav aria-label="Projects">
+      <a href="pontif.html">Pontif</a>
+      <a class="here" href="cott.html">COTT</a>
+      <a href="vexelray-stack.html">VexelRay</a>
+      <a href="supirvast.html">SupirVast</a>
+      <a href="atchung.html">Atchung!</a>
+      <a href="sdg.html">SDG</a>
+      <a href="intrabuf.html">Intrabuf</a>
+      <a href="knowledge.html">Knowledge</a>
+      <a class="opt" href="https://github.com/sibarum">GitHub</a>
+      <a class="opt" href="https://x.com/DoozerDiffuser" rel="me">X</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" aria-labelledby="title">
+  <div class="wrap">
+    <div>
+      <div class="phead">
+        <img src="img/portfolio/cott.svg" alt="" width="56" height="56">
+        <div><span class="num">COTT · experiment</span><span class="kind">A graph algebra of binary partitions, in Lean 4</span></div>
+      </div>
+      <h1 id="title">Arithmetic from <em>one pair.</em></h1>
+      <p class="lead">Take two things, <code>a</code> and <code>b</code>, and no idea what they are. There are two ways to close them into one: <strong class="plus">+</strong> and <strong class="times">*</strong>. On its own the pair has no values. They appear when somebody says what it closes to.</p>
+      <p class="lead" style="margin-top:16px">This is a different way of looking at familiar arithmetic, not new arithmetic. What is fun is how few pieces it takes.</p>
+      <div class="links">
+        <a class="btn primary" href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/README.md">The Lean experiment</a>
+        <a class="btn" href="#proofs">Where the proofs are</a>
+      </div>
+    </div>
+
+    <figure class="frame">
+      <svg viewBox="0 0 520 330" role="img" aria-label="The pair a and b, joined through a plus node to 0 and through a times node to 1.">
+        <g fill="none" stroke-width="2.5">
+          <path d="M110 165C110 95 190 92 260 92S410 95 410 165" stroke="#3ee6a0"/>
+          <path d="M110 165C110 235 190 238 260 238S410 235 410 165" stroke="#8fa8ff"/>
+          <path d="M260 92V38" stroke="#3ee6a0"/><path d="M260 238V292" stroke="#8fa8ff"/>
+        </g>
+        <g text-anchor="middle" font-weight="800">
+          <circle cx="260" cy="92" r="17" fill="#3ee6a0"/><text x="260" y="99" font-size="21" fill="#06070a">+</text>
+          <circle cx="260" cy="238" r="17" fill="#8fa8ff"/><text x="260" y="248" font-size="25" fill="#06070a">*</text>
+          <g fill="#141821" stroke="#eef1f6" stroke-width="2"><circle cx="110" cy="165" r="24"/><circle cx="410" cy="165" r="24"/></g>
+          <g fill="#eef1f6" font-size="19"><text x="110" y="171">a</text><text x="410" y="171">b</text><text x="284" y="38">0</text><text x="284" y="304">1</text></g>
+        </g>
+        <g fill="#9aa3b5" font-size="14" text-anchor="middle"><text x="260" y="160">the sides cancel,</text><text x="260" y="180">both ways at once</text></g>
+      </svg>
+      <figcaption>The simplest thing to say about the pair: <code>a + b = 0</code> and <code>a * b = 1</code>. No two whole numbers do that. In the complex numbers exactly one pair does, <code>i</code> and <code>-i</code>, and nothing says which side is which.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="moves-title">
+  <div class="wrap">
+    <h2 id="moves-title">One relation, <em>three moves.</em></h2>
+    <p class="intro">The relation has no inputs or outputs. It connects four places: two sides and two closings. What it does depends on which places you already know. Start with only <code>0</code> and <code>1</code>:</p>
+    <div class="scroll">
+      <table class="t">
+        <thead><tr><th>Move</th><th>You know</th><th>You find</th><th>It takes you to</th></tr></thead>
+        <tbody>
+          <tr><td><b>Close</b></td><td>both sides</td><td>a closing</td><td class="to">the counting numbers</td></tr>
+          <tr><td><b>Complete</b> by <b class="plus">+</b></td><td>one side and the sum</td><td>the other side</td><td class="to">the negatives</td></tr>
+          <tr><td><b>Complete</b> by <b class="times">*</b></td><td>one side and the product</td><td>the other side</td><td class="to">the fractions</td></tr>
+          <tr><td><b>Open</b></td><td>both closings</td><td>the two sides</td><td class="to">everything arithmetic and square roots give, <code>i</code> included</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="after">Each move is added to the ones above it, and the last column is exact: those numbers and no others. (For the last row, the roots have to exist among the values one is working with.) Subtraction, division and square roots are not extra operations here. They are <code>+</code> and <code>*</code> asked from a different place.</p>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="branch-title">
+  <div class="wrap">
+    <h2 id="branch-title">To use a number twice, <em>branch.</em></h2>
+    <p class="intro">A <b class="branch">branch</b> joins three lines and says they carry the same value. With <code>+</code> and branch alone, every counting number is a graph: three is “branch into three, then add up”. Joining two such graphs end to end multiplies them.</p>
+    <figure class="frame">
+      <div class="scroll">
+      <svg viewBox="0 0 680 130" role="img" aria-label="The number three: x goes into a branch, three lines run from it into a plus node, and 3x comes out.">
+        <g fill="none" stroke="#c9d0dc" stroke-width="2.2">
+          <path d="M150 65H240M240 65H430M240 65C280 20 390 20 430 65M240 65C280 110 390 110 430 65M430 65H520"/>
+        </g>
+        <circle cx="240" cy="65" r="10" fill="#ffd166"/><circle cx="430" cy="65" r="16" fill="#3ee6a0"/>
+        <g text-anchor="middle" font-weight="800" font-size="18"><text x="430" y="71" font-size="20" fill="#06070a">+</text><text x="130" y="71" fill="#eef1f6">x</text><text x="546" y="71" fill="#eef1f6">3x</text></g>
+      </svg>
+      </div>
+      <figcaption>The number three.</figcaption>
+    </figure>
+    <figure class="frame">
+      <div class="scroll">
+      <svg viewBox="0 0 680 130" role="img" aria-label="The fraction two thirds: x branches into two lines that are added, and that sum is also the sum of three lines that branch from y.">
+        <g fill="none" stroke="#c9d0dc" stroke-width="2.2">
+          <path d="M70 65H130M130 65C160 28 230 28 260 65M130 65C160 102 230 102 260 65M260 65H400M400 65H550M400 65C430 20 520 20 550 65M400 65C430 110 520 110 550 65M550 65H610"/>
+        </g>
+        <g fill="#ffd166"><circle cx="130" cy="65" r="10"/><circle cx="550" cy="65" r="10"/></g>
+        <g fill="#3ee6a0"><circle cx="260" cy="65" r="16"/><circle cx="400" cy="65" r="16"/></g>
+        <g text-anchor="middle" font-weight="800" font-size="18"><g font-size="20" fill="#06070a"><text x="260" y="71">+</text><text x="400" y="71">+</text></g><g fill="#eef1f6"><text x="50" y="71">x</text><text x="630" y="71">y</text></g></g>
+        <text x="330" y="52" text-anchor="middle" font-size="13" fill="#9aa3b5">2x = 3y</text>
+      </svg>
+      </div>
+      <figcaption>Two thirds: two forward, then three backward. So <code>y</code> is <code>2/3</code> of <code>x</code>.</figcaption>
+    </figure>
+    <p class="after">A graph has no direction, so it can also be read backwards, and that is division. Even the forbidden fractions are good graphs. <code>1/0</code> says “this end is 0” and nothing about the other end. <code>0/0</code> says nothing at all. Neither breaks anything.</p>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="same-title">
+  <div class="wrap">
+    <h2 id="same-title">Same graph, <em>other operation.</em></h2>
+    <p class="intro">Take the graph of a number and replace every <code>+</code> with <code>*</code>, and the starting value <code>0</code> with <code>1</code>. Nothing else changes:</p>
+    <div class="scroll">
+      <table class="t">
+        <thead><tr><th>Graph</th><th class="plus">With +</th><th class="times">With *</th></tr></thead>
+        <tbody>
+          <tr><td><code>2</code></td><td>double</td><td>square</td></tr>
+          <tr><td><code>3</code></td><td>triple</td><td>cube</td></tr>
+          <tr><td><code>1/2</code></td><td>halve</td><td>square root</td></tr>
+          <tr><td><code>0</code></td><td>always <code>0</code></td><td>always <code>1</code></td></tr>
+          <tr><td><code>-1</code></td><td>opposite</td><td>reciprocal</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="after">So powers are not a third operation. They are what the counting numbers look like through <code>*</code>.</p>
+    <p class="after">Hold both sides equal with a branch and close them. Closing to <code>0</code> by <code>+</code> leaves only <code>0</code>. Closing to <code>1</code> by <code>*</code> leaves two answers, <code>1</code> and <code>-1</code>. That is where the two signs of a square root come from, and the graph does not choose between them.</p>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="log-title">
+  <div class="wrap">
+    <h2 id="log-title">The logarithm was <em>there all along.</em></h2>
+    <p class="intro">Now run one graph both ways, starting from a single <code>1</code>:</p>
+    <figure class="frame">
+      <div class="scroll">
+      <svg viewBox="0 0 760 210" role="img" aria-label="A single 1 branches. On the upper line, two rounds of plus give 2, and three rounds of times give 8. On the lower line, three rounds of plus give 3.">
+        <g fill="none" stroke="#c9d0dc" stroke-width="2.2"><path d="M56 105H110C140 105 130 55 170 55H690M110 105C140 105 130 155 170 155H690"/></g>
+        <circle cx="110" cy="105" r="10" fill="#ffd166"/>
+        <g fill="#0f1218" stroke-width="2"><rect x="190" y="35" width="140" height="40" rx="8" stroke="#3ee6a0"/><rect x="470" y="35" width="140" height="40" rx="8" stroke="#8fa8ff"/><rect x="470" y="135" width="140" height="40" rx="8" stroke="#3ee6a0"/></g>
+        <g text-anchor="middle" font-size="14" font-weight="700"><text x="260" y="60" fill="#3ee6a0">2 rounds of +</text><text x="540" y="60" fill="#8fa8ff">3 rounds of *</text><text x="540" y="160" fill="#3ee6a0">3 rounds of +</text></g>
+        <g fill="#0f1218"><rect x="386" y="40" width="28" height="30"/><rect x="386" y="140" width="28" height="30"/></g>
+        <g text-anchor="middle" font-weight="800" font-size="20" fill="#eef1f6"><text x="40" y="112">1</text><text x="400" y="62">2</text><text x="400" y="162">1</text><text x="710" y="62">8</text><text x="710" y="162">3</text></g>
+      </svg>
+      </div>
+      <figcaption>The two ends are <code>8</code> and <code>3</code>, and log₂(8) = 3.</figcaption>
+    </figure>
+    <p class="after">The logarithm is the link between two readings of the same graph. Its famous law, that multiplying on one side is adding on the other, is just what joining two graphs looks like from each side.</p>
+    <p class="after">This works for every fraction, so <code>√2</code> and <code>1/2</code> are a row too, once we choose the positive root. It has gaps: no row holds <code>3</code> in base two, because no fraction is log₂(3). The rows come as close as you like without landing on it.</p>
+    <p class="after">The base is a counting number, so each number on the trunk 1, 2, 3, … starts a branch of its own powers. Some coincide: <code>4</code> and <code>8</code> are already on the branch of <code>2</code>. Every number from <code>2</code> up is a whole power of exactly one first base, and different first bases never meet. Every prime is a first base, but so is <code>6</code>.</p>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="limits-title">
+  <div class="wrap">
+    <h2 id="limits-title">What is put in, and <em>what it is not.</em></h2>
+    <div class="halves">
+      <div>
+        <h3>Put in by hand</h3>
+        <ul class="ledger">
+          <li><b>The link between + and *.</b> Cut a rectangle in two, and the two areas add up to the whole: <code>a * (b + c) = a * b + a * c</code>. With that rule, and 1 changing nothing, multiplying by a number agrees with branching and adding. Without it, the <code>*</code> node can be an impostor: <code>a + b - 1</code> ignores order and grouping, and 1 changes nothing, but it says two times zero is 1. So the rule is assumed.</li>
+          <li><b>The values.</b> Most of the graphs act on ordinary numbers that are already there. The counting numbers and fractions are also built from bare graphs, separately. The real numbers are not.</li>
+          <li><b>The positive root.</b> The graph allows both, and we pick.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>What it is not</h3>
+        <ul class="ledger">
+          <li><b>New arithmetic.</b> Everything it arrives at is already known.</li>
+          <li><b>Physics.</b> Nothing in it predicts anything. Small recipes of this kind do give quaternions and the algebra of a fermion, but of all 32 recipes of that size, 8 are quaternions, 15 are two by two matrices and 9 are degenerate. Small recipes reach interesting things because they reach most small things.</li>
+          <li><b>Alone.</b> Graphs of <code>+</code> and branch are the subject of <i>graphical linear algebra</i>, and a similar pair of nodes is the basis of the <i>ZX-calculus</i> for quantum circuits.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="proofs" aria-labelledby="proofs-title">
+  <div class="wrap">
+    <h2 id="proofs-title">Where the <em>proofs are.</em></h2>
+    <p class="intro">The main results are checked in Lean 4, in cott-lean's <code>Distinctions</code> library. Its <a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/README.md">README</a> describes the whole experiment, and what is still open.</p>
+    <div class="scroll">
+      <table class="t">
+        <thead><tr><th>Claim</th><th>File</th><th>Theorems</th></tr></thead>
+        <tbody>
+          <tr><td>No whole numbers cancel both ways</td><td><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Models.lean">Models.lean</a></td><td class="names"><code>int_no_valuePair</code></td></tr>
+          <tr><td>Opening settles the pair but not the sides, and <code>i</code> is one opening away</td><td><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Core.lean">Core.lean</a></td><td class="names"><code>opening_settled</code> <code>reach_I</code></td></tr>
+          <tr><td>What each move reaches</td><td><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Core.lean">Core.lean</a></td><td class="names"><code>reach_close</code> <code>reach_complete_split</code> <code>reach_settled</code> <code>reach_all</code></td></tr>
+          <tr><td>Numbers and fractions as graphs</td><td><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Wires.lean">Wires.lean</a></td><td class="names"><code>count_allows</code> <code>count_seq</code> <code>ratio_eq</code> <code>one_over_zero</code> <code>zero_over_zero</code></td></tr>
+          <tr><td>The link, and the impostor</td><td><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Wires.lean">Wires.lean</a></td><td class="names"><code>linked_iff</code> <code>fed_eq_count</code> <code>unlinked</code></td></tr>
+          <tr><td>Powers from the same graph</td><td><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Logs.lean">Logs.lean</a></td><td class="names"><code>rounds_plus</code> <code>rounds_times</code></td></tr>
+          <tr><td>Both sides equal</td><td><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Logs.lean">Logs.lean</a></td><td class="names"><code>equal_sides_plus</code> <code>equal_sides_times</code></td></tr>
+          <tr><td>The logarithm, its law and its gaps</td><td><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Logs.lean">Logs.lean</a></td><td class="names"><code>logRow_iff_logb</code> <code>logRow_complete</code> <code>logRow_mul</code> <code>three_no_row</code> <code>logRow_dense</code></td></tr>
+          <tr><td>Bases from one unit, and first bases</td><td><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Trunk.lean">Trunk.lean</a></td><td class="names"><code>grown_iff_logRow</code> <code>same_branch_iff</code> <code>first_unique</code> <code>first_apart</code> <code>six_first</code></td></tr>
+          <tr><td>Counting numbers and fractions from bare graphs</td><td><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Naturals.lean">Naturals.lean</a>, <a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Rationals.lean">Rationals.lean</a></td><td class="names"><code>Count.ind</code> <code>rat_bijective</code></td></tr>
+          <tr><td>The list of recipes</td><td><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Couplings.lean">Couplings.lean</a></td><td class="names"><code>fours_count</code> <code>quaternion_anticommute</code> <code>fermion_iff</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="after">The names in the list of recipes use the standard classification of such algebras, which is not proved here.</p>
+  </div>
+</section>
+
+<nav class="next" aria-label="Back">
+  <div class="wrap">
+    <a class="to" href="cott.html" style="--to:var(--cott)"><img src="img/portfolio/cott.svg" alt=""><span><small>Back to · 02</small><b>COTT</b></span></a>
+  </div>
+</nav>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Designed by James · written with <a href="https://claude.com/claude-code">Claude Code</a> · code Apache-2.0, docs CC BY 4.0</span>
+    <nav aria-label="More">
+      <a href="./">All projects</a>
+      <a href="method.html">How it's made</a>
+      <a href="https://github.com/sibarum">GitHub</a>
+      <a href="https://x.com/DoozerDiffuser" rel="me">@DoozerDiffuser on X</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="analytics.js" defer></script>
+</body>
+</html>
