@@ -283,7 +283,7 @@
   pre.code.lean { background: #050806; color: #cfe9dc; }
   pre.code.lean .k { color: #3ee6a0; } pre.code.lean .f { color: #ffffff; font-weight: 700; } pre.code.lean .c { color: #4d7262; }
   .proofs .grid { display: grid; gap: 14px; }
-  @media (min-width: 720px) { .proofs .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 720px) { .proofs .grid { grid-template-columns: repeat(2, 1fr); } .proofs .card:last-child { grid-column: 1 / -1; } }
   @media (min-width: 1100px) { .proofs .grid { grid-template-columns: repeat(3, 1fr); } }
   .proofs .card { display: flex; flex-direction: column; background: rgba(15,18,24,0.88); }
   .proofs .card p { flex: 1; }
@@ -885,6 +885,13 @@ ui.<span class="f">drain</span>();                                      <span cl
         <h3><a href="https://github.com/sibarum/cott-lean/blob/develop/AlgebraicPhysics/docs/tessarines.md">From tessarines to an exact overlap index</a></h3>
         <p>Fifteen stages, all in integers. A tessarine is a 2-spinor, then come Weyl spinors, the Clifford relation, Lorentz covariance and lattice gauge fields. At the end, the overlap index in 2D and 4D gauge fields is computed exactly. On the charge side, the <code>3(B − L)</code> label behind quark charges in thirds is derived from anomaly cancellation and mass instead of being read from a table.</p>
         <span class="meta-line">4D index from 144-dimensional certificates · <a href="https://github.com/sibarum/cott-lean/blob/develop/AlgebraicPhysics/docs/charges.md">where 3(B − L) comes from</a></span>
+      </article>
+      <article class="card reveal" style="--c:var(--vex-2)">
+        <span class="tag">Experiment · AlgebraicPhysics</span>
+        <span class="count">2<small>the index of an SU(2) field</small></span>
+        <h3><a href="https://github.com/sibarum/cott-lean/blob/develop/AlgebraicPhysics/NonAbelian4D.lean">An exact index for a non-abelian field</a></h3>
+        <p>The index of a lattice Dirac operator is a whole number, so a small change of the field can't move it until an eigenvalue reaches zero. Lean checks how far away zero is, 144 columns of a rounded inverse for each abelian field, and carries the index to every field nearby. One of them is an SU(2) field that no gauge transformation turns back into an abelian one.</p>
+        <span class="meta-line">on a 2 × 3 × 2 × 3 torus · <a href="https://github.com/sibarum/cott-lean/blob/develop/AlgebraicPhysics/Gap.lean">how a rounded inverse proves a gap</a></span>
       </article>
       <article class="card reveal" style="--c:var(--supir)">
         <span class="tag">Experiment · CliffordMachine</span>
