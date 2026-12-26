@@ -487,6 +487,7 @@
           <li><b>Trusted kernel, untrusted search.</b> Large computations are found outside Lean by lattice-exact and checked inside it, so only the kernel's check has to be right.</li>
           <li><b>Classical where it is classical.</b> The pages say which parts are textbook (ℤ[i], wheels, Möbius maps, the physics) and which are new: one unreduced carrier for all of them.</li>
           <li><b>It began as a calculator.</b> cott-engine divides by zero and gives <code>0/0</code> a value. It implements the specification and cites each declaration by name, and a stale citation fails its build. VexelRay's Calculator is a window onto it.</li>
+          <li><b>A newer one starts with less.</b> cott-ledger has no rules for complex numbers, quaternions or derivatives. You type the relation that defines them, such as <code>i^2 = -1</code>, and it works out the rest exactly. It is an experiment: tested, not proved.</li>
         </ul>
         <ul class="meta" aria-label="Facts">
           <li>Lean 4 · Java</li><li>3,400+ theorems</li><li>143 commits</li><li>Apache-2.0 · CC BY 4.0</li>
@@ -495,6 +496,7 @@
           <a class="btn primary" href="cott.html">Everything about COTT</a>
           <a class="btn" href="https://github.com/sibarum/cott-lean">cott-lean, the proofs</a>
           <a class="btn" href="https://github.com/sibarum/cott-engine">cott-engine, the calculator</a>
+          <a class="btn" href="https://github.com/sibarum/cott-ledger">cott-ledger, the experiment</a>
           <a class="btn" href="#proofs">The results</a>
         </div>
       </div>
@@ -544,6 +546,26 @@
           </div>
         </div>
         <p class="caption">How cott-lean's libraries fit, with theorem counts from 2026-12-17. Below the map, the six readings of one pair, each with an arithmetic of its own.</p>
+        <div class="frame">
+          <div class="bar"><i></i><i></i><i></i><span>cott-ledger · ./calc</span></div>
+<pre class="code" style="font-size:0.78rem"><span class="c"># complex numbers</span>
+<span class="t">&gt;</span> i^2 = -1
+<span class="t">&gt;</span> 1/(3 + 4i)
+<span class="s">3/25 - 4/25 i</span>
+
+<span class="c"># quaternions</span>
+<span class="t">&gt;</span> i^2 = -1, j^2 = -1, i j = k, j i = -k
+<span class="s">no ordinary value fits i, j, k, so the order of * may matter there</span>
+<span class="t">&gt;</span> j k
+<span class="s">i</span>
+
+<span class="c"># derivatives: the slope of x^5 stands in front of e</span>
+<span class="t">&gt;</span> e^2 = 0, e != 0
+<span class="s">no ordinary value fits e, so the order of * may matter there</span>
+<span class="t">&gt;</span> (x + e)^5
+<span class="s">x^5 + 5 x^4 e</span></pre>
+        </div>
+        <p class="caption">Three sessions with cott-ledger, each starting from nothing. A line with <code>=</code> tells it something; a line without one asks.</p>
       </div>
     </div>
   </div>
