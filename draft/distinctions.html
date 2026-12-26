@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>DRAFT · A paradox is an undrawn distinction · sibarum</title>
+<link rel="icon" href="../img/portfolio/cott.svg">
+<link rel="stylesheet" href="../project.css">
+<style>
+  :root { --bad: #ff6b6b; --new: #ffd166; }
+  .band .wrap { max-width: 1000px; }
+  .band h2 { max-width: none; text-wrap: balance; }
+  h1 { font-size: clamp(2.5rem, 5.4vw, 4.4rem); text-wrap: balance; }
+  .lead + .lead { margin-top: 16px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 14px 0; }
+  .tabs button { font: 700 0.86rem var(--mono); color: var(--muted); background: transparent; border: 1px solid var(--line-2); border-radius: 8px; padding: 9px 12px; cursor: pointer; min-height: 40px; }
+  .tabs button[aria-pressed=true] { color: var(--text); border-color: var(--c); background: var(--panel-2); }
+  #stage { display: block; width: 100%; height: auto; }
+  #stage text { font-family: var(--mono); }
+  #stage .fresh { animation: in 0.45s ease-out both; }
+  @keyframes in { from { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { #stage .fresh { animation: none; } }
+  .controls { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; padding: 0 16px 14px; }
+  .controls label { display: flex; align-items: center; gap: 10px; flex: 1 1 200px; font: 600 0.84rem var(--mono); color: var(--muted); }
+  .controls input { flex: 1; min-width: 90px; height: 32px; accent-color: var(--c); }
+  .controls .btn { cursor: pointer; font-family: inherit; }
+  .say { margin: 0; padding: 14px 16px; border-top: 1px solid var(--line); color: #c9d0dc; font-size: 0.95rem; min-height: 5.2em; }
+  .say code { color: var(--text); }
+  .shot img { width: 100%; }
+</style>
+</head>
+<body class="p-cott">
+<main>
+<section class="hero" aria-labelledby="title">
+  <div class="wrap">
+    <div>
+      <div class="phead">
+        <img src="../img/portfolio/cott.svg" alt="" width="56" height="56">
+        <div><span class="num">COTT · Distinctions</span><span class="kind">A graph algebra of pairs, in Lean 4, with an app to explore it</span></div>
+      </div>
+      <h1 id="title">A paradox is an <em>undrawn distinction.</em></h1>
+      <p class="lead">When a graph contradicts itself, two values have met at one place. <strong>Take them for two places</strong> and draw the pair between them. Every contradiction closes, and no value you started with changes.</p>
+      <p class="lead">It is a theorem, for any graph and any values. It asks for no law of arithmetic, only that a pair can always be completed.</p>
+      <ul class="meta" aria-label="Facts"><li>Lean 4 · Mathlib</li><li>500+ theorems</li><li>standard axioms only</li></ul>
+      <div class="links">
+        <a class="btn primary" href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Undrawn.lean">Read the proof</a>
+        <a class="btn" href="#app">See the app</a>
+      </div>
+    </div>
+
+    <figure class="frame">
+      <div class="bar"><i></i><i></i><i></i><span>draw what is missing</span></div>
+      <div class="tabs" role="group" aria-label="Choose a contradiction">
+        <button data-s="sum">2 + 2 = 5</button><button data-s="loop">x + 1 = x</button><button data-s="dipole">2 + 2 = 5 = 3 + 3</button>
+      </div>
+      <svg id="stage" viewBox="0 0 560 300" role="img" aria-labelledby="say"></svg>
+      <div class="controls">
+        <label><span id="knob"></span><input id="v" type="range" min="-9" max="9" step="1"></label>
+        <button class="btn primary" id="draw" type="button"></button>
+      </div>
+      <p class="say" id="say" aria-live="polite"></p>
+    </figure>
+  </div>
+</section>
+
+<section class="band alt" id="app" aria-labelledby="app-title">
+  <div class="wrap">
+    <span class="eyebrow">Distinction Graphs · the app</span>
+    <h2 id="app-title">Give it what you know. <em>It says the rest.</em></h2>
+    <p class="intro">A pair closes by + and by ×, and has no inputs or outputs. Put values wherever you have them and the others follow, exactly, each with the steps that reached it. Here a sum of 1 and a product of −1 open into the golden ratio and its partner, and which side is which stays yours to exchange.</p>
+    <figure class="frame shot">
+      <img src="app-golden.png" width="1360" height="860" alt="The Distinction Graphs window. A sum of 1 and a product of -1 are given; the two sides are computed as (1 + √5)/2 and (1 − √5)/2, marked either way, and adding 1 to the first gives (3 + √5)/2. A panel lists how each value was reached.">
+      <figcaption>A desktop app on the VexelRay stack, in development. Source on GitHub, no release yet.</figcaption>
+    </figure>
+  </div>
+</section>
+</main>
+
+<script>
+// Each scene's numbers are Undrawn.lean's: missing = door - got (missing_eq). Integers only, so nothing is rounded.
+const $ = i => document.getElementById(i), n = v => String(v).replace('-', '−');
+const C = { plus: '#3ee6a0', bad: '#ff6b6b', fresh: '#ffd166', line: '#5e6778' };
+let scene = 'sum', drawn = false;
+const card = (x, y, name, v, o = {}) => `<g class="${o.fresh ? 'fresh' : ''}"><rect x="${x - 42}" y="${y - 27}" width="84" height="54" rx="9" fill="#141821" stroke="${o.c || '#2a3140'}" stroke-width="2"/><text x="${x}" y="${y - 9}" text-anchor="middle" font-size="11" fill="#9aa3b5">${name}</text><text x="${x}" y="${y + 16}" text-anchor="middle" font-size="21" font-weight="800" fill="${o.t || '#eef1f6'}">${n(v)}</text></g>`;
+const wire = (d, c = C.line, fresh) => `<path class="${fresh ? 'fresh' : ''}" d="${d}" fill="none" stroke="${c}" stroke-width="2.5"/>`;
+const plus = (x, y, c = C.plus, fresh) => `<g class="${fresh ? 'fresh' : ''}"><circle cx="${x}" cy="${y}" r="14" fill="${c}"/><text x="${x}" y="${y + 6}" text-anchor="middle" font-size="18" font-weight="800" fill="#06070a">+</text></g>`;
+const got = { c: C.plus, fresh: 1 }, miss = { c: C.fresh, t: C.fresh, fresh: 1 };
+const scenes = {
+  sum: { knob: 'the place says', start: 5,
+    svg(d) { const m = d - 4, bad = m && !drawn, c = bad ? C.bad : C.plus;
+      return drawn
+        ? wire('M100 70L190 110L100 150') + wire('M190 110H290', C.plus) + wire('M290 110L390 150L290 230', C.line, 1) + wire('M390 150H490', C.plus, 1)
+          + card(70, 70, 'side', 2) + card(70, 150, 'side', 2) + plus(190, 110) + card(290, 110, 'closes to', 4, got) + card(290, 230, 'missing', m, miss) + plus(390, 150, C.plus, 1) + card(490, 150, 'place', d)
+        : wire('M100 70L190 110L100 150') + wire('M190 110L490 150', c)
+          + card(70, 70, 'side', 2) + card(70, 150, 'side', 2) + plus(190, 110, c) + card(490, 150, 'place', d, { c }); },
+    say: d => d === 4 ? 'Here nothing is wrong, so what is missing is <code>0</code>. That is the only time it is (<code>missing_iff</code>).'
+      : drawn ? `<code>2 + 2</code> still closes to <code>4</code>, and <code>{4, ${n(d - 4)}}</code> closes to <code>${n(d)}</code>. Both closings hold, and no value changed (<code>undrawn</code>).`
+      : `The sides close to <code>4</code> and the place says <code>${n(d)}</code>: two values at one place.` },
+  loop: { knob: 'x is', start: 3,
+    svg(x) { const c = drawn ? C.line : C.bad;
+      return drawn
+        ? wire('M100 90L200 130L100 200') + wire('M200 130H310', C.plus) + wire('M310 130L420 150L310 240', C.line, 1) + wire('M420 150V30H70V90', C.plus, 1)
+          + card(70, 90, 'x', x) + card(70, 200, 'step', 1) + plus(200, 130) + card(310, 130, 'closes to', x + 1, got) + card(310, 240, 'missing', -1, miss) + plus(420, 150, C.plus, 1)
+        : wire('M100 90L200 130L100 200') + wire('M200 130H420V30H70V90', c)
+          + card(70, 90, 'x', x, { c }) + card(70, 200, 'step', 1) + plus(200, 130, c); },
+    say: x => drawn ? `Slide <code>x</code>. What is missing is <code>−1</code> whatever <code>x</code> is, and now <code>x</code> can be anything (<code>drift</code>).`
+      : `One more than <code>${n(x)}</code> is <code>${n(x + 1)}</code>, and the loop says it is <code>${n(x)}</code> again. No value of <code>x</code> makes this hold.` },
+  dipole: { knob: 'the middle says', start: 5,
+    svg(d) { const a = d - 4, b = d - 6, col = m => m && !drawn ? C.bad : C.plus;
+      const sides = wire('M50 60L110 105L50 150') + wire('M510 60L450 105L510 150') + card(50, 60, 'side', 2) + card(50, 150, 'side', 2) + card(510, 60, 'side', 3) + card(510, 150, 'side', 3);
+      return drawn
+        ? wire('M110 105H180', C.plus) + wire('M450 105H380', C.plus) + wire('M180 105V170M180 245V170M380 105V170M380 245V170', C.line, 1) + wire('M180 170H380', C.plus, 1) + sides + plus(110, 105) + plus(450, 105)
+          + card(180, 105, 'closes to', 4, got) + card(380, 105, 'closes to', 6, got) + card(180, 245, 'missing', a, miss) + card(380, 245, 'missing', b, miss) + plus(180, 170, C.plus, 1) + plus(380, 170, C.plus, 1) + card(280, 170, 'place', d)
+        : wire('M110 105L280 170', col(a)) + wire('M450 105L280 170', col(b)) + sides + plus(110, 105, col(a)) + plus(450, 105, col(b)) + card(280, 170, 'place', d, { c: C.bad }); },
+    say: d => drawn ? `One side is missing <code>${n(d - 4)}</code>, the other <code>${n(d - 6)}</code>. Slide the middle: both move, and the gap between them is always <code>2</code> (<code>dipole</code>).`
+      : `The twos close to <code>4</code>, the threes to <code>6</code>, and one place says <code>${n(d)}</code>. No middle suits both.` },
+};
+function show() {
+  const s = scenes[scene], v = +$('v').value;
+  $('stage').innerHTML = s.svg(v); $('say').innerHTML = s.say(v); $('knob').textContent = `${s.knob} ${n(v)}`;
+  $('draw').textContent = drawn ? 'Take it away' : 'Draw what is missing';
+  document.querySelectorAll('[data-s]').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === scene));
+}
+const pick = k => { scene = k; drawn = false; $('v').value = scenes[k].start; show(); };
+document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => pick(b.dataset.s));
+$('v').oninput = () => { show(); $('stage').querySelectorAll('.fresh').forEach(e => e.classList.remove('fresh')); };
+$('draw').onclick = () => { drawn = !drawn; show(); };
+pick('sum');
+</script>
+</body>
+</html>
