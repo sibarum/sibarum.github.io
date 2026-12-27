@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/portfolio/cott.svg">
 <link rel="stylesheet" href="project.css">
-<!-- Its facts and its list of documents come from cott-lean's and cott-engine's READMEs, on develop, and only from what is pushed: a link here must open on GitHub. Theorem counts are the home page's, counted 2026-12-17 (see README.md). The Lean in the hero is copied from cott-lean with the proofs left out. FlatGravity and OrientationAlgebras were not yet pushed when this was written: give each a card under #results when it is. Check them there when they change. -->
+<!-- Its facts and its list of documents come from cott-lean's, cott-engine's and cott-ledger's READMEs, on develop, and only from what is pushed: a link here must open on GitHub. Theorem counts are the home page's, counted 2026-12-17 (see README.md). The Lean in the hero is copied from cott-lean with the proofs left out. FlatGravity and OrientationAlgebras were not yet pushed when this was written: give each a card under #results when it is. The cott-ledger sessions under #ledger are real output of its ./calc: run them again when it changes. Check them there when they change. -->
 <style>
   .p-cott .frame pre.code { font-size: 0.78rem; line-height: 1.55; }
   .split { display: grid; gap: 14px; }
@@ -28,6 +28,7 @@
   .split h3.new { color: var(--c); }
   .origin .frame { align-self: start; }
   .origin .card p + p { margin-top: 12px; }
+  #ledger > .card { align-self: start; }
   .feature-grid { display: grid; gap: 40px; align-items: start; }
   @media (min-width: 980px) { .feature-grid { grid-template-columns: 1fr 1fr; } .feature-grid > .frame { position: sticky; top: 84px; margin-top: 46px; } }
   .feature .intro { margin-bottom: 18px; }
@@ -116,7 +117,7 @@
       <li><a href="#results"><span class="k">03</span><b>Results</b><span class="d">Gauge fields, qubits, Bell</span></a></li>
       <li><a href="#method"><span class="k">04</span><b>Method</b><span class="d">How the claims are kept honest</span></a></li>
       <li><a href="#topics"><span class="k">05</span><b>The specification</b><span class="d">CottLean, by topic</span></a></li>
-      <li><a href="#origin"><span class="k">06</span><b>Where it started</b><span class="d">A calculator, and its repositories</span></a></li>
+      <li><a href="#origin"><span class="k">06</span><b>Where it started</b><span class="d">Two calculators, and the repositories</span></a></li>
     </ol>
   </div>
 </nav>
@@ -412,7 +413,44 @@
       </article>
     </div>
 
-    <div class="grid three" style="margin-top:48px">
+    <div class="grid" id="ledger" style="margin-top:48px">
+      <article class="card">
+        <span class="tag">cott-ledger · an experiment</span>
+        <h3><a href="https://github.com/sibarum/cott-ledger#readme">A newer calculator that starts with less</a></h3>
+        <p>cott-ledger knows whole numbers, the ordinary laws of algebra, and how to work out what follows from what you tell it. It has no multiplication table for complex numbers or quaternions, and no rule for derivatives or integrals. You type the few relations that define them, and the rest follows.</p>
+        <p>It uses a law only where nothing shows that the law fails. When no ordinary number fits what you typed, it says so and gives up as little as it can.</p>
+        <p>Underneath is a ledger that keeps every expression as it was written, made to test some of cott-lean's <a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/docs/hypotheses.md">hypotheses</a>. Unlike cott-lean's results, its method is <strong>tested, not proved</strong>.</p>
+        <span class="path">cott-ledger/README.md</span>
+      </article>
+      <figure class="frame">
+        <div class="bar"><i></i><i></i><i></i><span>cott-ledger · ./calc</span></div>
+<pre class="code"><span class="c"># two numbers, and no square root mentioned</span>
+<span class="t">&gt;</span> i + n = 0
+<span class="t">&gt;</span> i n = 1
+<span class="t">&gt;</span> i^2
+<span class="s">-1</span>
+
+<span class="c"># a small Clifford algebra</span>
+<span class="t">&gt;</span> a^2 = 1, b^2 = 1, a b = -b a
+<span class="s">no ordinary value fits a, b, so the order of * may matter there</span>
+<span class="t">&gt;</span> (3a + 4b)^2
+<span class="s">25</span>
+<span class="t">&gt;</span> (a b)^2
+<span class="s">-1</span>
+
+<span class="c"># pi, as four times an area</span>
+<span class="t">&gt;</span> $Pi()
+<span class="t">&gt;</span> pi
+<span class="s">pi  ~  3.14159265358...</span>
+<span class="t">&gt;</span> pi &lt;? 22/7
+<span class="s">yes</span>
+<span class="t">&gt;</span> pi = 3
+<span class="s">Rejected! Reason: pi is not 3</span></pre>
+        <figcaption>Three sessions, each starting from nothing. A line with <code>=</code> tells it something; a line without one asks. <code>$Pi()</code> is shorthand for lines you could type yourself.</figcaption>
+      </figure>
+    </div>
+
+    <div class="grid four" style="margin-top:48px">
       <article class="card repo">
         <span class="glyph"><img src="img/portfolio/cott.svg" alt=""></span>
         <span class="tag">The proofs</span>
@@ -426,6 +464,13 @@
         <h3><a href="https://github.com/sibarum/cott-engine">cott-engine</a></h3>
         <p>Implements traction and cites cott-lean by name; a citation to a missing declaration fails the build.</p>
         <span class="role">Java · being rebuilt for 0.2.0</span>
+      </article>
+      <article class="card repo">
+        <span class="glyph">?</span>
+        <span class="tag">The experiment</span>
+        <h3><a href="https://github.com/sibarum/cott-ledger">cott-ledger</a></h3>
+        <p>Works out number systems from the relations you type, on a ledger that keeps expressions as written.</p>
+        <span class="role">Java · tested, not proved</span>
       </article>
       <article class="card repo">
         <span class="glyph">ζ</span>
