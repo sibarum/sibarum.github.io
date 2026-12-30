@@ -31,8 +31,8 @@
 </div>
 <div class="rows">
 <div class="pick" role="group" aria-label="Show results checked by" style="margin-top:40px">
-  <button type="button" data-by="all" aria-pressed="true">All 64</button>
-  <button type="button" data-by="lean" aria-pressed="false">Proved in Lean 39</button>
+  <button type="button" data-by="all" aria-pressed="true">All 66</button>
+  <button type="button" data-by="lean" aria-pressed="false">Proved in Lean 41</button>
   <button type="button" data-by="ledger" aria-pressed="false">Worked out in cott-ledger 8</button>
   <button type="button" data-by="computer" aria-pressed="false">Run as a program 17</button>
 </div>
@@ -158,6 +158,16 @@
   <h3>With i in the ports, loops share a port when their chords cross, and loops made from 0 and 1 do</h3>
   <p><b>Assumes</b>loops at one port keep the same opposite, an opposite is a table used with a complex conjugate that returns every value when done twice, no value is its own opposite, and numbers made by one loop can be used in another</p>
   <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/OnePort.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>Failed: turns about two axes at one port as the reason for i. No value fits two different loops that keep the same opposite</h3>
+  <p><b>Assumes</b>some value at a port fits every loop there, all links agree on opposites, and an opposite is a table used with a complex conjugate that returns every value when done twice, with no value its own opposite</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/OneGraph.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>With real numbers, every loop is closed or acts like a mirror, so any other open loop needs i</h3>
+  <p><b>Assumes</b>some value at a port fits every loop there, all links agree on opposites, ports hold real numbers, and an opposite is a step that done twice is -1</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/OneGraph.lean">Lean</a></p>
 </li>
 <li data-by="lean">
   <h3>Loops of + and × flip signs and set angles</h3>
