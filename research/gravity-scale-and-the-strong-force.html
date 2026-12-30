@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravity, scale and the strong force from pairs and turns</title>
+<meta name="description" content="Keep adding the same pair of whole numbers and the result is the path of a comet. A sketch of gravity, of zooming out, and of a force that does not fade.">
+<meta property="og:title" content="Gravity, scale and the strong force from pairs and turns">
+<meta property="og:description" content="Keep adding the same pair of whole numbers and the result is the path of a comet. A sketch of gravity, of zooming out, and of a force that does not fade.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sibarum.github.io/research/gravity-scale-and-the-strong-force.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="research.css">
+<script>document.documentElement.className = "js";</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar">
+  <a class="home" href="./">The nameless theory</a>
+  <a href="two-constraints-and-a-loop.html">Quantum</a>
+  <a href="gravity-scale-and-the-strong-force.html" aria-current="page">Gravity and scale</a>
+  <a href="results.html">Results</a>
+  <a href="https://github.com/sibarum/cott-lean">Lean source</a>
+</header>
+
+<main id="main">
+<div class="title">
+  <h1>Gravity, scale and the strong force from pairs and turns</h1>
+  <p>What pairs of whole numbers and turns on links can build</p>
+  <p class="meta">30 December 2026 · about 15 minutes</p>
+</div>
+<div class="read">
+<nav class="toc" aria-label="Contents">
+<button type="button" aria-expanded="false">Contents</button>
+<ol>
+<li><a href="#what-this-builds-on">What this builds on</a></li>
+<li><a href="#gravity-from-one-count">Gravity from one count</a><ol>
+<li><a href="#a-comet-from-repeated-steps">A comet from repeated steps</a></li>
+<li><a href="#the-count">The count</a></li>
+<li><a href="#the-direction-that-drops-out">The direction that drops out</a></li>
+<li><a href="#what-the-computer-checked">What the computer checked</a></li>
+<li><a href="#atoms-with-their-own-orientations">Atoms with their own orientations</a></li>
+<li><a href="#two-atoms-on-one-link">Two atoms on one link</a></li>
+<li><a href="#three-atoms-make-a-loop">Three atoms make a loop</a></li>
+<li><a href="#what-is-still-missing">What is still missing</a></li>
+</ol></li>
+<li><a href="#the-same-primitives-at-any-scale">The same primitives at any scale</a></li>
+<li><a href="#the-strong-force-from-turns-on-links">The strong force from turns on links</a></li>
+<li><a href="#open-ideas">Open ideas</a><ol>
+<li><a href="#expansion">Expansion</a></li>
+<li><a href="#defects">Defects</a></li>
+</ol></li>
+<li><a href="#what-each-result-rests-on">What each result rests on</a></li>
+</ol>
+</nav>
+<article class="body">
+<p>Keep adding the same pair of whole numbers, and the result is the path of a comet. No pull is put in. The curve appears because one direction of space is out of view. This note follows that idea to a sketch of gravity, then asks what survives when a system is seen from farther away, and ends with a force that does not fade with distance.</p>
+<p>Most of the mathematics is known, and several results only check that the setting works. Each section says which.</p>
+<h2 id="what-this-builds-on"><a href="#what-this-builds-on">What this builds on</a></h2>
+<p>Three ideas come from <a href="two-constraints-and-a-loop.html">Two constraints and a loop</a>, the primer for this note. Nothing in the primer depends on what follows.</p>
+<ol>
+<li><strong>Things are held as pairs.</strong> T(p, q) is a pair with ratio p/q, kept unreduced. Here p and q are whole numbers that may include i, so each pair is four integers.</li>
+<li><strong>One turn never shows.</strong> Turning p and q together changes the pair and leaves its ratio alone. In the primer this is the overall phase of a quantum state, which is not a fact. Here it is a direction of space that is out of view.</li>
+<li><strong>Names are not facts.</strong> What a node is called cannot matter, so for turns on links, only loops count.</li>
+</ol>
+<p>Squaring a pair gives a place and its distance t from the source, again in whole numbers (q* is q with i replaced by -i):</p>
+<p class="eq">t = |p|<sup>2</sup> + |q|<sup>2</sup>, z = |p|<sup>2</sup> - |q|<sup>2</sup>, x + i y = 2 p q*</p>
+<p>These always satisfy t<sup>2</sup> = x<sup>2</sup> + y<sup>2</sup> + z<sup>2</sup>, which is what makes t the distance. For example, T(1 + i, 1) lands at (2, 2, 1), at distance 3.</p>
+<h2 id="gravity-from-one-count"><a href="#gravity-from-one-count">Gravity from one count</a></h2>
+<p>Gravity may be what a straight path looks like when one direction of space is out of view. Matter emits a field by counting outward in whole numbers. The count lives on a grid with four directions, and only three of them show. The mathematics is known, and the counting has been checked by computer. The physics has not been tested.</p>
+<h3 id="a-comet-from-repeated-steps"><a href="#a-comet-from-repeated-steps">A comet from repeated steps</a></h3>
+<p>Adding the same neighbor over and over is a straight line in the grid. In three dimensions it is a parabola with the source at its focus, the path of a comet that just escapes. No pull is put in. Start at T(0, 1) and keep adding T(1, 0):</p>
+<div class="sheet"><table>
+<tr><th>Pair</th><th>Place</th><th>Distance</th><th>Total with the next</th><th>Free</th><th>Area swept, doubled</th></tr>
+<tr><td>T(0, 1)</td><td>(0, 0, -1)</td><td>1</td><td>3</td><td>2</td><td>2</td></tr>
+<tr><td>T(1, 1)</td><td>(2, 0, 0)</td><td>2</td><td>7</td><td>2</td><td>6</td></tr>
+<tr><td>T(2, 1)</td><td>(4, 0, 3)</td><td>5</td><td>15</td><td>2</td><td>14</td></tr>
+<tr><td>T(3, 1)</td><td>(6, 0, 8)</td><td>10</td><td>27</td><td>2</td><td>26</td></tr>
+</table></div>
+<p>The timing comes from <strong>free actions</strong>, a working name. Whatever a probe does not spend on distance is free, to look, turn or stop. A photon has none, so only something else can stop it. For two neighbors, add the distances to get a total, and add the places. Then free<sup>2</sup> = total<sup>2</sup> - (length of the summed place)<sup>2</sup>. For any two neighbors in the count below, this gives exactly 2 free.</p>
+<p>Suppose a step takes its total in ticks. The doubled area is always the total less 1, so the comet sweeps nearly equal areas in equal times. That is Kepler’s law, and it makes the comet slow down farther out. Time is then an order of steps, counted by what is left free, and not a direction.</p>
+<p>The parabola follows from a known map from four dimensions to three (Kustaanheimo–Stiefel), which needs time scaled by distance. What the count adds is a possible reason for that scaling. A filter that turns the light, as in the primer, may be the same kind of free action, but that link is only an idea so far.</p>
+<h3 id="the-count"><a href="#the-count">The count</a></h3>
+<p>Each step is a mediant, which adds two pairs entry by entry.</p>
+<ol>
+<li>Start with two neighbors, T(1, 0) and T(0, 1). They are opposite poles of a sphere.</li>
+<li>Combine two neighbors four ways: add the first to 1, i, -1 or -i times the second. These are the factors that no ratio can show.</li>
+<li>Each new pair is a neighbor of both its parents.</li>
+<li>Repeat for every pair of neighbors not yet used.</li>
+</ol>
+<p>Time is not one of the grid’s directions. The grid is space only, and time needs its own account, given under “A comet from repeated steps”.</p>
+<h3 id="the-direction-that-drops-out"><a href="#the-direction-that-drops-out">The direction that drops out</a></h3>
+<p>A pair is four whole numbers, but a place is three. Turning p and q together, by i for example, changes the pair and leaves the place where it was. This shared turn is a direction of space that does not show. Following it leads back to where it started.</p>
+<p>The 1/distance of gravity comes from dropping it. The four-dimensional grid is even. Squared into three dimensions, its points are packed with a density that falls as 1/distance.</p>
+<p>Three dimensions are special here. The same squaring works for pairs of ordinary numbers, quaternions and octonions, and gives places in 2, 5 and 9 dimensions. The density is 1/distance every time. A field that spreads evenly from a source has that form only in three dimensions, which is also the only case that drops exactly one direction.</p>
+<h3 id="what-the-computer-checked"><a href="#what-the-computer-checked">What the computer checked</a></h3>
+<ul>
+<li><strong>Nothing is missed or repeated.</strong> Up to t = 60, the count reaches all 2,942 pairs with no common factor, each a different direction.</li>
+<li><strong>The total grows like an area.</strong> It follows 3/(4G) t<sup>2</sup>, or about 0.8188 t<sup>2</sup>, where G = 0.91597 is Catalan’s constant. At t = 2,000 there are 3,275,262 directions, within 0.001% of that.</li>
+<li><strong>The directions even out.</strong> At t = 240, four bands of equal area hold 11,809, 11,704, 11,860 and 11,809. Early on, the two starting poles are slightly favored.</li>
+<li><strong>On average, the field is 1/distance.</strong> Balls of radius 8 or more, placed in 2,000 random directions out to distance 1,600, hold a number of points that falls as 1/distance to within 0.02 in the power.</li>
+<li><strong>For one small ball in one place, it is not even.</strong> Empty tubes surround the simple directions and widen as the square root of the distance. At distance 1,600, a ball of radius 32 varies by 26% from one direction to another. At distance 800, it holds 22 points on average and none along the four simple directions tried.</li>
+</ul>
+<p>The last result failed a mark set beforehand: under 10% variation out to distance 1,600 for some fixed size. So a single source that always counts the same way cannot act as gravity on something small. A lump of atoms can, if each atom has its own independent orientation. The program and results are in <a href="https://github.com/sibarum/cott-lean/tree/develop/tools/count-field">tools/count-field</a> in cott-lean.</p>
+<h3 id="atoms-with-their-own-orientations"><a href="#atoms-with-their-own-orientations">Atoms with their own orientations</a></h3>
+<p>Here an atom is only a point, with a place, an orientation of its own and links to other points. It has no size and no parts, and is not an atom of matter.</p>
+<p>A lump of independently turned atoms gives an even 1/distance field, and <a href="https://github.com/sibarum/cott-lean/blob/develop/tools/count-field/LUMP.md">passes the same mark</a>. This is how much the field varies between directions at distance 1,600:</p>
+<div class="sheet"><table>
+<tr><th>Radius of the ball</th><th>1 atom</th><th>100 atoms</th><th>1,000 atoms</th><th>1,000 atoms lined up</th></tr>
+<tr><td>8</td><td>240%</td><td>24%</td><td>7.7%</td><td>115%</td></tr>
+<tr><td>16</td><td>81%</td><td>8%</td><td>2.6%</td><td>60%</td></tr>
+<tr><td>32</td><td>26%</td><td>3%</td><td>0.8%</td><td>22%</td></tr>
+</table></div>
+<p>The variation falls as one over the square root of the number of atoms. With every atom lined up it levels off, because the tubes run side by side. This is the law of averages, so it removes an objection and is not evidence for the count.</p>
+<p>Two things follow:</p>
+<ul>
+<li><strong>There is no single shared grid.</strong> The turns are arbitrary, so each atom has a grid of its own. Space would be what many grids agree on, on average.</li>
+<li><strong>The pull of a few atoms would be grainy.</strong> The pull is the difference across the ball, and it is harder to smooth than the field. For 1,000 atoms and radius 32, its noise is 1% of the pull at distance 100 and about as large as the pull at 1,600. Nothing yet fixes how long a step is, so the size of the effect is unknown.</li>
+</ul>
+<h3 id="two-atoms-on-one-link"><a href="#two-atoms-on-one-link">Two atoms on one link</a></h3>
+<p>Two atoms pull on each other as 1/distance<sup>2</sup>, with neither at the center, and no pull is put in. Hold the link between them as one pair T(p, q), as A sees B. B sees A as T(-q*, p*), turned by its own orientation. Each step adds the same pair w to the link. Then, however the two atoms are turned (<a href="https://github.com/sibarum/cott-lean/tree/develop/tools/two-atoms">checked by computer</a>):</p>
+<ul>
+<li><strong>There and back gives minus the pair.</strong> The place comes back as it was, so every link with two ends is off by the hidden half turn.</li>
+<li><strong>Both ends see the same step.</strong> One step seen from A is one step seen from B, in the opposite direction.</li>
+<li><strong>The pull is exactly m/distance<sup>2</sup>, toward the other atom.</strong> Here m = |w|<sup>2</sup>/2, so the size of the step plays the part of mass. The step must include none of the shared turn.</li>
+<li><strong>A step along the shared turn adds two forces.</strong> They are those of a magnetic charge on an electric one, in whole-number amounts. Whether this is the charge of a defect (see “Defects”) is open.</li>
+</ul>
+<p>This assumes that a step takes the two distances together in ticks, taken as twice the distance. The mathematics is the known map named above, so these results check the setting and are not discoveries.</p>
+<p>Adding the steps of many atoms on one link does not work. If each of N atoms adds a step of its own, m should be N times larger. With independent orientations it is so only on average, and varies by about 70% from lump to lump however large N is. With all atoms lined up it is N<sup>2</sup> times larger.</p>
+<h3 id="three-atoms-make-a-loop"><a href="#three-atoms-make-a-loop">Three atoms make a loop</a></h3>
+<p>Give each pair of atoms a link of its own, and the pulls add as in ordinary gravity. A lump of 1,000 atoms then pulls 1,000 times as hard as one (<a href="https://github.com/sibarum/cott-lean/tree/develop/tools/three-atoms">checked by computer</a>).</p>
+<p>Links that each take their own step open the triangle, unless its three sides are equal, so something has to close it again. Two rules were tried. In one, a step moves its two atoms and their other links follow, so an atom gets the sum of its pulls. In the other, the gaps are closed by the least change, so an atom gets the average of its pulls. The pulls of a lump add under both. The difference is that under the second, any one pull is weaker the more atoms are in view.</p>
+<p>Three more things come from the third atom:</p>
+<ul>
+<li><strong>It can bind the other two.</strong> The rule next = k × current - previous keeps the pull at exactly 1/distance<sup>2</sup> for any k above -2, and k is set by the energy of the link. Below 2 the pair is bound, at 2 it just escapes, and above 2 it flies apart. In 1,910 passes of a third atom, a pair that started at 2 ended up bound 1,158 times.</li>
+<li><strong>It can take distances out of the fractions.</strong> A link made of fractions has a fraction for its distance. But after one link of a triangle takes a step in fractions, the other two distances are usually square roots. This is the opening of the primer again: a loop asks for a number that no chain of links needs.</li>
+<li><strong>Every triangle is off by minus one.</strong> Going round the three links gives the hidden half turn, as going there and back does for two atoms.</li>
+</ul>
+<p>Under the first rule this is ordinary gravity between bodies, so it checks the setting and is not a discovery.</p>
+<h3 id="what-is-still-missing"><a href="#what-is-still-missing">What is still missing</a></h3>
+<ul>
+<li><strong>Why a step takes its total in ticks.</strong> Kepler’s law depends on it.</li>
+<li><strong>Steps that include some shared turn.</strong> Their paths still curve, but the source is no longer in the plane of the path. They act like a magnetic charge, and nothing yet says when a step would include one.</li>
+<li><strong>Whether the number of atoms in view sets the strength of gravity.</strong> It does if an atom gets the average of its pulls, and does not if it gets the sum.</li>
+<li><strong>How one atom’s grid relates to another’s.</strong> This is the same open question as how to switch between probes in the primer.</li>
+<li><strong>A field that lasts.</strong> The count passes each place once. The test above restarts it every tick, which is an added assumption.</li>
+<li><strong>A proof that the count misses nothing and repeats nothing</strong> for every t.</li>
+</ul>
+<p>The next question is whether an atom gets the sum of its pulls or their average. The two cannot be told apart while the number of atoms in view stays the same. An atom that pulls on nothing does not count, because it is not in view. If the number in view grows with time, the average makes gravity weaken, and tracking of the Moon limits how fast. The candidate under “Expansion” needs such a weakening, to make up for matter growing heavier. Whether the two rates match is not known.</p>
+<h2 id="the-same-primitives-at-any-scale"><a href="#the-same-primitives-at-any-scale">The same primitives at any scale</a></h2>
+<p>The aim is to describe a system at any level of detail with the same few things: nodes, links between them, and turns on the links. A lump of nodes then becomes one node, for a given probe, if the swap changes what that probe receives by less than it can tolerate. So what counts as one thing depends on who is looking.</p>
+<p>Zooming out has to lose detail. What matters is that some losses only blur, and others lie (<a href="https://github.com/sibarum/cott-lean/tree/develop/tools/grouping">checked by computer</a>).</p>
+<p><strong>Blur.</strong> A lump treated as one node gets its pull wrong by about a quarter of (size / distance)<sup>2</sup>: 7% at twice its radius, 0.1% at 16 times.</p>
+<p><strong>Lies.</strong> Scatter 210 defects over a flat grid, each a point that the turns wind round once, and zoom out by twos. Boxes that report a wrong count of defects:</p>
+<div class="sheet"><table>
+<tr><th>Side of a box</th><th>Boxes</th><th>With a net count</th><th>Keeping only angles</th><th>Averaging</th><th>Carrying the turns</th></tr>
+<tr><td>4</td><td>4,096</td><td>203</td><td>89</td><td>128</td><td>0</td></tr>
+<tr><td>16</td><td>256</td><td>124</td><td>140</td><td>134</td><td>0</td></tr>
+<tr><td>64</td><td>16</td><td>14</td><td>14</td><td>14</td><td>0</td></tr>
+</table></div>
+<p>At side 16 more boxes are wrong than have anything in them, so the first two methods also report defects that are not there. Carrying the turns cannot fail, because a coarse link is its fine links end to end.</p>
+<p>In space, where the order of turns matters, two counts behave differently:</p>
+<ul>
+<li><strong>The minus sign of a loop</strong> is exact at any size if nothing else bends. With a small turn on every link as well, large loops lose it.</li>
+<li><strong>Points where directions wind round the whole sphere</strong> are counted exactly at any size, if each face between boxes carries the area its directions sweep. One full winding is one full hidden turn.</li>
+</ul>
+<p>Three rules keep the levels apart. Every run says what its nodes, its field and its units stand for. No number is tuned to make a run work: it is measured at that level, or comes from grouping the level below. Only ratios cross between levels.</p>
+<p>What holds a lump together also comes from below. Clumps of up to 256 points that only attract each other <a href="https://github.com/sibarum/cott-lean/tree/develop/tools/two-clumps">merged within about four orbits</a> in every run.</p>
+<h2 id="the-strong-force-from-turns-on-links"><a href="#the-strong-force-from-turns-on-links">The strong force from turns on links</a></h2>
+<p>Turns on links, with only loops counting, give a force that does not fade with distance, as between quarks. One measured number then fixes the size of a step in real units, and a second number comes out unfitted (<a href="https://github.com/sibarum/cott-lean/tree/develop/tools/pair-force">programs and numbers</a>).</p>
+<p>The grid has four directions and nothing on it but the links. The rule is that links are likelier the smaller the turn round each unit square, and b says how strongly. The published values are from <a href="https://arxiv.org/abs/hep-lat/0103027">Lucini and Teper</a> and <a href="https://arxiv.org/abs/hep-lat/9208028">Bali and Schilling</a>, and for the pull at b = 5.7 also from <a href="https://arxiv.org/abs/hep-lat/9711003">Edwards, Heller and Klassen</a>. Their values for the pull differ by up to 6%.</p>
+<div class="sheet"><table>
+<tr><th>Turns that act on triples</th><th>b = 5.7</th><th>5.8</th><th>5.9</th><th>Published</th></tr>
+<tr><td>average for a unit square</td><td>0.550</td><td>0.568</td><td>0.582</td><td>0.549, 0.568, 0.582</td></tr>
+<tr><td>square root of the pull, per step</td><td>0.40</td><td>0.33</td><td>0.27</td><td>0.39 to 0.41, 0.31 to 0.33, 0.26 to 0.27</td></tr>
+</table></div>
+<p><strong>The scale.</strong> Setting the square root of the pull to the usual 440 MeV makes one step 0.18, 0.15 and 0.12 fm. That value is an estimate from the measured masses of light particles, and <a href="https://arxiv.org/abs/hep-ph/0001312">Bali’s review</a> gives about 430.</p>
+<p><strong>The check.</strong> When the grid is warm enough, the pull lets go. That temperature, as a share of the square root of the pull, is 0.60 to 0.62 on two grids, against <a href="https://arxiv.org/abs/hep-lat/9602007">0.63</a> to <a href="https://arxiv.org/abs/hep-lat/0307017">0.65</a> published for ever finer grids. With turns that act on pairs it is 0.67 to 0.70, against <a href="https://arxiv.org/abs/hep-lat/0307017">0.71</a>.</p>
+<p><strong>What was put in.</strong> No measured number went into the runs, but the rules did: four directions, turns that act on triples, the rule for squares, links that are random with those odds, and b. All are standard in physics, where this is lattice gauge theory. So this checks that the setting works, and is not a discovery.</p>
+<p>One part of the rules is already argued for in the primer. Only loops count, because what a node is called is not a fact. Still without a reason are why small turns are likelier, and why triples.</p>
+<p>There are no quarks here, so there is no proton or neutron. The next test is whether the rule itself survives grouping. Group the links by twos, and ask whether a coarse grid run on its own, by the same rule with some other b, gives the same pull and the same temperature in real units. Measuring the pull on the grouped links alone would show nothing, because their loops are loops of the fine grid.</p>
+<h2 id="open-ideas"><a href="#open-ideas">Open ideas</a></h2>
+<h3 id="expansion"><a href="#expansion">Expansion</a></h3>
+<p>The expansion half is less developed, because expansion happens in time and the grid has none. One candidate is that matter grows heavier as its count grows. Atoms would shrink and clocks would speed up, which would look like expansion from inside. This fails if gravity grows stronger as a result, because tracking of the Moon rules that out at anything near the expansion rate. So the effect of each arrival would have to weaken at the matching rate, and the count would have to force it.</p>
+<h3 id="defects"><a href="#defects">Defects</a></h3>
+<p>A defect is a loop that does not close, and its charge is how much it fails by. Nothing in this section has been tested yet.</p>
+<p>In 2 + 2 = 5 = 3 + 3, one side is owed 1 and the other has 1 to spare. The <code>Debts</code> model in cott-ledger already settles this pair along a link, much as an electric field runs between opposite charges. The main ledger instead rejects contradictions. The proposal is to record a defect there and carry on, so that the damage stays local.</p>
+<p>There is a precedent. In Kitaev’s <a href="https://everettyou.github.io/teaching/PHYS130B/notes/ch2_identical-particles/2-3-3-toric-code.html">toric code</a>, violated constraints act as particles, created in pairs, of an electric and a magnetic kind.</p>
+<p>For defects to count as particles, three things must hold:</p>
+<ol>
+<li>Moving a defect leaves no trace, except on loops that go around another defect.</li>
+<li>Taking one kind of defect around the other gives -1, without that being put in.</li>
+<li>Defects have a cost. Without one, nothing makes them attract, repel or have mass.</li>
+</ol>
+<h2 id="what-each-result-rests-on"><a href="#what-each-result-rests-on">What each result rests on</a></h2>
+<p>Every result in this note, with what it takes for granted, is on the <a href="results.html#gravity">results page</a>. Anything that sneaks in has to show up there.</p>
+<p class="next">Next<br><a href="results.html">Every result, and what it assumes</a></p>
+</article>
+</div>
+</main>
+
+<footer>
+  <p>Independent work. It has not been peer reviewed. What is proved is proved from stated assumptions, and each page says which. Text under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+  <nav aria-label="Elsewhere"><a href="https://github.com/sibarum/cott-lean">cott-lean</a><a href="https://github.com/sibarum/cott-ledger">cott-ledger</a><a href="../">sibarum</a></nav>
+</footer>
+<script src="research.js"></script>
+<script src="../analytics.js" defer></script>
+</body>
+</html>

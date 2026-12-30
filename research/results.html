@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Every result, and what it assumes</title>
+<meta name="description" content="Every result in the notes, what it takes for granted, and how it was checked: in Lean, in cott-ledger, or by a program.">
+<meta property="og:title" content="Every result, and what it assumes">
+<meta property="og:description" content="Every result in the notes, what it takes for granted, and how it was checked: in Lean, in cott-ledger, or by a program.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sibarum.github.io/research/results.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="research.css">
+<script>document.documentElement.className = "js";</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar">
+  <a class="home" href="./">The nameless theory</a>
+  <a href="two-constraints-and-a-loop.html">Quantum</a>
+  <a href="gravity-scale-and-the-strong-force.html">Gravity and scale</a>
+  <a href="results.html" aria-current="page">Results</a>
+  <a href="https://github.com/sibarum/cott-lean">Lean source</a>
+</header>
+
+<main id="main">
+<div class="title">
+  <h1>Every result, and what it assumes</h1>
+  <p>Anything that sneaks in has to show up under “Assumes”.</p>
+</div>
+<div class="rows">
+<div class="pick" role="group" aria-label="Show results checked by" style="margin-top:40px">
+  <button type="button" data-by="all" aria-pressed="true">All 36</button>
+  <button type="button" data-by="lean" aria-pressed="false">Proved in Lean 26</button>
+  <button type="button" data-by="ledger" aria-pressed="false">Worked out in cott-ledger 3</button>
+  <button type="button" data-by="computer" aria-pressed="false">Run as a program 7</button>
+</div>
+
+<h2 id="quantum">Two constraints and a loop</h2>
+<ul>
+<li data-by="computer">
+  <h3>The walk gives -cos(θ)</h3>
+  <p><b>Assumes</b>the squared rule, and a state made of two complex numbers</p>
+  <p><b>Checked by</b>simulation</p>
+</li>
+<li data-by="ledger">
+  <h3>The constraints for P give -cos(θ) and a CHSH size of 2.8</h3>
+  <p><b>Assumes</b>P is given, perpendicular distinctions flip sign, mixtures are distinctions, and the number in front of P is an average</p>
+  <p><b>Checked by</b>cott-ledger</p>
+</li>
+<li data-by="ledger">
+  <h3>Three particles: b d e = -1, not 1</h3>
+  <p><b>Assumes</b>the three constraints are given, and perpendicular distinctions flip sign</p>
+  <p><b>Checked by</b>cott-ledger</p>
+</li>
+<li data-by="ledger">
+  <h3>Partially entangled pairs</h3>
+  <p><b>Assumes</b>both constraints are given, and the number in front is an average</p>
+  <p><b>Checked by</b>cott-ledger</p>
+</li>
+<li data-by="lean">
+  <h3>Same whole in both views gives squares</h3>
+  <p><b>Assumes</b>a weight ignores the other part, parts combine by adding, and one scale factor fits pairs of every size</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Whole.lean">Lean</a>, for fractions</p>
+</li>
+<li data-by="lean">
+  <h3>Two pairs give a three-outcome measurement</h3>
+  <p><b>Assumes</b>a second pair, one certain relation on it, and mixtures are distinctions</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/CliffordMachine/ThreeOutcomes.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>The outcomes of that measurement are chains of + and × or plain values, and exclude each other</h3>
+  <p><b>Assumes</b>ports hold pairs (p, q), one port holds a whole number, a reading of 0 never occurs, and a loop that returns after two rounds means the two exclude each other</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Joint.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>Those are all the outcomes, and exactly one occurs</h3>
+  <p><b>Assumes</b>tables are added: this is where adding amplitudes comes in</p>
+  <p><b>Checked by</b>the sum in <a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Joint.lean">Lean</a>; “exactly one occurs” not checked</p>
+</li>
+<li data-by="lean">
+  <h3>Those measurements force the squared rule</h3>
+  <p><b>Assumes</b>the measurement is available for every fraction c (every real c, to cover every angle), the odds depend only on the angle and not on which end comes first, equal settings give a certain result, exactly one outcome occurs, an outcome leaves the far end related to its direction, and no messages can be sent</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/CliffordMachine/ThreeOutcomes.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>The squared rule for a shared port, in one theorem</h3>
+  <p><b>Assumes</b>values are pairs of fractions, a reading of 0 never occurs, exactly one answer occurs at each end, the odds belong to the relation, three-outcome questions have some odds and send no messages, an outcome counts as what it says, and tables are joined by multiplying and adding</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/SquaredRule.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>A reading of 0 never occurs</h3>
+  <p><b>Assumes</b>values are pairs of fractions, exactly one answer occurs at each end, the port rules something out, and the same + or × step at both ends keeps what never occurs</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Never.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>The odds belong to the relation, and an outcome counts as what it says</h3>
+  <p><b>Assumes</b>the same relation has the same odds, exactly one answer occurs at the far end, and tables are joined by multiplying and adding</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Same.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>Tables are joined by multiplying and adding</h3>
+  <p><b>Assumes</b>relations are tables of pairs, relations that share a port hold together when some value there fits both, and a closed loop reads 0 when it returns after two rounds but not one, or goes nowhere</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Joining.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>A loop that returns after two rounds but not one reads 0</h3>
+  <p><b>Assumes</b>what the values round a loop are called is not a fact, closing a loop leaves a table of pairs, and at least one other port is open</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Closing.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>Graphs without loops are tables</h3>
+  <p><b>Assumes</b>joined relations hold together when some value at the shared port fits both</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Chains.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>The squared rule for a shared port, from chains and plain values</h3>
+  <p><b>Assumes</b>ports hold real numbers, some value at a shared port fits both sides, what the graph settles never occurs, exactly one of a value and its opposite occurs, renaming changes no odds if opposites stay opposites, and the three outcomes make up one question that has some odds and sends no messages</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Chains.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>Exactly one of the three outcomes occurs, and the squared rule again</h3>
+  <p><b>Assumes</b>what the row above assumes, except that the three outcomes make up one question. Instead: a value found at a port acts as a port that holds it, and some number s leaves the far end as it was</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/TwoAnswers.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>The number s comes from filter steps, and the squared rule from steps that can be undone</h3>
+  <p><b>Assumes</b>what the row above assumes, except the number s. Instead: a step at the near end that can be undone leaves the far end as it was. Steps act on tables, and turning the record adds</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Undoing.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>Nothing done at the near end reaches the far end, and the squared rule from that</h3>
+  <p><b>Assumes</b>what the row above assumes, except that the far end stays as it was. Instead: what is written is not changed by what comes later, the odds belong to what the graph says and not to how it was built, and the filter steps can be carried out at the near end</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Histories.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>Loops of + and × flip signs and set angles</h3>
+  <p><b>Assumes</b>ports hold pairs (p, q), and we choose the numbers in the big ports</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Ports.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>Ordinary numbers allow only two perpendicular directions</h3>
+  <p><b>Assumes</b>ports hold pairs of ordinary numbers</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Ports.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>Never more than three perpendicular directions on a port</h3>
+  <p><b>Assumes</b>ports hold pairs (p, q), every value except 0 can be divided by, and the order of × does not matter</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Directions.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>A third direction exists</h3>
+  <p><b>Assumes</b>the graph supplies i, through a loop or a second port</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Directions.lean">Lean</a>, given i</p>
+</li>
+<li data-by="lean">
+  <h3>A shared port gives a c = -1 and b d = -1</h3>
+  <p><b>Assumes</b>ports hold pairs (p, q)</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Ports.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>That minus sign means the ends always disagree</h3>
+  <p><b>Assumes</b>a reading of 0 never occurs, and each end gives exactly one of the distinction’s two answers</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Reading.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>Entanglement swapping at full strength</h3>
+  <p><b>Assumes</b>ordinary quantum states</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/BellCorrelations/Bell.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>Rows of filters in whole numbers, an entangled pair as the same path with a bend, and CHSH at 2.828</h3>
+  <p><b>Assumes</b>everything the squared rule from chains assumes. Rows of filters also use the undoable step from the row “A filter can be undone”</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Polarizers.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>If filters only read fixed answers, one more never lets more light through</h3>
+  <p><b>Assumes</b>nothing further</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Polarizers.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>A filter can be undone, realigns the light, and gives odds that multiply</h3>
+  <p><b>Assumes</b>the step is linear, aligned light stays as it is, and the filter’s record comes to differ. The odds also use the squared rule, once</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Filter.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>A tree of + and × never leaves the numbers put in, and one loop over 0 and 1 gives i</h3>
+  <p><b>Assumes</b>a loop that no fraction fits is kept as a new number, and not refused</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Reach.lean">Lean</a></p>
+</li>
+</ul>
+
+<h2 id="gravity">Gravity, scale and the strong force from pairs and turns</h2>
+<ul>
+<li data-by="computer">
+  <h3>Two atoms on one link pull on each other as 1/distance<sup>2</sup></h3>
+  <p><b>Assumes</b>a step takes twice the distance in ticks, the same step is repeated, and it includes none of the shared turn</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/two-atoms">computer check</a></p>
+</li>
+<li data-by="computer">
+  <h3>The pulls of many atoms add, and a third atom can bind the other two</h3>
+  <p><b>Assumes</b>what two atoms assume, all links pull equally, and an atom gets the sum or the average of its pulls</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/three-atoms">computer check</a></p>
+</li>
+<li data-by="computer">
+  <h3>A lump of atoms gives an even 1/distance field</h3>
+  <p><b>Assumes</b>each atom has its own independent orientation and restarts its count every tick</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/tools/count-field/LUMP.md">simulation</a></p>
+</li>
+<li data-by="computer">
+  <h3>Counts of defects survive any zoom</h3>
+  <p><b>Assumes</b>coarse links carry their turns, and in space each face carries the area its directions sweep</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/grouping">computer check</a></p>
+</li>
+<li data-by="computer">
+  <h3>Clumps of points that only attract merge within about four orbits</h3>
+  <p><b>Assumes</b>pulls add and fall as 1/distance<sup>2</sup>, and up to 256 points a clump</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/two-clumps">simulation</a></p>
+</li>
+<li data-by="computer">
+  <h3>Turns on links give a pull that does not fade, and the temperature at which it lets go</h3>
+  <p><b>Assumes</b>four directions, turns that act on pairs or triples, the standard rule for unit squares, random links with those odds, and one number b</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/pair-force">simulation</a></p>
+</li>
+</ul>
+</div>
+</main>
+
+<footer>
+  <p>Independent work. It has not been peer reviewed. What is proved is proved from stated assumptions, and each page says which. Text under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+  <nav aria-label="Elsewhere"><a href="https://github.com/sibarum/cott-lean">cott-lean</a><a href="https://github.com/sibarum/cott-ledger">cott-ledger</a><a href="../">sibarum</a></nav>
+</footer>
+<script src="research.js"></script>
+<script src="../analytics.js" defer></script>
+</body>
+</html>

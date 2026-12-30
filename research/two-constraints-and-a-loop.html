@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two constraints and a loop</title>
+<meta name="description" content="Wire one + and one × into a loop and i appears. A note on what follows for quantum mechanics, with every assumption written down.">
+<meta property="og:title" content="Two constraints and a loop">
+<meta property="og:description" content="Wire one + and one × into a loop and i appears. A note on what follows for quantum mechanics, with every assumption written down.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sibarum.github.io/research/two-constraints-and-a-loop.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="research.css">
+<script>document.documentElement.className = "js";</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar">
+  <a class="home" href="./">The nameless theory</a>
+  <a href="two-constraints-and-a-loop.html" aria-current="page">Quantum</a>
+  <a href="gravity-scale-and-the-strong-force.html">Gravity and scale</a>
+  <a href="results.html">Results</a>
+  <a href="https://github.com/sibarum/cott-lean">Lean source</a>
+</header>
+
+<main id="main">
+<div class="title">
+  <h1>Two constraints and a loop</h1>
+  <p>What + and × can reach when they are arranged as a graph instead of a tree</p>
+  <p class="meta">28 December 2026 · about 53 minutes</p>
+</div>
+<div class="read">
+<nav class="toc" aria-label="Contents">
+<button type="button" aria-expanded="false">Contents</button>
+<ol>
+<li><a href="#one-loop-and-new-numbers">One loop, and new numbers</a></li>
+<li><a href="#what-this-gives-for-quantum-mechanics">What this gives for quantum mechanics</a></li>
+<li><a href="#the-interpretation">The interpretation</a></li>
+<li><a href="#where-measurement-comes-from">Where measurement comes from</a></li>
+<li><a href="#the-simplest-case-three-polarizers">The simplest case: three polarizers</a><ol>
+<li><a href="#where-the-filter-keeps-what-it-takes">Where the filter keeps what it takes</a></li>
+</ol></li>
+<li><a href="#worked-example-an-entangled-pair-as-one-path">Worked example: an entangled pair as one path</a><ol>
+<li><a href="#the-same-pair-from-constraints-alone">The same pair from constraints alone</a></li>
+<li><a href="#three-particles-from-constraints">Three particles from constraints</a></li>
+<li><a href="#partially-entangled-pairs-from-constraints">Partially entangled pairs from constraints</a></li>
+</ol></li>
+<li><a href="#how-it-answers-bells-theorem">How it answers Bell’s theorem</a></li>
+<li><a href="#what-is-assumed-rather-than-explained">What is assumed rather than explained</a><ol>
+<li><a href="#what-each-result-rests-on">What each result rests on</a></li>
+</ol></li>
+<li><a href="#from-interpretation-to-explanation">From interpretation to explanation</a><ol>
+<li><a href="#route-1-every-step-is-a-chain-of-distinctions">Route 1: every step is a chain of distinctions</a></li>
+<li><a href="#route-2-consistency-inside-a-larger-graph">Route 2: consistency inside a larger graph</a></li>
+<li><a href="#route-3-get-the-spinor-from-the-loops">Route 3: get the spinor from the loops</a></li>
+<li><a href="#route-4-a-principle-that-stops-at-2-828">Route 4: a principle that stops at 2.828</a></li>
+<li><a href="#route-5-a-different-prediction">Route 5: a different prediction</a></li>
+<li><a href="#route-6-whether-order-matters">Route 6: whether order matters</a></li>
+<li><a href="#route-7-measurements-with-three-outcomes">Route 7: measurements with three outcomes</a></li>
+</ol></li>
+<li><a href="#tests-to-run">Tests to run</a></li>
+<li><a href="#outcomes-are-not-absolute">Outcomes are not absolute</a></li>
+<li><a href="#what-builds-on-this">What builds on this</a></li>
+</ol>
+</nav>
+<article class="body">
+<p>Think of + as a constraint on three numbers: x + y = z. Leave z open and it adds. Leave x open and the same constraint subtracts. A × constraint multiplies or divides in the same way. So two constraints do the work of all four operations. Start from whole numbers and wire as many of them as you like into a tree, and you only ever get fractions. Wire just one + and one × into a loop, and i appears.</p>
+<p>The constraints are the same in both. Only the wiring differs. In a tree the missing numbers can be worked out one at a time, so fitting and calculating come to the same thing. In a loop they come apart, and that difference is the subject of this note.</p>
+<p>Loops bring in square roots, turns, a minus sign that no labeling removes, and a third direction. A loop also has no first step, so it can only be described from somewhere inside it. Taking that seriously leads to a good part of quantum mechanics. The same ideas also lead to a sketch of gravity, which has its own note: <a href="gravity-scale-and-the-strong-force.html">Gravity, scale and the strong force from pairs and turns</a>. Most of the pieces are known. What is offered here is the way they fit together, with everything assumed along the way written down.</p>
+<h2 id="one-loop-and-new-numbers"><a href="#one-loop-and-new-numbers">One loop, and new numbers</a></h2>
+<p>A tree of + and × never leaves the numbers put into it, and one loop can. Both halves are <a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Reach.lean">proved in Lean</a>.</p>
+<p><strong>The tree.</strong> Put fractions into its open ends and look for its answer among all the complex numbers. If it settles anything, it settles one value, and that value is a fraction.</p>
+<p><strong>The loop.</strong> Let one + and one × share two of their numbers, so that x + y = s and x × y = p:</p>
+<div class="sheet"><table>
+<tr><th>s</th><th>p</th><th>What fits as x</th></tr>
+<tr><td>5</td><td>6</td><td>2 or 3</td></tr>
+<tr><td>4</td><td>2</td><td>2 plus or minus the square root of 2</td></tr>
+<tr><td>0</td><td>1</td><td>i or -i</td></tr>
+<tr><td>1</td><td>1</td><td>a sixth of a full turn, either way</td></tr>
+</table></div>
+<p>The first row shows that a loop does not have to leave the fractions. In the other three no fraction fits. Such a loop can be refused as a contradiction, or kept as a new number. Keeping it is a choice, and it is the one made here. A tree never poses it.</p>
+<p>This is the old idea that an equation can have solutions outside the numbers it is written in. What matters for the rest of this note is where it enters: not with a third operation, but with the arrangement.</p>
+<h2 id="what-this-gives-for-quantum-mechanics"><a href="#what-this-gives-for-quantum-mechanics">What this gives for quantum mechanics</a></h2>
+<p><strong>Quantum states are relations, and they can only be described from the perspective of something inside the system.</strong> Seen from such a probe, an entangled pair is not two distant things that agree. It can be walked as one path with two projections, or written as a short list of constraints.</p>
+<p>This picture reproduces the correlations of a maximally entangled pair exactly. It does not yet explain them, because the rule that probability is amplitude squared does not come from the graph. For a shared port, the rule does follow from a short list of plainer assumptions. The main ones are that what the graph settles never occurs, what is written is not changed by what comes later, and the odds belong to what the graph says and not to how it was built. That no messages can be sent then follows. The full list is below, checked as one theorem. Route 7 builds the three-outcome measurement behind this from two pairs of distinctions. Route 3 shows that a graph of + and × supplies separate pairs with certain relations. What is missing is a reason for those assumptions, and for the graph to supply i. A second way to close the gap is to treat every step the probe takes as a chain of distinctions, each of which cancels itself when repeated. Reversibility and a fixed budget of squares then follow, and the squared rule needs only a short list of further assumptions, given under Route 1.</p>
+<p>The squared rule for a shared port now rests on eight assumptions (<a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Histories.lean"><code>squared_rule_of_written</code></a> in cott-lean):</p>
+<ol>
+<li>Ports hold real numbers, and relations that share a port hold together when some value there fits both.</li>
+<li>What the graph settles never occurs.</li>
+<li>Exactly one of a value and its opposite occurs at a port, and how often is never negative.</li>
+<li>Renaming the values changes no odds, as long as opposites stay opposites.</li>
+<li>A value found at a port acts as a port that holds it.</li>
+<li>What is written is not changed by what comes later.</li>
+<li>The odds belong to what the graph says, and not to how it was built.</li>
+<li>The filter steps can be carried out at the near end. They act on tables, and turning the record adds its entries.</li>
+</ol>
+<p>The scope here is spin and other two-state systems. Motion, forces and gravity are not covered.</p>
+<h2 id="the-interpretation"><a href="#the-interpretation">The interpretation</a></h2>
+<p>Physical states are relations between things, and any description of them is made from inside, by a probe that is one of the things. Six postulates carry this. The first five are the interpretation; the sixth is borrowed from standard quantum mechanics.</p>
+<ol>
+<li><strong>Distinctions are relations.</strong> The basic facts are of the form “these two match” or “these two differ”. A label on one thing alone is not a fact. The numbers i and -i show the pattern: algebra cannot say which is which, but it can say whether two people hold the same one.</li>
+<li><strong>Every description has a probe.</strong> The probe is a particle whose perspective is taken. All values, including apparently absolute ones, are relative to it, as voltage is relative to a chosen ground.</li>
+<li><strong>The probe’s state is a unit spinor.</strong> It is a pair of complex numbers (a, b) with |a|<sup>2</sup> + |b|<sup>2</sup> = 1. Its overall phase is not a fact. Its quotient b/a is the physical state, and no single measurement can reveal it.</li>
+<li><strong>Every interaction changes both parties.</strong> Observers are made of the same stuff as what they observe, so there is no measurement from outside. The full interaction can be undone, so it loses no information.</li>
+<li><strong>Outcomes are made, not revealed.</strong> A measurement projects the spinor onto the measured direction. The result did not exist beforehand. It is a fact for the probe that met it, and for another probe only once the two interact.</li>
+<li><strong>Probability is amplitude squared (assumed).</strong> If the spinor and the measured direction are an angle θ apart, they agree with probability cos<sup>2</sup>(θ/2).</li>
+</ol>
+<p>The perspective is needed, but not everything depends on it. Three things should come out the same for every probe:</p>
+<ul>
+<li>whether two compared records match</li>
+<li>the angle of the mismatch after carrying a spinor around a closed loop</li>
+<li>the probabilities of outcomes</li>
+</ul>
+<p>These invariants are the physical content. The rest is bookkeeping relative to the chosen probe.</p>
+<h2 id="where-measurement-comes-from"><a href="#where-measurement-comes-from">Where measurement comes from</a></h2>
+<p>Measurement looks irreversible because the probe cannot read the change in itself. Undoable, reversible and information-conserving are treated here as one principle: every step can be undone, so no distinction is ever lost.</p>
+<p>Projection seems to break this. Projecting twice is the same as projecting once, so the result does not say what was there before. Postulate 4 resolves the conflict. The interaction changes both the probe and what it meets, and the whole change is reversible. Leave the probe’s own part out of the description, and what remains looks like a projection. The missing information is in the part the probe cannot read: itself.</p>
+<p>Standard quantum mechanics supports this. Any measurement can be written as a reversible step on a larger system with part of it ignored.</p>
+<p>This explains why information appears to be lost. It does not explain why the probe sees one particular outcome, or why the odds are squares.</p>
+<h2 id="the-simplest-case-three-polarizers"><a href="#the-simplest-case-three-polarizers">The simplest case: three polarizers</a></h2>
+<p>Adding a filter can let more light through, so a filter does not just read what the light already carries. One photon meets filters one after another, and two rules cover it:</p>
+<ol>
+<li>Turns add along the path.</li>
+<li>A filter reads the total turn since the last filter. It stops the light, or passes it aligned with the filter, and the turn starts again from there.</li>
+</ol>
+<p>What a filter does with a total turn is the squared rule, taken from “The squared rule without tables”. In steps of 30° it gives whole quarters: 4, 3, 1, 0, 1, 3, 4 out of 4. They come from the rule next = current - previous, started at 2 and 1, with 2 added. For filters in a row:</p>
+<div class="sheet"><table>
+<tr><th>Filters after the first</th><th>Light left</th></tr>
+<tr><td>90°</td><td>0</td></tr>
+<tr><td>30°, 60°, 90°</td><td>27/64</td></tr>
+<tr><td>60°</td><td>1/4</td></tr>
+<tr><td>30°, 60°</td><td>9/16</td></tr>
+<tr><td>60°, 90°</td><td>3/16</td></tr>
+<tr><td>90°, 60°</td><td>0</td></tr>
+</table></div>
+<p>All of this is proved in Lean (<a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Polarizers.lean">Polarizers.lean</a> in cott-lean), along with three consequences:</p>
+<ul>
+<li><strong>Sorting cannot do it.</strong> If light carried fixed answers and filters only read them, one more filter could never let more through.</li>
+<li><strong>An entangled pair is the same path with a bend.</strong> Only passing and stopping trade places. The angle θ between detectors in the next section is twice the angle between filters.</li>
+<li><strong>CHSH is a check at the end.</strong> It comes out at 2 times the square root of 2.</li>
+</ul>
+<h3 id="where-the-filter-keeps-what-it-takes"><a href="#where-the-filter-keeps-what-it-takes">Where the filter keeps what it takes</a></h3>
+<p>A filter loses nothing: what the light was is kept by the light and the filter together. Give the filter a record that says passed or stopped, and let the two meet in one step. Assume three things about that step:</p>
+<ol>
+<li>It is linear, so a mixture goes through part by part.</li>
+<li>Light already aligned with the filter, or with its opposite, stays as it is.</li>
+<li>The record comes to differ between those two.</li>
+</ol>
+<p>Only one step fits, as proved in Lean (<a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Filter.lean">Filter.lean</a> in cott-lean):</p>
+<ul>
+<li><strong>Doing it twice undoes it.</strong> The sum of squares stays the same.</li>
+<li><strong>The light comes out realigned.</strong> Beside passed, it is aligned with the filter whatever it was before.</li>
+<li><strong>The odds in a row multiply.</strong> The squared rule is used once, on everything behind the last filter, and three turns of 30° still give 27/64.</li>
+</ul>
+<p>The record is what makes the difference. Between filters at 0° and 90°, put a device at 30° that stops nothing:</p>
+<div class="sheet"><table>
+<tr><th>Device in the middle</th><th>Light through the filter at 90°</th></tr>
+<tr><td>none</td><td>0</td></tr>
+<tr><td>keeps a record</td><td>3/8</td></tr>
+<tr><td>kept a record, then was undone</td><td>0</td></tr>
+<tr><td>its record does not come to differ</td><td>0</td></tr>
+</table></div>
+<p>What is not explained is why one answer occurs. After the step, both passed and stopped are still in the table.</p>
+<h2 id="worked-example-an-entangled-pair-as-one-path"><a href="#worked-example-an-entangled-pair-as-one-path">Worked example: an entangled pair as one path</a></h2>
+<p>From the probe’s perspective, an entangled pair is one path with two projections, and that path gives the quantum correlation exactly. Take the standard opposite-spin pair (the singlet state), with detectors A and B set an angle θ apart.</p>
+<ol>
+<li><strong>At detector A</strong>, the result is + or -, 50/50. The probe’s spinor is now aligned with A’s setting, pointing along it or against it.</li>
+<li><strong>Back at the emitter</strong>, the spinor flips to the opposite direction.</li>
+<li><strong>At detector B</strong>, the spinor is projected again. By postulate 6, B gives the opposite result to A with probability cos<sup>2</sup>(θ/2).</li>
+</ol>
+<p>Counting matches as +1 and mismatches as -1, the average is:</p>
+<p class="eq"><strong>correlation = sin<sup>2</sup>(θ/2) - cos<sup>2</sup>(θ/2) = -cos(θ)</strong></p>
+<p>This is the quantum prediction for the pair. Three further features match:</p>
+<ul>
+<li><strong>Direction does not matter.</strong> Walking from B to A gives the same statistics, so neither detector is privileged.</li>
+<li><strong>No messages.</strong> Each detector alone sees 50/50 whatever the other is set to. The pattern appears only when the two records are compared.</li>
+<li><strong>The right strength.</strong> The CHSH number, a standard measure of correlation strength, comes out at 2.828 (2 times the square root of 2). That is the quantum maximum. A 200,000-run simulation of each setting pair gave 2.826.</li>
+</ul>
+<h3 id="the-same-pair-from-constraints-alone"><a href="#the-same-pair-from-constraints-alone">The same pair from constraints alone</a></h3>
+<p>The pair can also be built in <a href="https://github.com/sibarum/cott-ledger">cott-ledger</a>, a calculator that knows whole numbers and the laws of algebra but was never given imaginary numbers. The whole input is:</p>
+<pre>a^2 = 1, b^2 = 1, a b = -b a
+c^2 = 1, d^2 = 1, c d = -d c
+a c = c a, a d = d a, b c = c b, b d = d b
+P = (1 - a c)(1 - b d)/4</pre>
+<p>Here a and b are measurements along perpendicular directions on one particle, and c and d are the same two directions on the other. P is the pair: it says that a and c always disagree, and so do b and d. The calculator then confirms:</p>
+<div class="sheet"><table>
+<tr><th>Asked</th><th>Answer</th><th>Meaning</th></tr>
+<tr><td>a P =? -c P</td><td>same</td><td>the flip at the emitter follows from P</td></tr>
+<tr><td>P a (3/5 c + 4/5 d) P =? -3/5 P</td><td>same</td><td>the correlation is -cos(θ) at this angle</td></tr>
+<tr><td>P a P</td><td>0</td><td>each detector alone sees 50/50</td></tr>
+<tr><td>(a b)<sup>2</sup></td><td>-1</td><td>a square root of -1 appears without being put in</td></tr>
+</table></div>
+<p>With the second particle measured along (3c + 4d)/5 and (3c - 4d)/5, the CHSH number has size 14/5 = 2.8. That passes Bell’s limit of 2 using only fractions. Settings halfway between c and d give the full 2.828.</p>
+<h3 id="three-particles-from-constraints"><a href="#three-particles-from-constraints">Three particles from constraints</a></h3>
+<p>Constraints also handle three entangled particles (the GHZ state), which a single unbranched path cannot. Give the particles the perpendicular pairs a, b then c, d then e, f, and state three constraints:</p>
+<p class="eq">a c e = 1, a d f = -1, b c f = -1</p>
+<p>These decide the value of b d e, and the answer depends on whether order matters:</p>
+<ul>
+<li><strong>If order never matters</strong>, b d e = 1.</li>
+<li><strong>If a b = -b a, and likewise for the other pairs</strong>, then (a c e)(a d f)(b c f) = -b d e, so b d e = -1.</li>
+</ul>
+<p>Quantum mechanics gives -1. Values fixed in advance can only give 1, so the two disagree outright, with no statistics involved. Both results come from cott-ledger. The full three-particle state was too large for it to work out, and was checked separately with matrices.</p>
+<p>This makes constraints the more basic picture. The path is a way of viewing a pair.</p>
+<h3 id="partially-entangled-pairs-from-constraints"><a href="#partially-entangled-pairs-from-constraints">Partially entangled pairs from constraints</a></h3>
+<p>A partially entangled pair is also two constraints. One of them is a mixture:</p>
+<p class="eq">b d = 1, 4/5 a c + 3/5 b = 1</p>
+<p>The mixture squares to 1, so it is a distinction like any other. The calculator then gives b alone an average of 3/5, a alone an average of 0, and a c an average of 4/5. The numbers 3/5 and 4/5 set how strongly the pair is entangled: 0 and 1 give a maximally entangled pair, and 1 and 0 give no entanglement.</p>
+<h2 id="how-it-answers-bells-theorem"><a href="#how-it-answers-bells-theorem">How it answers Bell’s theorem</a></h2>
+<p>The interpretation gives up the assumption that outcomes are absolute, meaning facts for everyone as soon as they occur. Bell’s theorem says that if each side responds only to its own setting and to a shared state fixed independently of the settings, the CHSH number cannot exceed 2. Calling that shared state hidden or unknowable does not help, because the theorem never requires anyone to know it.</p>
+<p>The theorem also takes for granted that both outcomes are facts together, whoever has seen them. Here they are not. For the probe at A, the result at B is not a fact until the two records are compared. The comparison is itself an interaction, and P gives its statistics, so the limit of 2 does not apply.</p>
+<p>The detector settings stay free, and P never mentions them. In the walk, the probe carries the first setting back to the emitter. That is a step in one probe’s description, not an influence on the pair.</p>
+<p>Probes need not agree on outcomes. One may hold that the first result is i and the second is -i, while another holds the reverse. What they share is the relation: the two results differ. Swapping the labels leaves that relation unchanged, so nothing has to enforce it. Even relations are not all settled at once, though. If those between every pair of settings were, the limit of 2 would return.</p>
+<p>Four existing ideas are close, and any claim of novelty should be measured against them:</p>
+<ul>
+<li><strong>The zigzag.</strong> Costa de Beauregard proposed in the 1940s that the correlation runs from one detector back to the source and out to the other. <a href="https://mdpi.com/1099-4300/17/11/7752">Price and Wharton</a> develop the idea and explain why it sends no messages. It has the same shape as the walk above. The difference is that the zigzag is an influence in spacetime, while here it is the path of a perspective.</li>
+<li><strong>Relational quantum mechanics.</strong> In Rovelli’s interpretation, <a href="https://plato.stanford.edu/ENTRIES/qm-relational/">variables take values only at interactions, and only relative to the other system</a>. Postulates 1, 2 and 5 are close to this. So is the answer to Bell’s theorem given here.</li>
+<li><strong>Quantum reference frames.</strong> <a href="https://arxiv.org/pdf/1712.07207">Giacomini, Castro-Ruiz and Brukner</a> take the perspective of a quantum particle and give exact rules for switching between perspectives. In their work, superposition and entanglement depend on the frame.</li>
+<li><strong>Stabilizers.</strong> The stabilizer formalism describes a quantum state by a list of constraints instead of amplitudes, and was a major inspiration for cott-ledger. Pairs measured only along its perpendicular directions never pass 2 in the CHSH test. The ledger goes further by allowing mixtures such as (3c + 4d)/5.</li>
+</ul>
+<p>What may be distinctive is the combination: a graph of distinctions, a probe that is one of its members, and a carried spinor that records its path.</p>
+<h2 id="what-is-assumed-rather-than-explained"><a href="#what-is-assumed-rather-than-explained">What is assumed rather than explained</a></h2>
+<p>The squared rule in postulate 6 does the decisive work, and it is put in by hand. To see this, replace the square with another power k, so that B gives the opposite result to A with probability</p>
+<p class="eq">c<sup>k</sup> / (c<sup>k</sup> + s<sup>k</sup>), where c = |cos(θ/2)| and s = |sin(θ/2)|</p>
+<p>The walk still works for every k. Each detector still sees 50/50, direction still does not matter, and no messages can be sent as long as every measurement has two outcomes. Only the strength of the correlation changes:</p>
+<div class="sheet"><table>
+<tr><th>Power k</th><th>Largest CHSH number</th><th>Compared with nature</th></tr>
+<tr><td>1</td><td>2.000</td><td>too weak: the classical limit</td></tr>
+<tr><td>2</td><td>2.828</td><td>matches quantum mechanics</td></tr>
+<tr><td>3</td><td>3.469</td><td>too strong</td></tr>
+<tr><td>4</td><td>3.771</td><td>too strong</td></tr>
+</table></div>
+<p>These values were computed numerically for this document. They show that the picture of a probe on a path does not itself select quantum mechanics. Something has to select k = 2.</p>
+<p><strong>Measurements with three outcomes select it.</strong> Let A measure along three directions that balance: (1, 0) found 3/8 of the time, and (-3/5, 4/5) and (-3/5, -4/5) found 5/16 each. B measures along the first of them. If the emitter’s flip and the power k work as before, B reads - this often:</p>
+<div class="sheet"><table>
+<tr><th>Power k</th><th>A uses two outcomes</th><th>A uses three outcomes</th></tr>
+<tr><td>1</td><td>1/2</td><td>7/12</td></tr>
+<tr><td>2</td><td>1/2</td><td>1/2</td></tr>
+<tr><td>3</td><td>1/2</td><td>4/9</td></tr>
+<tr><td>4</td><td>1/2</td><td>7/17</td></tr>
+</table></div>
+<p>These values are exact. For k = 2, the three-outcome value is 3/8 + 5/8 × 1/5 = 1/2. For the other powers shown, B’s own results reveal which measurement A chose, so A could send a message. Only k = 2 prevents it. <a href="https://github.com/sibarum/cott-lean/blob/develop/CliffordMachine/Rotors.lean">cott-lean proves the general version</a> (<code>born_of_steering</code>): if the odds depend only on the relation, and no balanced measurement at one end changes the other end’s results, the squared rule follows. The proof also uses two facts about the pair: swapping the ends changes nothing, and equal settings give a certain result.</p>
+<p>These directions are mixtures. A graph that allows only closing loops (Route 5) never has them exactly, but it can have three directions 120° apart, each found a third of the time. For k = 1 to 4, B then reads - about 57.7%, 50%, 44.1% and 40% of the time, so the conclusion is the same.</p>
+<p>This replaces the squared rule with three plainer assumptions: the odds depend only on the relation, messages cannot be sent, and three-outcome measurements exist. Optics builds them by letting polarization and path interfere, and Route 7 builds a family of them from two pairs of distinctions. That family is enough to force the rule.</p>
+<p>Four other things are also assumed:</p>
+<ul>
+<li><strong>The spinor.</strong> Nothing yet explains why the carried state is two complex numbers rather than something else.</li>
+<li><strong>The </strong><strong>reading rule</strong><strong>.</strong> In the constraint version, the number left in front of P is read as the average result. This is a simpler form of the squared rule, so the assumption is reduced but not removed. Route 1 traces it to the claim that averages add.</li>
+<li><strong>Maximal entanglement.</strong> For a partially entangled pair the emitter must also reweight the state, and the postulates do not say how. The constraint version can describe such a pair, but the graph still has to supply its two numbers.</li>
+<li><strong>Agreement between probes.</strong> The three invariants are claimed, but the rule for switching probes is untested. The candidate is to store relations on the links, not values on the nodes, and to compose them: A to C is A to B followed by B to C. Where loops do not close, the answer depends on the route.</li>
+</ul>
+<h3 id="what-each-result-rests-on"><a href="#what-each-result-rests-on">What each result rests on</a></h3>
+<p>Every result in this note, with what it takes for granted, is on the <a href="results.html#quantum">results page</a>. Anything that sneaks in has to show up there.</p>
+<p>Two assumptions carry the most weight, because several results use them: ports hold pairs instead of plain values, and mixtures of distinctions are distinctions. The squared rule from chains uses neither, but it needs real numbers in the ports.</p>
+<h2 id="from-interpretation-to-explanation"><a href="#from-interpretation-to-explanation">From interpretation to explanation</a></h2>
+<p>It becomes an explanation when the graph’s own rules force the squared rule, or when it predicts something quantum mechanics does not. The routes below are suggestions. Route 7 looks the most promising, because the measurement it needs can be built, and the main gap left is why the odds belong to what the graph says. Routes 1 and 6 come next.</p>
+<h3 id="route-1-every-step-is-a-chain-of-distinctions"><a href="#route-1-every-step-is-a-chain-of-distinctions">Route 1: every step is a chain of distinctions</a></h3>
+<p>The squared rule follows if the only thing a probe can do is meet distinctions. A distinction is written as a symbol a with a<sup>2</sup> = 1: making it twice brings you back to where you started.</p>
+<p><strong>No other kind of step is available.</strong> A step that acted on everything equally would be undetectable from inside, so it is a choice of origin rather than a step. A step that alternates, such as swapping positive and negative, returns after two, which is what a<sup>2</sup> = 1 already says.</p>
+<p><strong>Every step has size 1 and can be undone.</strong> Take the chain a u, where a and u are distinctions. Run it backward and the pairs cancel from the middle outward: (a u)(u a) = a a = 1. Size does not have to be assumed.</p>
+<p><strong>Turns are made from pairs.</strong> If a and b are perpendicular, so that a b = -b a, then (a b)<sup>2</sup> = -1. The product generates a turn, and i is not put in by hand.</p>
+<p>The argument starts from a certain relation, not from certainty about any one thing. A probe cannot read its own state, so “the probe is certain about a” is not a valid starting point. What can be given is that two things definitely differ, which is a fact of the kind postulate 1 allows.</p>
+<p>Take the entangled pair. Let a be a distinction on one particle, and let c and d be perpendicular distinctions on the other. The only given is that a and c always disagree. Each alone is still 50/50.</p>
+<ol>
+<li><strong>Mix two perpendicular distinctions.</strong> The cross terms cancel, so (x c + y d)<sup>2</sup> = x<sup>2</sup> + y<sup>2</sup>.</li>
+<li><strong>Require the mixture to be a distinction.</strong> Its square must be 1, so x<sup>2</sup> + y<sup>2</sup> = 1. This is the fixed budget of squares. For a mixture at angle θ from c, x = cos(θ).</li>
+<li><strong>Use the certain relation.</strong> Since a and c always disagree, applying a c changes nothing observable. So a d and (a c)(a d)(a c) have the same average. But (a c)(a d)(a c) = -a d, so the average of a d equals its own negative and must be 0.</li>
+<li><strong>Add the averages.</strong> The average of a(x c + y d) is x times -1 plus y times 0, which is -cos(θ).</li>
+</ol>
+<p>That is the quantum correlation. The two sides disagree with probability (1 + cos(θ))/2 = cos<sup>2</sup>(θ/2), which is postulate 6 as used in the worked example. The algebra was checked in cott-ledger, with the mixtures (3/5, 4/5) and (5/13, 12/13).</p>
+<p>One constraint is not yet entanglement. An unentangled pair with a = 1 and c = -1 gives the same averages for a. The correlation for every pair of settings, and a CHSH number above 2, also need the second constraint: b and d always disagree.</p>
+<p>A single measurement follows the same argument, with c as the probe’s record: the record and the thing match, rather than the probe knowing the thing.</p>
+<h4 id="angles-from-loops"><a href="#angles-from-loops">Angles from loops</a></h4>
+<p>Perpendicularity does not have to be assumed. It follows from a chain of distinctions that closes. If (a b)<sup>2</sup> = -1, then a b = -b a.</p>
+<p>Other closing chains give other angles. If (a m)<sup>4</sup> = -1, cott-ledger finds (a m + m a)<sup>2</sup> = 2. Half of a m + m a is the cosine between a and m, so its size is 0.707. That is 45 degrees (or 135), the setting where CHSH reaches 2.828. In general, the simplest loop that closes with a minus sign after n rounds gives an angle of 1/n of a half turn.</p>
+<h4 id="four-values-and-two-ways-to-undo"><a href="#four-values-and-two-ways-to-undo">Four values and two ways to undo</a></h4>
+<p>The sign flip may come from there being two ways to undo something. Postulate 3 takes the quotient b/a as the physical state. Spin down has a = 0, so the quotient needs a value for 1/0, called ω. The values 0, 1, ω and -1 are then four evenly spaced directions. As in <a href="https://github.com/sibarum/cott-lean">cott-lean</a>, T(p, q) is the pair with ratio p/q, kept unreduced:</p>
+<div class="sheet"><table>
+<tr><th>Value</th><th>Pair</th><th>Spin direction</th><th>Opposite</th></tr>
+<tr><td>0</td><td>T(0, 1)</td><td>up, 0°</td><td>ω</td></tr>
+<tr><td>1</td><td>T(1, 1)</td><td>right, 90°</td><td>-1</td></tr>
+<tr><td>ω</td><td>T(1, 0)</td><td>down, 180°</td><td>0</td></tr>
+<tr><td>-1</td><td>T(-1, 1)</td><td>left, 270°</td><td>1</td></tr>
+</table></div>
+<p>Each way to undo is a distinction, because doing it twice changes nothing:</p>
+<ul>
+<li><strong>Negation</strong> undoes adding. It swaps 1 and -1, and leaves 0 and ω alone.</li>
+<li><strong>Reciprocal</strong> undoes multiplying. It swaps 0 and ω, and leaves 1 and -1 alone.</li>
+</ul>
+<p>The order of the two matters, but only in the pair. Negating first turns T(p, q) into T(q, -p). Taking the reciprocal first gives T(-q, p). The ratios are equal and the pairs differ by a sign, so a b = -b a, and no ratio can show it.</p>
+<p>Doing both sends every value to its opposite, like the flip at the emitter. Doing both twice restores every value but turns the pair into minus itself, so the combined step squares to -1. This uses no law about 0 × ω, only swapping two entries and changing a sign.</p>
+<p>Two limits remain. These four directions alone never pass 2 in the CHSH test: the settings that reach 2.828 lie halfway between them, at values such as √2 - 1. And nothing here explains why probabilities are squares.</p>
+<h4 id="why-squares-the-same-whole-in-both-views"><a href="#why-squares-the-same-whole-in-both-views">Why squares: the same whole in both views</a></h4>
+<p>The squared rule follows if a whole stays the same whole however it is divided. Cut an apple differently and there is still one apple.</p>
+<p>A pair (p, q) can be seen in two views: as (p, q), or as (p + q, p - q). The second view swaps the values {0, ω} with {1, -1}. Assume two things:</p>
+<ol>
+<li><strong>A part’s weight depends only on that part.</strong> Call it w(p), with no assumption about its form.</li>
+<li><strong>The total weight is the same in both views,</strong> up to one fixed scale factor.</li>
+</ol>
+<p>Then, for all fractions, either every weight is equal or w(p) = p<sup>2</sup> × w(1). The first case makes every outcome 50/50. The second is the squared rule: the odds are p<sup>2</sup> to q<sup>2</sup>, which gives cos<sup>2</sup>(θ/2). The proof was <a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Whole.lean">checked in Lean</a>.</p>
+<p>This table shows how much the total grows from the first view to the second when w(p) = p<sup>k</sup>:</p>
+<div class="sheet"><table>
+<tr><th>Power k</th><th>Pair (1, 0)</th><th>Pair (1, 1)</th><th>Pair (2, 1)</th></tr>
+<tr><td>1</td><td>×2</td><td>×1</td><td>×1.33</td></tr>
+<tr><td>2</td><td>×2</td><td>×2</td><td>×2</td></tr>
+<tr><td>3</td><td>×2</td><td>×4</td><td>×3.11</td></tr>
+<tr><td>4</td><td>×2</td><td>×8</td><td>×4.82</td></tr>
+</table></div>
+<p>This does not use the claim that averages add. Three assumptions remain:</p>
+<ul>
+<li><strong>The whole does not depend on the view.</strong> The other powers survive if the total is rescaled separately in each view, as in the walk with power k. Being able to undo a change of view is not enough, because that holds for every k. The scale factor must also be the same for pairs of every size. If only pairs with p<sup>2</sup> + q<sup>2</sup> = 1 are compared, some other rules pass too.</li>
+<li><strong>A weight ignores the other part.</strong></li>
+<li><strong>Parts combine by adding,</strong> as in (p + q, p - q).</li>
+</ul>
+<p>The mathematics is close to known results. Among p-norms, <a href="https://en.wikipedia.org/wiki/Parallelogram_law">only p = 2 satisfies the parallelogram law</a>, which is the second assumption in another form. <a href="https://arxiv.org/abs/quant-ph/0401062">Aaronson</a> showed that replacing the 2-norm in quantum mechanics with another p-norm leaves no nontrivial linear maps that preserve it.</p>
+<h4 id="what-still-needs-a-reason"><a href="#what-still-needs-a-reason">What still needs a reason</a></h4>
+<ul>
+<li><strong>Perpendicular distinctions flip sign when swapped</strong> (c d = -d c). This follows if the chain c d closes with a minus sign after two rounds. Route 3 gives a small graph where this happens: a loop of four constraints that restores every value must close with a minus sign. What still needs a reason is why the graph would contain such loops.</li>
+<li><strong>Mixtures of distinctions are distinctions.</strong> This is where smooth turning comes from. <a href="https://arxiv.org/abs/quant-ph/0101012">Hardy’s derivation of quantum theory</a> shows how much rests on it: dropping the word “continuous” from his fifth axiom gives classical probability instead. A single mixture already forces the sign flip above: if a, b and (3a + 4b)/5 are all distinctions, cott-ledger finds a b = -b a.</li>
+<li><strong>Averages add</strong>, even for distinctions that cannot be measured together. This is the weakest point of this route. In this argument it is the step that selects k = 2, because the other powers satisfy steps 1 to 3 as well. Two other arguments in this note select k = 2 without it: measurements with three outcomes, and the same whole in both views. Von Neumann assumed it in 1932 when arguing against hidden variables, and <a href="https://arxiv.org/pdf/1805.10311">Grete Hermann in 1935 and later John Bell</a> identified it as a gap. Their objection concerns values that exist before measurement, which postulate 5 denies. A possible reason is <a href="https://plato.stanford.edu/entries/qt-quantlog/#ProbMeasGleaTheo">Gleason’s theorem</a>. In a state space of more than two dimensions, it is enough that probabilities add for outcomes that can be tested together. The squared rule then follows. One two-state particle is too small, but a pair has four dimensions. The pair must also allow joint questions, such as a c together with b d, because <a href="https://arxiv.org/abs/quant-ph/0002058">separate questions to each particle need not be enough</a> for two-state systems. The graph would still have to produce the state space.</li>
+<li><strong>Making a settled distinction again changes nothing.</strong> Step 3 uses a c in two roles: as a question whose answer is certain, and as a step that acts. The rule a<sup>2</sup> = 1 does not link the two roles, so the link is a separate assumption.</li>
+<li><strong>The first certain relation has a source.</strong> In the pair, the emitter supplies it. In the graph, something has to create two nodes that definitely differ. That may be what drawing a distinction is.</li>
+</ul>
+<p>The fixed budget itself is not a new idea. <a href="https://ar5iv.labs.arxiv.org/html/0905.0653">Brukner and Zeilinger</a> start from a fixed amount of information shared between complementary measurements. Here the budget is derived from a<sup>2</sup> = 1 instead.</p>
+<h3 id="route-2-consistency-inside-a-larger-graph"><a href="#route-2-consistency-inside-a-larger-graph">Route 2: consistency inside a larger graph</a></h3>
+<p>The squared rule may follow from requiring that a node’s probabilities stay the same when it is treated as part of a larger graph. For ordinary quantum systems, <a href="https://arxiv.org/html/2511.15607v1">Fiorentino and Weigert</a> show that a requirement of this kind recovers the rule for a single qubit. Their proof assumes the usual complex state spaces, so the graph would have to produce those first.</p>
+<h3 id="route-3-get-the-spinor-from-the-loops"><a href="#route-3-get-the-spinor-from-the-loops">Route 3: get the spinor from the loops</a></h3>
+<p>The spinor should come from the graph’s update rules. Carry a state around closed loops and collect all the resulting changes. If they fill out the smooth group of spinor rotations, called SU(2), then the spinor, the number i and the 720-degree return come with it. If they form only a finite group, the graph has preferred directions, which experiments could look for.</p>
+<p>Constraints already supply the number i. Add a third distinction e, perpendicular to both a and b. Then i = a b e squares to -1 and commutes with a, b and e, so it behaves as an ordinary number. “Why three directions”, below, looks at why there is a third direction and no fourth.</p>
+<p>This also gives postulate 1’s remark about i and -i a consequence. Let f be the third direction on the other particle, and let both particles use the same i. Then e f = -(a c)(b d). The pair can disagree in all three directions, but it cannot agree in all three.</p>
+<h4 id="loops-of-and"><a href="#loops-of-and">Loops of + and ×</a></h4>
+<p>Here is a graph small enough to work out in full. Make every + and every × a constraint with three ports: two for the inputs, and a big one for the sum or product. Constraints join at shared ports, with + and × taking turns around each gap. Take a gap where every big port points outward, and walk around it. Each constraint is then a step:</p>
+<ul>
+<li><strong>Step a, past a + with c in its big port,</strong> sends x to c - x.</li>
+<li><strong>Step b, past a × with 1 in its big port,</strong> sends x to 1/x.</li>
+</ul>
+<p>Acting on pairs T(p, q), as in Route 1, the steps obey:</p>
+<p class="eq">a<sup>2</sup> = 1, b<sup>2</sup> = 1, a b + b a = c</p>
+<p>So both steps are distinctions, and the number in the + port sets the angle between them: c is twice its cosine. At c = 0 the steps are negation and reciprocal, and a b = -b a. At c = 6/5 the angle is that of the mixture (3/5, 4/5).</p>
+<p>A full walk can restore every value and still turn the pair into minus itself. If every + port around the gap holds the same c, this happens at:</p>
+<div class="sheet"><table>
+<tr><th>Constraints around the gap</th><th>Surface they tile</th><th>c</th><th>Angle</th></tr>
+<tr><td>4</td><td>sphere</td><td>0</td><td>90°</td></tr>
+<tr><td>6</td><td>flat plane</td><td>1</td><td>60°</td></tr>
+<tr><td>8</td><td>hyperbolic plane</td><td>√2 or -√2</td><td>45° or 135°</td></tr>
+</table></div>
+<p>With four constraints nothing else is possible: if the walk restores every value, then c = 0 and the sign is minus. With six or eight, other values of c close with a plus sign. <a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Ports.lean">cott-lean proves the minus signs</a>.</p>
+<p>Three limits remain:</p>
+<ul>
+<li><strong>The 1 in each × port is a choice.</strong> Nothing in the graph requires it yet.</li>
+<li><strong>Neighboring gaps affect each other.</strong> On the sphere, a + port that holds 0 is also the big port of a × at the opposite gap, where dividing 0 by x loses x. So both gaps cannot be perpendicular at once.</li>
+<li><strong>Ordinary numbers give only two perpendicular directions.</strong> Three loops cannot all square to -1 when the ports hold ordinary numbers. A third direction needs i, as “Why three directions” explains below.</li>
+</ul>
+<h4 id="a-shared-port-is-an-entangled-pair"><a href="#a-shared-port-is-an-entangled-pair">A shared port is an entangled pair</a></h4>
+<p>The same graph supplies pairs. Follow the two ends of one shared port, and call the values met there x and y. With x = p/q and y = r/s, the port relates them by a table that reads p s - q r. It reads 0 exactly when x = y. Now make a step at each end:</p>
+<ul>
+<li><strong>The two ends are separate.</strong> Steps at different ends can be made in either order, so a c = c a.</li>
+<li><strong>The relation is certain.</strong> Make the same distinction at both ends, and the table turns into minus itself. This holds for every distinction except plain 1 and -1, which gives a c = -1 and b d = -1. Those are the two constraints that define P. <a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Ports.lean">The minus sign is proved</a>. What it means is worked out next.</li>
+</ul>
+<p><strong>A minus sign means “always disagree” if a reading of 0 never occurs.</strong> A distinction has two answers, and each is a value it leaves alone. Assume that where the table reads 0, those two values never occur together. Then <a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Reading.lean">cott-lean proves</a> that a minus sign says exactly this: the same answer never occurs at both ends. A plus sign says that different answers never occur.</p>
+<p>So a shared port is not one value seen twice. It is the relation that rules out the same value at both ends, whichever distinction is made. No other table is certain for every distinction, apart from its size. That is why two ends can disagree about everything but cannot agree about everything, and it is the flip at the emitter in the worked example.</p>
+<p>Nothing else is chosen here: the worked example’s pair is what a shared port already is. Joining the two ends through a constraint with a number in its third port gives other pairs:</p>
+<div class="sheet"><table>
+<tr><th>The table reads 0 when</th><th>Negation at both ends</th><th>Reciprocal at both ends</th></tr>
+<tr><td>x = y</td><td>disagree</td><td>disagree</td></tr>
+<tr><td>x + y = 0</td><td>disagree</td><td>agree</td></tr>
+<tr><td>x × y = 1</td><td>agree</td><td>disagree</td></tr>
+<tr><td>x × y = -1</td><td>agree</td><td>agree</td></tr>
+</table></div>
+<p>Other products give partially entangled pairs, except 0 and ω, which give no entanglement. With x × y = 1/2, the two averages have sizes 3/5 and 4/5, as in the partially entangled pair above. Those sizes were worked out with the squared rule, so this example assumes it.</p>
+<p>A port that holds a whole number k is a certain relation too: it settles the mixture with parts (k<sup>2</sup> - 1)/(k<sup>2</sup> + 1) and 2k/(k<sup>2</sup> + 1). For k = 2 that is (3/5, 4/5), the relation Route 7 needs on its second pair.</p>
+<p><a href="https://arxiv.org/abs/1103.2812">Coecke, Kissinger, Merry and Roy</a> and <a href="https://arxiv.org/abs/1501.07082">Hadzihasanovic</a> already built a graph language for quantum states from + and ×. It is a guide here, not an input: its rule for joining ports adds amplitudes, which this note is trying to explain.</p>
+<p>Three things are still assumed:</p>
+<ul>
+<li><strong>Pairs, not just values.</strong> The minus sign lives in the pair T(p, q). A port that held only the ratio p/q would lose it.</li>
+<li><strong>Which ports hold numbers.</strong> Something has to set them.</li>
+<li><strong>How a relation becomes odds.</strong> The graph gives relations. The first step is the rule that a reading of 0 never occurs. The odds in between still need the assumptions of Route 7.</li>
+</ul>
+<h4 id="why-three-directions"><a href="#why-three-directions">Why three directions</a></h4>
+<p>The number of perpendicular directions depends on what values a port can hold:</p>
+<div class="sheet"><table>
+<tr><th>Values in the port</th><th>Perpendicular directions</th></tr>
+<tr><td>ordinary numbers</td><td>2</td></tr>
+<tr><td>numbers that include i</td><td>3</td></tr>
+<tr><td>quaternions, where the order of × matters</td><td>5</td></tr>
+</table></div>
+<p>Two separate facts are behind this:</p>
+<ul>
+<li><strong>Never a fourth.</strong> Suppose a × treats its two small ports alike, so A × B = B × A, and every value except 0 can be divided by. Then anything perpendicular to both a and b is a value times a b. Two such things are never perpendicular to each other, so there is room for only one more direction.</li>
+<li><strong>A third exactly when i exists.</strong> That third direction is i a b, and it is a distinction only if i<sup>2</sup> = -1.</li>
+</ul>
+<p>So three is the most a graph like this allows, and it is reached when the graph supplies i. There are two known ways to supply it. A loop with -1 in each of its four outer ports can only close if i exists. Or a second port of ordinary numbers can do it: on two ports there are three perpendicular directions, and a b e is the quarter turn of the second port. In that picture i is not a new number, and two particles that use the same i share that second port.</p>
+<p>The algebra is standard, and <a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Directions.lean">checked in cott-lean</a>. What still needs a reason is why the graph supplies i. This also counts the directions of a spin. That they match the three directions of space is not derived here.</p>
+<h3 id="route-4-a-principle-that-stops-at-2-828"><a href="#route-4-a-principle-that-stops-at-2-828">Route 4: a principle that stops at 2.828</a></h3>
+<p>Banning messages is not enough, since that alone allows CHSH values up to 4. A stronger principle, <a href="https://arxiv.org/pdf/1208.3744">information causality</a>, does give the quantum limit: receiving m bits cannot give access to more than m bits of someone else’s data. Showing that the graph obeys it would explain the limit without assuming the squared rule.</p>
+<h3 id="route-5-a-different-prediction"><a href="#route-5-a-different-prediction">Route 5: a different prediction</a></h3>
+<p>If the graph is discrete, the cosine may be only approximate. Working out the size of the deviation, and how it depends on the graph’s scale, would make the theory testable. A deviation already excluded by experiment would rule that version out.</p>
+<p>One version of this comes from the loops in Route 1. If only chains that close are allowed, every angle is a fraction of a turn, and a mixture such as (3/5, 4/5) never occurs exactly. Fractions of a turn can come as close as desired to any angle, so experiments could only tell the difference if the graph limits how long a loop can be. Whether the graph is built from mixtures, from closing loops or from both is still open. Mixtures such as (3/5, 4/5) keep every value a fraction, while loops bring in values such as √2 and √3.</p>
+<h3 id="route-6-whether-order-matters"><a href="#route-6-whether-order-matters">Route 6: whether order matters</a></h3>
+<p>The gap between classical and quantum correlations can be traced to one question: does the order of measurements on the same particle matter? Let S = a(c + d) + b(c - d) be the CHSH combination, where each symbol squares to 1 and symbols on different particles can be swapped freely. From those constraints alone, cott-ledger confirms:</p>
+<p class="eq">S<sup>2</sup> = 4 - (ab - ba)(cd - dc)</p>
+<ul>
+<li><strong>If order never matters</strong>, both brackets are 0. Then S<sup>2</sup> = 4, and the limit is 2.</li>
+<li><strong>If order matters</strong>, each bracket has size at most 2. Then S<sup>2</sup> is at most 8, and the limit is 2.828.</li>
+</ul>
+<p>This is a known argument for the quantum limit, due to Tsirelson. What the graph could add is a reason why order matters: every interaction changes the probe, so the second measurement meets a different probe than the first would have.</p>
+<p>Two things are still missing:</p>
+<ul>
+<li><strong>A selector.</strong> The same calculator builds many other number systems just as easily, so something must pick this one. Requiring every nonzero element to be undoable is too strong, because (1 - ac)(1 + ac) = 0 and entangled pairs would be forbidden. The better requirement is that every step is a chain of distinctions, as in Route 1.</li>
+<li><strong>The cross rules.</strong> The line a c = c a is what makes a and c belong to separate particles. In a graph of + and ×, the two ends of a shared port are separate in this sense (Route 3).</li>
+</ul>
+<h3 id="route-7-measurements-with-three-outcomes"><a href="#route-7-measurements-with-three-outcomes">Route 7: measurements with three outcomes</a></h3>
+<p>The squared rule follows if the graph can make measurements that end in three balanced outcomes, one for every angle, given that the odds depend only on the relation and messages cannot be sent. A single distinction has only two outcomes, so something has to be added. <a href="https://github.com/sibarum/cott-lean/blob/develop/CliffordMachine/Rotors.lean">cott-lean settles two cases</a>:</p>
+<ul>
+<li><strong>Choosing at random is not enough.</strong> A coin that picks between two-outcome measurements never produces the one with three directions 120° apart (<code><a href="https://github.com/sibarum/cott-lean/blob/develop/CliffordMachine/Rotors.lean">trine_not_polarCoin</a></code>).</li>
+<li><strong>One extra path is enough.</strong> Optics gets that measurement by letting polarization interfere with a single empty path (<code><a href="https://github.com/sibarum/cott-lean/blob/develop/CliffordMachine/Rotors.lean">trineRow_orthonormal</a></code>).</li>
+</ul>
+<h4 id="a-three-outcome-measurement-from-two-pairs"><a href="#a-three-outcome-measurement-from-two-pairs">A three-outcome measurement from two pairs</a></h4>
+<p>In place of the empty path, take a second pair of distinctions. Let a, b be the first pair and g, h the second. Swapping the order flips the sign within a pair and changes nothing across pairs. One relation on the second pair is certain:</p>
+<p class="eq">3/5 g + 4/5 h = 1</p>
+<p>Then ask at most two questions:</p>
+<ol>
+<li><strong>M = 3/5 g - 4/5 a h.</strong> If M = -1, stop. This is outcome 1.</li>
+<li><strong>W = b g,</strong> asked only if M = 1. Its two answers are outcomes 2 and 3.</li>
+</ol>
+<p>M and W each square to 1, so both are distinctions. Their order does not matter, so they can be asked together. The three outcomes exclude each other and add up to 1. Seen by a and b alone, they are:</p>
+<div class="sheet"><table>
+<tr><th>Outcome</th><th>Weight</th><th>Direction</th></tr>
+<tr><td>1</td><td>8/25</td><td>(1, 0)</td></tr>
+<tr><td>2</td><td>17/50</td><td>(-8/17, 15/17)</td></tr>
+<tr><td>3</td><td>17/50</td><td>(-8/17, -15/17)</td></tr>
+</table></div>
+<p>These balance exactly. cott-ledger confirms every step, and does so for any mixture (c, s) with c<sup>2</sup> + s<sup>2</sup> = 1 in place of (3/5, 4/5). Varying c and s gives the whole family that the proof needs. A single one of these measurements rules out the other powers shown, but not every possible rule.</p>
+<p><strong>This selects k = 2 without assuming the weights.</strong> For each power, let outcome 1 occur as often as it must for B, measuring along direction 1, to read - half the time. Then let B measure along direction 2 instead:</p>
+<div class="sheet"><table>
+<tr><th>Power k</th><th>Outcome 1 must occur</th><th>B along direction 2 reads -</th></tr>
+<tr><td>1</td><td>1/5</td><td>113/184, about 0.614</td></tr>
+<tr><td>2</td><td>8/25</td><td>1/2</td></tr>
+<tr><td>3</td><td>49/125</td><td>about 0.414</td></tr>
+<tr><td>4</td><td>272/625</td><td>about 0.353</td></tr>
+</table></div>
+<p>Only k = 2 gives 1/2 both times. For the others, A could send a message however often the outcomes occur.</p>
+<p><strong>The whole family forces the squared rule.</strong> <a href="https://github.com/sibarum/cott-lean/blob/develop/CliffordMachine/ThreeOutcomes.lean">cott-lean proves this</a> (<code>rule_of_outcomes</code>) without assuming how often each outcome occurs. Let E(θ) be the correlation at angle θ, with one side’s labels flipped so that equal settings agree. If A’s choice never shows at B, the unknown frequencies cancel and leave:</p>
+<p class="eq">E(β + φ) + E(β - φ) = 2 E(φ) E(β)</p>
+<p>This is the addition rule of the cosine. By itself it also allows faster waves such as cos(3θ). Those would need an outcome to occur a negative fraction of the time, so only E(θ) = cos(θ) is left, and the odds of agreement are cos<sup>2</sup>(θ/2).</p>
+<p><strong>Fractions are enough.</strong> <a href="https://github.com/sibarum/cott-lean/blob/develop/CliffordMachine/Fractions.lean">cott-lean also proves the rule from fractions alone</a> (<code>fractions_enough</code>), at every angle whose cosine and sine are both fractions. Each measurement says two things about its angle: E(2θ) = 2 E(θ)<sup>2</sup> - 1, and E(θ) has the same sign as cos(θ). The cosine doubles in the same way. So if E differed from it, the difference would double each time the angle did, until the signs disagreed.</p>
+<p>This needs a measurement for every fraction c from 0 to 1, and s = √(1 - c<sup>2</sup>) is not always a fraction. The way around it is to replace s h with a mixture of up to four distinctions, all perpendicular to g and to each other. Four fractions are always enough, because every whole number is a sum of four squares. Three ports can hold these four distinctions together with g.</p>
+<p>Where the ingredients come from:</p>
+<ul>
+<li><strong>A second pair, separate from the first.</strong> Ports in a graph of + and × supply this (Route 3).</li>
+<li><strong>One certain relation on that pair.</strong> A port that holds 2 supplies exactly 3/5 g + 4/5 h = 1. What sets it to 2 is open.</li>
+<li><strong>Mixtures of distinctions are distinctions,</strong> as in Route 1. Fractions are enough, but some of them need up to four extra perpendicular distinctions in place of h. Building those from constraints is still open.</li>
+</ul>
+<h4 id="building-the-questions-from-constraints"><a href="#building-the-questions-from-constraints">Building the questions from constraints</a></h4>
+<p>M and W ask about two ports at once. Let x be the port of the pair a, b, and t the port of the pair g, h, which holds 2. Outcomes 2 and 3 are then relations between x and t, like the relation of a shared port. One is a chain of four constraints, and the other is the same with -x in place of x:</p>
+<ol>
+<li>t × 2 = τ</li>
+<li>v + 1 = τ</li>
+<li>v × w = 2</li>
+<li>w + 1 = x</li>
+</ol>
+<p>The chain says x (2t - 1) = 2t + 1. Outcome 1 is simpler: a plain value at each port, with no relation between them. A fourth outcome is possible in principle, but it never occurs while t holds 2. The same works with any whole number k above 1 in place of 2, in the port t and in step 1.</p>
+<p><strong>No amplitudes are added to build the outcomes, or to say that they exclude each other.</strong> Two relations exclude each other when the loop through both, out by one and back by the other, returns after two rounds. That makes the loop a distinction, up to size. <a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Joint.lean">cott-lean proves the chain and the loops</a>.</p>
+<p><strong>Something is added in one place: the claim that these are all the outcomes.</strong> The four add up to everything only if their tables of numbers are added together. So the assumption that remains is that exactly one of the outcomes occurs. The proof of the squared rule uses it when it lets the three frequencies add up to 1.</p>
+<h4 id="the-whole-argument-in-one-theorem"><a href="#the-whole-argument-in-one-theorem">The whole argument in one theorem</a></h4>
+<p>The squared rule for a shared port now follows from one list of assumptions, <a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/SquaredRule.lean">checked in Lean from start to finish</a> (<code>squared_rule</code> in cott-lean). Let one end be asked “is it u = p/q, or its opposite?” and the other “is it v = r/s, or its opposite?”, where p, q, r and s are fractions and the opposite of p/q is -q/p. The theorem assumes:</p>
+<ol>
+<li><strong>A reading of 0 never occurs.</strong> If p s - q r = 0, u and v never occur together.</li>
+<li><strong>Exactly one answer occurs at each end,</strong> and how often is never negative.</li>
+<li><strong>The odds belong to the relation.</strong> They depend on the values and not on the sizes of the pairs. Turning or mirroring both ends alike changes nothing.</li>
+<li><strong>Three-outcome questions have some odds.</strong> Nothing is said about what they are.</li>
+<li><strong>No messages.</strong> The other end cannot tell whether such a question was asked.</li>
+<li><strong>An outcome counts as what it says.</strong> If an outcome comes to “this end is u”, given the certain relation on the extra ports, it leaves the other end as the answer u would.</li>
+</ol>
+<p>Then u and v occur together this often:</p>
+<p class="eq">(p s - q r)<sup>2</sup> / (2 (p<sup>2</sup> + q<sup>2</sup>) (r<sup>2</sup> + s<sup>2</sup>))</p>
+<p>That is the square of what the port reads, as a share of the four squares for the four pairs of answers. Writing it as one theorem settled four things:</p>
+<ul>
+<li><strong>Two assumptions were easy to miss.</strong> Numbers 3 and 6 were spread through the text, and both are needed by the proof as it stands. They turn out to be one assumption, as shown below.</li>
+<li><strong>One assumption is gone.</strong> The questions exist for every fraction c from 0 up to 1, because the theorem builds them from three extra ports. Their outcomes are the values ω, c and -c. That uses tables of numbers. Building them from constraints alone is still open.</li>
+<li><strong>The list does not contradict itself.</strong> The squared rule meets all six.</li>
+<li><strong>The first and the last three do real work.</strong> Without number 1, equal odds for everything would pass. Without 4 to 6, the cube of the cosine in place of the cosine would pass.</li>
+</ul>
+<p>Number 1 is also the squared rule’s own simplest case, because 0<sup>2</sup> = 0. So one point of the curve is still put in by hand, and the theorem supplies the rest.</p>
+<h4 id="why-a-reading-of-0-never-occurs"><a href="#why-a-reading-of-0-never-occurs">Why a reading of 0 never occurs</a></h4>
+<p>Number 1 on that list <a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Never.lean">follows from two plainer statements about a shared port</a> (<code>zero_never</code> in cott-lean):</p>
+<ul>
+<li><strong>The port rules something out.</strong> At least one pair of values never occurs.</li>
+<li><strong>What it rules out is settled by the port.</strong> Walk both ends past the same + or the same ×. The port’s table stays the same, apart from its size. So a pair of values that never occurs becomes another pair that never occurs.</li>
+</ul>
+<p>Steps like these can bring any two different values to any other two. So the port itself can tell only two kinds of pair apart: the same value, or different values. This is the “match or differ” of the first postulate. The port cannot rule out all different values, because then no answers would be left to occur. So it rules out the same value, which is a reading of 0.</p>
+<p>Only what never occurs has to survive these steps. The odds in between can change, because a step such as x → 1 - x also moves the opposite of a value.</p>
+<p><strong>Without the rule, exactly one number is left open.</strong> With numbers 2 to 6 alone, the correlation between the ends must be -l cos(θ), where l is a strength from -1 to 1. Every such l is allowed. The squared rule is l = 1, and l = 0 means the ends are unrelated. If anything at all is ruled out, l must be 1 or -1. The second statement then excludes -1, which would rule out opposite values.</p>
+<p>So the shape of the curve does not depend on this rule. Only its strength does. What is still assumed is that a port rules something out, or in other words that its relation has full strength. One reading is that this is what makes it a relation, since a fact that excludes nothing says nothing. That is an argument, not a proof.</p>
+<h4 id="the-same-relation-has-the-same-odds"><a href="#the-same-relation-has-the-same-odds">The same relation has the same odds</a></h4>
+<p><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Same.lean">Numbers 3 and 6 on the list are one assumption</a> (<code>squared_rule_of_same</code> in cott-lean). Think of what the far end is related to as a table, and of the odds at the far end as belonging to that table. Then assume:</p>
+<ul>
+<li><strong>If two tables read the same after renaming, their odds are the same.</strong> A renaming turns or mirrors things. It can also add something that the far end is not related to.</li>
+</ul>
+<p>Both old assumptions follow:</p>
+<ul>
+<li><strong>Turning or mirroring both ends alike changes nothing,</strong> because the table of a shared port stays the same, apart from its size. That each end alone gives 50/50 follows too.</li>
+<li><strong>An outcome that says “this end is u” counts as the answer u.</strong> It leaves the far end with the same table as the answer u does, plus a part that the far end is not related to.</li>
+</ul>
+<p>The list is now shorter: a port rules something out and settles what, exactly one answer occurs at each end, the same relation has the same odds, and three-outcome questions have some odds and send no messages. The squared rule still meets all of it.</p>
+<p><strong>This also brings out an assumption that was hidden in number 6.</strong> To say what table an outcome leaves, the outcome, the certain relation and the port have to be joined, and tables are joined by multiplying and adding. That is the rule for adding amplitudes. It is not the squared rule, and no odds are read from it, but it is a large part of quantum mechanics, so it needs a reason. The next section gives most of one.</p>
+<h4 id="why-tables-are-joined-by-adding"><a href="#why-tables-are-joined-by-adding">Why tables are joined by adding</a></h4>
+<p>A relation such as x + y = z only says where its table reads 0. So ask when two relations that meet hold together, without adding anything up. Two rules are enough, and <a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Joining.lean">cott-lean proves that each forces the added table</a> (<code>chain_forced</code> and <code>loop_forced</code>):</p>
+<ul>
+<li><strong>One shared port: some value there fits both relations.</strong> Going past two + constraints turns x into 1 - x and then into 3 - (1 - x) = x + 2. That is plain substitution. Written with pairs, it is the same as multiplying along each route through the middle port and adding the routes.</li>
+<li><strong>A second shared port closes a loop: the loop returns after two rounds, but not after one.</strong> Go out by one relation and back by the other. The added number is 0 exactly when that happens, apart from size, or when the loop goes nowhere.</li>
+</ul>
+<p>This works because where a table reads 0 settles the whole table, apart from its size. That holds for any number of ports, and it is enough to try plain values, one at each port. So the added table is the only one that obeys the rules.</p>
+<p>The first rule is not enough by itself. With two shared ports, some values can fit both relations when the two are the same, and also when they exclude each other. Telling those cases apart takes the loop.</p>
+<p>So adding amplitudes is no longer a separate assumption. In its place is the rule for loops, which this note already used to say when two outcomes exclude each other. The next section gives a reason for that rule. That relations are tables of pairs in the first place follows for graphs without loops, as shown in “The squared rule without tables”. For loops it still needs a reason.</p>
+<h4 id="why-a-loop-that-returns-after-two-rounds-reads-0"><a href="#why-a-loop-that-returns-after-two-rounds-reads-0">Why a loop that returns after two rounds reads 0</a></h4>
+<p><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Closing.lean">The loop rule follows from one statement</a> (<code>closing_forced</code> in cott-lean): <strong>what the values round a loop are called is not a fact.</strong> This is the first postulate again, that a label on one thing alone is not a fact.</p>
+<ol>
+<li>A loop that returns after two rounds but not one is a distinction, apart from its size. Going round once keeps one of its two answers and turns the other into minus itself.</li>
+<li>Rename the values so that the two answers trade places. The loop becomes minus itself. Lean confirms that this is possible for exactly these loops, and for a loop that goes nowhere.</li>
+<li>Names are not facts, so the reading cannot change.</li>
+<li>But a table changes sign when the pair at any one of its ports does, so minus the loop must read minus the number.</li>
+<li>The only number equal to minus itself is 0.</li>
+</ol>
+<p>Nothing is added up in this argument. It also settles the rest of the table: if closing a loop leaves a table at all, it is the added one, apart from its size.</p>
+<p>The argument needs at least one other port on the graph, because that is where the sign is changed. What it still assumes is that relations are tables of pairs, and that closing a loop leaves another table. All the adding now comes from there: a table is linear in the pair (p, q) at each port, as + and × are.</p>
+<h4 id="the-squared-rule-without-tables"><a href="#the-squared-rule-without-tables">The squared rule without tables</a></h4>
+<p>The squared rule for a shared port <a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Chains.lean">also follows from chains of constraints and plain values</a>, with no tables, no sign changes and no adding (<code>squared_rule_of_chains</code> in cott-lean). Two facts make this possible:</p>
+<ul>
+<li><strong>A graph without loops is a table by itself.</strong> Join + and × constraints one port at a time, and say only that some value at each shared port fits both sides. Every relation built this way is a table, linear in the pair at each port. With one open port, it settles exactly one value or holds everywhere.</li>
+<li><strong>The three outcomes close no loop.</strong> Outcomes 2 and 3 are the chains above, and outcome 1 is a plain value. Joining any of them to the shared port leaves one value settled at the far end.</li>
+</ul>
+<p>A loop is where tables stop being automatic. Closing × on itself gives y × y = x, which holds only when x is a square, and no table reads 0 exactly there.</p>
+<p>The theorem assumes:</p>
+<ol>
+<li><strong>What the graph settles never occurs</strong> at the far end.</li>
+<li><strong>Exactly one of a value and its opposite occurs,</strong> and how often is never negative.</li>
+<li><strong>Names are not facts.</strong> Renaming the values changes no odds, as long as opposites stay opposites.</li>
+<li><strong>The three outcomes have some odds and send no messages.</strong> Nothing is said about what the odds are.</li>
+</ol>
+<p>The sum p<sup>2</sup> + q<sup>2</sup> is not put in. The opposite of p/q is -q/p, and the only renamings that keep opposites opposite are turns and mirrors. The squares come from there. The squared rule meets all four assumptions, so they do not contradict each other.</p>
+<p>Two things are the price:</p>
+<ul>
+<li><strong>Ports hold real numbers.</strong> With fractions alone, a chain with one number k in its port is not known to reach enough angles. The theorem for fractions above still uses tables.</li>
+<li><strong>The three outcomes make up one question.</strong> This theorem assumes it. The next section derives it.</li>
+</ul>
+<h4 id="why-exactly-one-of-the-three-occurs"><a href="#why-exactly-one-of-the-three-occurs">Why exactly one of the three occurs</a></h4>
+<p><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/TwoAnswers.lean">Exactly one of the three outcomes occurs because each of two questions has two answers</a> (<code>asks_of_forks</code> in cott-lean). Give the near end one more port y, and wire r/z + s/y = 1/x, where x is the shared port. That is one + and three × constraints, with no loop. Then ask whether y is 0 or its opposite 1/0, and after that ask z:</p>
+<div class="sheet"><table>
+<tr><th>y</th><th>then z</th><th>The graph says</th><th>Outcome</th></tr>
+<tr><td>1/0</td><td>1</td><td>x = 1/r</td><td>2</td></tr>
+<tr><td>1/0</td><td>-1</td><td>x = -1/r</td><td>3</td></tr>
+<tr><td>0</td><td>1/0</td><td>x = 0</td><td>1</td></tr>
+<tr><td>0</td><td>0</td><td>nothing, every x fits</td><td>never occurs</td></tr>
+</table></div>
+<p>So “exactly one of three” is “exactly one of a value and its opposite”, used twice. No loop is needed to say that the outcomes exclude each other, and no tables are added to say that they are all there is. The squared rule follows as before.</p>
+<p>Two assumptions take the place of “one question”:</p>
+<ol>
+<li><strong>A value found at a port acts as a port that holds it.</strong></li>
+<li><strong>Some number s leaves the far end as it was.</strong> For each r between 0 and 1 there is an s for which asking at the near end sends no message. Which s is not put in: r<sup>2</sup> + s<sup>2</sup> = 1 follows (<code>size_forced</code>).</li>
+</ol>
+<p>With any other s, the graph alone already tilts the far end. The right one comes from the undoable step in “Where the filter keeps what it takes”, as the next section shows.</p>
+<h4 id="where-the-number-s-comes-from"><a href="#where-the-number-s-comes-from">Where the number s comes from</a></h4>
+<p><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Undoing.lean">The graph leaves the far end as it was exactly when it is made of filter steps, which can be undone</a> (<code>quiet_iff</code> in cott-lean). It takes three meetings:</p>
+<ol>
+<li>The light meets the filter, whose record says passed.</li>
+<li>It meets the filter again, with the record’s values renamed by a turn. The record then turns only part of the way, and how far sets r : s.</li>
+<li>The record acts as a filter on the light.</li>
+</ol>
+<p>Each step can be undone by steps of the same kind and keeps the sum of squares, so r<sup>2</sup> + s<sup>2</sup> = 1 comes with them. The assumption about s can then be replaced by one that names no number: <strong>a step at the near end that can be undone leaves the far end as it was.</strong> The squared rule follows from it, and also satisfies it.</p>
+<p>Two things are the price:</p>
+<ul>
+<li><strong>Adding is back, in what a step is.</strong> A step acts on a table, a pair for the light beside each answer of the record, and turning the record adds its entries. The outcomes themselves still need no adding.</li>
+<li><strong>The new assumption </strong><strong>needs a reason</strong><strong>.</strong> It is a form of “no messages”, and the next section derives it.</li>
+</ul>
+<h4 id="why-the-far-end-does-not-notice"><a href="#why-the-far-end-does-not-notice">Why the far end does not notice</a></h4>
+<p><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Histories.lean">Nothing done at the near end reaches the far end, because of two statements about records and odds</a> (<code>quiet_of_written</code> in cott-lean). Give each end a recorder when it is asked, one more piece of graph that holds the same value. Asking the near end first and asking the far end first are then two ways to build a graph, and both finished graphs say the same (<code>same_graph</code>). The two statements are:</p>
+<ol>
+<li><strong>What is written is not changed by what comes later.</strong> If the far end was asked first, nothing done afterwards at the near end changes its record.</li>
+<li><strong>The odds belong to what the graph says,</strong> and not to how it was built.</li>
+</ol>
+<p>If the far end is asked first, the first statement protects it. If it is asked second, the finished graph says the same, so by the second statement the odds are the same. The squared rule follows.</p>
+<p>Neither statement is enough alone. With a wrong s, each order can have odds that are in order by themselves. But the two disagree, and the far end is tilted when it is asked second. Steps that can be undone are what lets the two orders agree: for this graph they agree exactly when it is made of such steps (<a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/EitherOrder.lean"><code>order_iff</code></a>).</p>
+<p>To say only that the order of asking is not a fact would be no reason. Given the other assumptions, that is the same statement as “the far end stays as it was” (<code>either_iff_quiet</code>).</p>
+<p><strong>A motivation for the second statement, not a proof.</strong> No time passes along the path of a photon, so its emission and absorption are adjacent: nothing lies between them that could hold an order. Larger particles follow the same odds in every experiment so far, although time does pass for them. If it is one phenomenon, what counts is being adjacent, and not light or zero time. In the graph, two ends are adjacent when nothing between them keeps a record, and links that only pass a value on change nothing (<code>through_same</code>).</p>
+<p>So order matters where a record sits in between. Two filters on one path have one between them: light at 0° gets 3/16 through filters at 60° and then 90°, and nothing through 90° and then 60°. The two ends of an entangled pair have only the link.</p>
+<p>It is still assumed that the filter steps can be carried out at the near end. That the odds belong to what the graph says has a motivation but no derivation, and is the main gap left. The second statement is only about odds: a hidden order that never shows in them, as in Bohmian mechanics, is not ruled out.</p>
+<h2 id="tests-to-run"><a href="#tests-to-run">Tests to run</a></h2>
+<p>The first two can be done on a small graph now, and either could sink the idea early.</p>
+<div class="sheet"><table>
+<tr><th>Test</th><th>Passes if</th><th>Fails if</th></tr>
+<tr><td>CHSH with no squared rule in the code</td><td>it settles at 2.828</td><td>it stays at 2, or goes past 2.828</td></tr>
+<tr><td>Same graph, viewed from two different probes in turn</td><td>matches, loop angles and probabilities agree, and switching A to B to C equals A to C</td><td>any of these depends on the probe</td></tr>
+<tr><td>Entanglement swapping</td><td>particles that never met become correlated</td><td>a shared emitter is required</td></tr>
+<tr><td>Partially entangled pairs</td><td>the emitter rule follows from the graph</td><td>it has to be fitted by hand</td></tr>
+<tr><td>Measurement as an undoable step in cott-ledger, with extra symbols for the probe</td><td>the projection P appears once the probe’s part is ignored</td><td>P has to be added by hand</td></tr>
+</table></div>
+<p>The last test, measurement as an undoable step, passes in cott-ledger. Let a and c be perpendicular distinctions on the light, and r and m on the filter, where r is its record and m flips it. The step is S = (1 + a + m - a m)/2, and S<sup>2</sup> = 1. So the filter is itself one distinction, the only kind of thing Route 1 lets a probe meet.</p>
+<p>The step turns 3/5 a + 4/5 c into 3/5 a + 4/5 c m. The record starts out certain, so m has average 0, by the same argument as in Route 1. Leave the filter out and only 3/5 a remains, which is the projection.</p>
+<p>For constraints, entanglement swapping looks like cancellation. Let a and c belong to one pair, and e and g to another. A joint measurement of c and e links them, because (a c)(c e)(e g) = a g. So a and g become related although they never met. <a href="https://github.com/sibarum/cott-lean/blob/develop/BellCorrelations/Bell.lean">cott-lean already proves the full result</a> with ordinary quantum states: every outcome of the joint measurement leaves a and g related at full strength, and without the outcome they show nothing. Deriving that strength from constraints alone is still open, because the four-particle state was too large for cott-ledger.</p>
+<h2 id="outcomes-are-not-absolute"><a href="#outcomes-are-not-absolute">Outcomes are not absolute</a></h2>
+<p>In this interpretation, an outcome is a fact only for the probe that met it, and for those that later interact with it. The <a href="https://arxiv.org/pdf/1907.05607v3">Local Friendliness theorem</a> shows the choice has a cost. If quantum operations can in principle be performed on observers themselves, then at least one of these must go:</p>
+<ul>
+<li>observed events are absolute</li>
+<li>influences are local</li>
+<li>free choices are independent of what came before</li>
+</ul>
+<p>This theory gives up the first, which follows from postulates 1 and 5. The third can stay, because the constraints that describe a pair never mention the detector settings. Probes share relations, such as whether two results differ, and not the results themselves. What remains open is whether relations that cannot be settled together still give every probe the same probabilities, which the test with two probes is meant to check.</p>
+<h2 id="what-builds-on-this"><a href="#what-builds-on-this">What builds on this</a></h2>
+<p>A second note, <a href="gravity-scale-and-the-strong-force.html">Gravity, scale and the strong force from pairs and turns</a>, takes three ideas from here: things are held as pairs, one shared turn never shows, and names are not facts. It uses them for a sketch of gravity, for describing a system at any scale, and for a force that does not fade with distance. Nothing in this note depends on it.</p>
+<p class="next">Next<br><a href="gravity-scale-and-the-strong-force.html">Gravity, scale and the strong force from pairs and turns</a></p>
+</article>
+</div>
+</main>
+
+<footer>
+  <p>Independent work. It has not been peer reviewed. What is proved is proved from stated assumptions, and each page says which. Text under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+  <nav aria-label="Elsewhere"><a href="https://github.com/sibarum/cott-lean">cott-lean</a><a href="https://github.com/sibarum/cott-ledger">cott-ledger</a><a href="../">sibarum</a></nav>
+</footer>
+<script src="research.js"></script>
+<script src="../analytics.js" defer></script>
+</body>
+</html>

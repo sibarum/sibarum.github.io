@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The nameless theory</title>
+<meta name="description" content="What + and × can do when they are wired in a loop. Research notes on quantum mechanics, gravity and scale, with every assumption written down and proofs in Lean.">
+<meta property="og:title" content="The nameless theory">
+<meta property="og:description" content="What + and × can do when they are wired in a loop. Research notes on quantum mechanics, gravity and scale, with every assumption written down and proofs in Lean.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sibarum.github.io/research/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="research.css">
+<script>document.documentElement.className = "js";</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar">
+  <a class="home" href="./" aria-current="page">The nameless theory</a>
+  <a href="two-constraints-and-a-loop.html">Quantum</a>
+  <a href="gravity-scale-and-the-strong-force.html">Gravity and scale</a>
+  <a href="results.html">Results</a>
+  <a href="https://github.com/sibarum/cott-lean">Lean source</a>
+</header>
+
+<main id="main">
+<!-- To add a note: copy an existing note's page, then add it to the header of every page here, to "Read it in order" and "Find it" below, and its results to results.html. -->
+<section class="open">
+  <div class="say">
+    <div>
+      <h1>The nameless theory</h1>
+      <p class="aside">All the right names were taken.</p>
+    </div>
+    <p class="lead">Take one + and one ×. Wire them in a line and you get fractions. Wire them in a loop and you get i. These notes ask how much physics fits in that difference.</p>
+  </div>
+  <div class="loop">
+    <svg viewBox="0 0 520 270" role="img" aria-label="A plus node and a times node joined twice, by x and by y. The plus node also holds the sum s, and the times node the product p.">
+      <g fill="none" stroke="#fff" stroke-width="5"><path d="M170 135C170 20 350 20 350 135S170 250 170 135z"/><path d="M52 135h118M350 135h118"/></g>
+      <g fill="#fff"><circle cx="170" cy="135" r="36"/><circle cx="350" cy="135" r="36"/></g>
+      <g font-size="46" font-weight="700"><text x="170" y="134" style="fill:#00f">+</text><text x="350" y="134" style="fill:#00f">×</text></g>
+      <g font-size="28"><text x="260" y="24">x</text><text x="260" y="242">y</text></g>
+      <g font-size="40" font-weight="700"><text x="26" y="135" data-s>0</text><text x="494" y="135" data-p>1</text></g>
+    </svg>
+    <div class="set">
+      <div role="group" aria-label="Sum"><button type="button" data-k="s" data-by="-1" aria-label="Lower the sum">−</button><button type="button" data-k="s" data-by="1" aria-label="Raise the sum">+</button> sum</div>
+      <div role="group" aria-label="Product">product <button type="button" data-k="p" data-by="-1" aria-label="Lower the product">−</button><button type="button" data-k="p" data-by="1" aria-label="Raise the product">+</button></div>
+    </div>
+    <div aria-live="polite"><p class="fits">±i</p><p class="note">No fraction fits, and nothing on the number line does. The loop asks for i.</p></div>
+  </div>
+</section>
+
+<section class="part">
+  <h2>The short version</h2>
+  <ul class="claims">
+    <li><h3><a href="two-constraints-and-a-loop.html#one-loop-and-new-numbers">Loops make numbers</a></h3><p>Build a tree out of + and × and you only ever get fractions. Join one + and one × into a loop and square roots appear, and so does i.</p><p class="how">Proved in Lean</p></li>
+    <li><h3><a href="two-constraints-and-a-loop.html#a-shared-port-is-an-entangled-pair">A shared port is an entangled pair</a></h3><p>Follow the two ends of one shared port. Whatever question both ends are asked, they never give the same answer. This assumes that ports hold pairs of numbers, and that what the graph rules out never occurs.</p><p class="how">Proved in Lean, from those assumptions</p></li>
+    <li><h3><a href="two-constraints-and-a-loop.html#why-the-far-end-does-not-notice">The odds come out squared</a></h3><p>For a shared port, the squared rule of quantum probability follows from eight stated assumptions. The squares enter through what counts as an opposite. It covers two-state systems with real numbers, not all of quantum mechanics.</p><p class="how">Proved in Lean, from those assumptions</p></li>
+    <li><h3><a href="gravity-scale-and-the-strong-force.html#a-comet-from-repeated-steps">Repeated steps draw a comet</a></h3><p>Keep adding the same pair of whole numbers and the path is a parabola around the source. The map behind it is known. The clock, a step that takes its distance in ticks, is assumed.</p><p class="how">Run as a program. The physics is untested</p></li>
+    <li><h3><a href="gravity-scale-and-the-strong-force.html#the-same-primitives-at-any-scale">Some zooms blur, others lie</a></h3><p>Seen from farther away, a system loses detail. Averaging miscounts its defects. Carrying the turns along each link never does.</p><p class="how">Run as a program</p></li>
+    <li><h3><a href="gravity-scale-and-the-strong-force.html#the-strong-force-from-turns-on-links">Turns on links hold on</a></h3><p>Turns on links, with only loops counting, give a pull that does not fade with distance. This is standard lattice gauge theory, rebuilt as a check and not a discovery.</p><p class="how">Run as a program, against published values</p></li>
+  </ul>
+</section>
+
+<section class="part">
+  <h2>Read it in order</h2>
+  <ol class="papers">
+  <li>
+    <div>
+      <h3><a href="two-constraints-and-a-loop.html">Two constraints and a loop</a></h3>
+      <p class="meta">Start here · about 53 minutes</p>
+      <p>What the loop gives, and how far it goes toward quantum mechanics: entangled pairs, filters, Bell’s theorem, and where the squared rule comes from.</p>
+      <a class="go" href="two-constraints-and-a-loop.html">Read the first note</a>
+    </div>
+    <ol>
+      <li><a href="two-constraints-and-a-loop.html#one-loop-and-new-numbers">One loop, and new numbers</a></li>
+      <li><a href="two-constraints-and-a-loop.html#what-this-gives-for-quantum-mechanics">What this gives for quantum mechanics</a></li>
+      <li><a href="two-constraints-and-a-loop.html#the-interpretation">The interpretation</a></li>
+      <li><a href="two-constraints-and-a-loop.html#where-measurement-comes-from">Where measurement comes from</a></li>
+      <li><a href="two-constraints-and-a-loop.html#the-simplest-case-three-polarizers">The simplest case: three polarizers</a></li>
+      <li><a href="two-constraints-and-a-loop.html#worked-example-an-entangled-pair-as-one-path">Worked example: an entangled pair as one path</a></li>
+      <li><a href="two-constraints-and-a-loop.html#how-it-answers-bells-theorem">How it answers Bell’s theorem</a></li>
+      <li><a href="two-constraints-and-a-loop.html#what-is-assumed-rather-than-explained">What is assumed rather than explained</a></li>
+      <li><a href="two-constraints-and-a-loop.html#from-interpretation-to-explanation">From interpretation to explanation</a></li>
+      <li><a href="two-constraints-and-a-loop.html#tests-to-run">Tests to run</a></li>
+      <li><a href="two-constraints-and-a-loop.html#outcomes-are-not-absolute">Outcomes are not absolute</a></li>
+      <li><a href="two-constraints-and-a-loop.html#what-builds-on-this">What builds on this</a></li>
+    </ol>
+  </li>
+  <li>
+    <div>
+      <h3><a href="gravity-scale-and-the-strong-force.html">Gravity, scale and the strong force from pairs and turns</a></h3>
+      <p class="meta">Second · about 15 minutes</p>
+      <p>A sketch, and more speculative than the first note. What pairs of whole numbers build in space, what survives zooming out, and a force that does not fade.</p>
+      <a class="go" href="gravity-scale-and-the-strong-force.html">Read the second note</a>
+    </div>
+    <ol>
+      <li><a href="gravity-scale-and-the-strong-force.html#what-this-builds-on">What this builds on</a></li>
+      <li><a href="gravity-scale-and-the-strong-force.html#gravity-from-one-count">Gravity from one count</a></li>
+      <li><a href="gravity-scale-and-the-strong-force.html#the-same-primitives-at-any-scale">The same primitives at any scale</a></li>
+      <li><a href="gravity-scale-and-the-strong-force.html#the-strong-force-from-turns-on-links">The strong force from turns on links</a></li>
+      <li><a href="gravity-scale-and-the-strong-force.html#open-ideas">Open ideas</a></li>
+    </ol>
+  </li>
+  <li>
+    <div>
+      <h3><a href="results.html">Every result, and what it assumes</a></h3>
+      <p class="meta">Reference · 36 results</p>
+      <p>Each claim from both notes beside what it takes for granted and how it was checked.</p>
+      <a class="go" href="results.html">See the results</a>
+    </div>
+    <ol>
+      <li><a href="results.html#quantum">From the first note: 30</a></li>
+      <li><a href="results.html#gravity">From the second note: 6</a></li>
+    </ol>
+  </li>
+  </ol>
+</section>
+
+<section class="part">
+  <h2>Find it</h2>
+  <ul class="index">
+    <li><a href="two-constraints-and-a-loop.html#angles-from-loops">Angles from loops</a></li>
+    <li><a href="results.html">Assumptions, all of them</a></li>
+    <li><a href="two-constraints-and-a-loop.html#how-it-answers-bells-theorem">Bell’s theorem</a></li>
+    <li><a href="two-constraints-and-a-loop.html#worked-example-an-entangled-pair-as-one-path">CHSH and 2.828</a></li>
+    <li><a href="gravity-scale-and-the-strong-force.html#a-comet-from-repeated-steps">Comets and parabolas</a></li>
+    <li><a href="gravity-scale-and-the-strong-force.html#defects">Defects</a></li>
+    <li><a href="two-constraints-and-a-loop.html#a-shared-port-is-an-entangled-pair">Entangled pairs</a></li>
+    <li><a href="two-constraints-and-a-loop.html#partially-entangled-pairs-from-constraints">Entangled pairs, partial</a></li>
+    <li><a href="two-constraints-and-a-loop.html#tests-to-run">Entanglement swapping</a></li>
+    <li><a href="gravity-scale-and-the-strong-force.html#expansion">Expansion</a></li>
+    <li><a href="two-constraints-and-a-loop.html#the-simplest-case-three-polarizers">Filters and polarizers</a></li>
+    <li><a href="two-constraints-and-a-loop.html#three-particles-from-constraints">GHZ, three particles</a></li>
+    <li><a href="gravity-scale-and-the-strong-force.html#gravity-from-one-count">Gravity</a></li>
+    <li><a href="two-constraints-and-a-loop.html#one-loop-and-new-numbers">i, where it comes from</a></li>
+    <li><a href="gravity-scale-and-the-strong-force.html#a-comet-from-repeated-steps">Kepler’s law</a></li>
+    <li><a href="gravity-scale-and-the-strong-force.html#the-strong-force-from-turns-on-links">Lattice gauge theory</a></li>
+    <li><a href="two-constraints-and-a-loop.html#outcomes-are-not-absolute">Local Friendliness</a></li>
+    <li><a href="two-constraints-and-a-loop.html#loops-of-and">Loops of + and ×</a></li>
+    <li><a href="two-constraints-and-a-loop.html#where-measurement-comes-from">Measurement</a></li>
+    <li><a href="gravity-scale-and-the-strong-force.html#the-count">Mediants and the count</a></li>
+    <li><a href="two-constraints-and-a-loop.html#why-the-far-end-does-not-notice">Messages, why none get through</a></li>
+    <li><a href="two-constraints-and-a-loop.html#the-interpretation">Postulates</a></li>
+    <li><a href="two-constraints-and-a-loop.html#route-5-a-different-prediction">Predictions that could differ</a></li>
+    <li><a href="two-constraints-and-a-loop.html#how-it-answers-bells-theorem">Related interpretations</a></li>
+    <li><a href="two-constraints-and-a-loop.html#route-3-get-the-spinor-from-the-loops">Spinors</a></li>
+    <li><a href="two-constraints-and-a-loop.html#the-whole-argument-in-one-theorem">Squared rule (Born rule)</a></li>
+    <li><a href="gravity-scale-and-the-strong-force.html#the-strong-force-from-turns-on-links">Strong force</a></li>
+    <li><a href="two-constraints-and-a-loop.html#tests-to-run">Tests to run</a></li>
+    <li><a href="two-constraints-and-a-loop.html#why-three-directions">Three directions, and no fourth</a></li>
+    <li><a href="two-constraints-and-a-loop.html#route-7-measurements-with-three-outcomes">Three-outcome measurements</a></li>
+    <li><a href="gravity-scale-and-the-strong-force.html#two-atoms-on-one-link">Two atoms, inverse square</a></li>
+    <li><a href="gravity-scale-and-the-strong-force.html#the-same-primitives-at-any-scale">Zooming out</a></li>
+  </ul>
+</section>
+
+<section class="part">
+  <h2>Still open</h2>
+  <ul class="gaps">
+    <li><a href="two-constraints-and-a-loop.html#why-the-far-end-does-not-notice">Why the odds belong to what the graph says</a>. They should not depend on how the graph was built. There is a motivation for this but no derivation, and it is the main gap in the quantum note.</li>
+    <li><a href="two-constraints-and-a-loop.html#why-three-directions">Why the graph supplies i</a>. A third perpendicular direction exists exactly when it does.</li>
+    <li><a href="two-constraints-and-a-loop.html#tests-to-run">How to switch between probes</a>. Two probes should agree on matches, loop angles and odds. The rule for changing from one to the other is untested.</li>
+    <li><a href="gravity-scale-and-the-strong-force.html#what-is-still-missing">Why a step takes its distance in ticks</a>. Kepler’s law depends on it.</li>
+  </ul>
+</section>
+</main>
+
+<footer>
+  <p>Independent work. It has not been peer reviewed. What is proved is proved from stated assumptions, and each page says which. Text under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+  <nav aria-label="Elsewhere"><a href="https://github.com/sibarum/cott-lean">cott-lean</a><a href="https://github.com/sibarum/cott-ledger">cott-ledger</a><a href="../">sibarum</a></nav>
+</footer>
+<script src="research.js"></script>
+<script src="../analytics.js" defer></script>
+</body>
+</html>
