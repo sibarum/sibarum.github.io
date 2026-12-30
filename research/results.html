@@ -31,8 +31,8 @@
 </div>
 <div class="rows">
 <div class="pick" role="group" aria-label="Show results checked by" style="margin-top:40px">
-  <button type="button" data-by="all" aria-pressed="true">All 60</button>
-  <button type="button" data-by="lean" aria-pressed="false">Proved in Lean 35</button>
+  <button type="button" data-by="all" aria-pressed="true">All 62</button>
+  <button type="button" data-by="lean" aria-pressed="false">Proved in Lean 37</button>
   <button type="button" data-by="ledger" aria-pressed="false">Worked out in cott-ledger 8</button>
   <button type="button" data-by="computer" aria-pressed="false">Run as a program 17</button>
 </div>
@@ -138,6 +138,16 @@
   <h3>CHSH at 2.828 with no squared rule assumed</h3>
   <p><b>Assumes</b>the same as the row above</p>
   <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Histories.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>All probes agree on matches along the same walk, and on odds too when every loop keeps a shared opposite</h3>
+  <p><b>Assumes</b>ports hold real numbers, a link is an invertible table, an opposite is a step that done twice is -1, and odds depend only on the share of squares. Matches need no condition on the loops</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Probes.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>A loop that no real number fits keeps exactly one opposite, and the loop of 0 and 1 is p/q to -q/p</h3>
+  <p><b>Assumes</b>ports hold real numbers, and an opposite is a step that done twice is -1</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Probes.lean">Lean</a></p>
 </li>
 <li data-by="lean">
   <h3>Loops of + and × flip signs and set angles</h3>
