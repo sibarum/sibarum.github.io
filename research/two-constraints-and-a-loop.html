@@ -28,7 +28,7 @@
 <div class="title">
   <h1>Two constraints and a loop</h1>
   <p>What + and × can reach when they are arranged as a graph instead of a tree</p>
-  <p class="meta">28 December 2026, updated 30 December · about 53 minutes</p>
+  <p class="meta">28 December 2026, updated 30 December · about 54 minutes</p>
 </div>
 <div class="read">
 <nav class="toc" aria-label="Contents">
@@ -40,6 +40,7 @@
 <li><a href="#where-measurement-comes-from">Where measurement comes from</a></li>
 <li><a href="#the-simplest-case-three-polarizers">The simplest case: three polarizers</a><ol>
 <li><a href="#where-the-filter-keeps-what-it-takes">Where the filter keeps what it takes</a></li>
+<li><a href="#who-reads-the-record">Who reads the record</a></li>
 </ol></li>
 <li><a href="#worked-example-an-entangled-pair-as-one-path">Worked example: an entangled pair as one path</a><ol>
 <li><a href="#the-same-pair-from-constraints-alone">The same pair from constraints alone</a></li>
@@ -103,7 +104,7 @@
 <li><strong>Every description has a probe.</strong> The probe is a particle whose perspective is taken. All values, including apparently absolute ones, are relative to it, as voltage is relative to a chosen ground.</li>
 <li><strong>The probe’s state is a unit spinor.</strong> It is a pair of complex numbers (a, b) with |a|<sup>2</sup> + |b|<sup>2</sup> = 1. Its overall phase is not a fact. Its quotient b/a is the physical state, and no single measurement can reveal it.</li>
 <li><strong>Every interaction changes both parties.</strong> Observers are made of the same stuff as what they observe, so there is no measurement from outside. The full interaction can be undone, so it loses no information.</li>
-<li><strong>Outcomes are made, not revealed.</strong> A measurement projects the spinor onto the measured direction. The result did not exist beforehand. It is a fact for the probe that met it, and for another probe only once the two interact.</li>
+<li><strong>Only the match is a fact.</strong> A value is a fact when the constraints leave only one that fits. A measurement ties the probe’s record to what it met, so that the two match, and beside each answer the spinor is aligned with the measured direction. Which answer they match on did not exist beforehand, and is not settled afterwards either, not even for the probe.</li>
 <li><strong>Probability is amplitude squared (assumed).</strong> If the spinor and the measured direction are an angle θ apart, they agree with probability cos<sup>2</sup>(θ/2).</li>
 </ol>
 <p>The perspective is needed, but not everything depends on it. Three things should come out the same for every probe:</p>
@@ -161,7 +162,15 @@
 <tr><td>kept a record, then was undone</td><td>0</td></tr>
 <tr><td>its record does not come to differ</td><td>0</td></tr>
 </table></div>
-<p>What is not explained is why one answer occurs. After the step, both passed and stopped are still in the table.</p>
+<p>What is not explained is why one answer is seen. After the step, both passed and stopped are still in the table.</p>
+<h3 id="who-reads-the-record"><a href="#who-reads-the-record">Who reads the record</a></h3>
+<p>Reading a record does not settle what it says. An answer fits when the table has something other than 0 beside it, and it is forced when no other answer fits. Let any number of readers copy the device’s record, each into a record of its own. A reader adds one unknown and one constraint, so reading never catches up. <a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Matches.lean">cott-lean proves</a>:</p>
+<ul>
+<li><strong>Both answers still fit</strong> after the light meets the device, unless the light was already aligned with it or with its opposite.</li>
+<li><strong>All the readers agree, and both answers still fit.</strong> The match is forced. What they match on is not.</li>
+<li><strong>The light comes back exactly when every reading is undone.</strong> Let the device at 30° undo its own step. Behind the filter at 90° there is then no light if every reader undid its reading first, and 3/8 if even one did not.</li>
+</ul>
+<p>In the last case the device’s own record is blank again, and it is too late for the readers, because nothing is left to undo against. So what makes a record last is not a special moment. It is a copy that was not undone. This is how records spread in ordinary quantum mechanics. What the graph adds is the reason: there are too few constraints to force a value.</p>
 <h2 id="worked-example-an-entangled-pair-as-one-path"><a href="#worked-example-an-entangled-pair-as-one-path">Worked example: an entangled pair as one path</a></h2>
 <p>From the probe’s perspective, an entangled pair is one path with two projections, and that path gives the quantum correlation exactly. Take the standard opposite-spin pair (the singlet state), with detectors A and B set an angle θ apart.</p>
 <ol>
@@ -208,7 +217,7 @@ P = (1 - a c)(1 - b d)/4</pre>
 <p>The mixture squares to 1, so it is a distinction like any other. The calculator then gives b alone an average of 3/5, a alone an average of 0, and a c an average of 4/5. The numbers 3/5 and 4/5 set how strongly the pair is entangled: 0 and 1 give a maximally entangled pair, and 1 and 0 give no entanglement.</p>
 <h2 id="how-it-answers-bells-theorem"><a href="#how-it-answers-bells-theorem">How it answers Bell’s theorem</a></h2>
 <p>The interpretation gives up the assumption that outcomes are absolute, meaning facts for everyone as soon as they occur. Bell’s theorem says that if each side responds only to its own setting and to a shared state fixed independently of the settings, the CHSH number cannot exceed 2. Calling that shared state hidden or unknowable does not help, because the theorem never requires anyone to know it.</p>
-<p>The theorem also takes for granted that both outcomes are facts together, whoever has seen them. Here they are not. For the probe at A, the result at B is not a fact until the two records are compared. The comparison is itself an interaction, and P gives its statistics, so the limit of 2 does not apply.</p>
+<p>The theorem also takes for granted that both outcomes are facts together, whoever has seen them. Here neither is a fact, not even for the probe that met it. What is forced is that each record matches what it copied, and that the two ends differ when their settings are equal. At other settings the graph does not force whether they differ, and gives only the odds. Comparing the records is itself an interaction, and P gives its statistics, so the limit of 2 does not apply.</p>
 <p>The detector settings stay free, and P never mentions them. In the walk, the probe carries the first setting back to the emitter. That is a step in one probe’s description, not an influence on the pair.</p>
 <p>Probes need not agree on outcomes. One may hold that the first result is i and the second is -i, while another holds the reverse. What they share is the relation: the two results differ. Swapping the labels leaves that relation unchanged, so nothing has to enforce it. Even relations are not all settled at once, though. If those between every pair of settings were, the limit of 2 would return.</p>
 <p>Four existing ideas are close, and any claim of novelty should be measured against them:</p>
@@ -599,13 +608,13 @@ P = (1 - a c)(1 - b d)/4</pre>
 <p>The step turns 3/5 a + 4/5 c into 3/5 a + 4/5 c m. The record starts out certain, so m has average 0, by the same argument as in Route 1. Leave the filter out and only 3/5 a remains, which is the projection.</p>
 <p>For constraints, entanglement swapping looks like cancellation. Let a and c belong to one pair, and e and g to another. A joint measurement of c and e links them, because (a c)(c e)(e g) = a g. So a and g become related although they never met. <a href="https://github.com/sibarum/cott-lean/blob/develop/BellCorrelations/Bell.lean">cott-lean already proves the full result</a> with ordinary quantum states: every outcome of the joint measurement leaves a and g related at full strength, and without the outcome they show nothing. Deriving that strength from constraints alone is still open, because the four-particle state was too large for cott-ledger.</p>
 <h2 id="outcomes-are-not-absolute"><a href="#outcomes-are-not-absolute">Outcomes are not absolute</a></h2>
-<p>In this interpretation, an outcome is a fact only for the probe that met it, and for those that later interact with it. The <a href="https://arxiv.org/pdf/1907.05607v3">Local Friendliness theorem</a> shows the choice has a cost. If quantum operations can in principle be performed on observers themselves, then at least one of these must go:</p>
+<p>In this interpretation, an outcome is not a fact for anyone, not even for the probe that met it. What is a fact is that its record matches what it met, and that later readers match the record (see <a href="#who-reads-the-record">Who reads the record</a>). The <a href="https://arxiv.org/pdf/1907.05607v3">Local Friendliness theorem</a> shows the choice has a cost. If quantum operations can in principle be performed on observers themselves, then at least one of these must go:</p>
 <ul>
 <li>observed events are absolute</li>
 <li>influences are local</li>
 <li>free choices are independent of what came before</li>
 </ul>
-<p>This theory gives up the first, which follows from postulates 1 and 5. The third can stay, because the constraints that describe a pair never mention the detector settings. Probes share relations, such as whether two results differ, and not the results themselves. What remains open is whether relations that cannot be settled together still give every probe the same probabilities, which the test with two probes is meant to check.</p>
+<p>This theory gives up the first, as postulates 1 and 5 require. The third can stay, because the constraints that describe a pair never mention the detector settings. Probes share relations, such as the match between a record and its copies, and not the results themselves. What remains open is whether relations that cannot be settled together still give every probe the same probabilities, which the test with two probes is meant to check.</p>
 <h2 id="what-builds-on-this"><a href="#what-builds-on-this">What builds on this</a></h2>
 <p>A second note, <a href="gravity-scale-and-the-strong-force.html">Gravity, scale and the strong force from pairs and turns</a>, takes three ideas from here: things are held as pairs, one shared turn never shows, and names are not facts. It uses them for a sketch of gravity, for describing a system at any scale, and for a force that does not fade with distance. Nothing in this note depends on it.</p>
 <p class="next">Next<br><a href="gravity-scale-and-the-strong-force.html">Gravity, scale and the strong force from pairs and turns</a></p>

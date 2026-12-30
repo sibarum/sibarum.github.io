@@ -31,8 +31,8 @@
 </div>
 <div class="rows">
 <div class="pick" role="group" aria-label="Show results checked by" style="margin-top:40px">
-  <button type="button" data-by="all" aria-pressed="true">All 56</button>
-  <button type="button" data-by="lean" aria-pressed="false">Proved in Lean 31</button>
+  <button type="button" data-by="all" aria-pressed="true">All 59</button>
+  <button type="button" data-by="lean" aria-pressed="false">Proved in Lean 34</button>
   <button type="button" data-by="ledger" aria-pressed="false">Worked out in cott-ledger 8</button>
   <button type="button" data-by="computer" aria-pressed="false">Run as a program 17</button>
 </div>
@@ -183,6 +183,21 @@
   <h3>A filter can be undone, realigns the light, and gives odds that multiply</h3>
   <p><b>Assumes</b>the step is linear, aligned light stays as it is, and the filter’s record comes to differ. The odds also use the squared rule, once</p>
   <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Filter.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>After light meets a filter, both answers still fit</h3>
+  <p><b>Assumes</b>the filter step from the row “A filter can be undone”, and light not already aligned with the filter or its opposite</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Matches.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>Any number of readers agree, and both answers still fit</h3>
+  <p><b>Assumes</b>the filter step from the row “A filter can be undone”, the same about the light, and readers that copy the filter’s record and not each other’s</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Matches.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>The light comes back exactly when every reading is undone</h3>
+  <p><b>Assumes</b>the filter step from the row “A filter can be undone”, readers that copy the filter’s record and not each other’s, and the squared rule for the share of light</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Matches.lean">Lean</a></p>
 </li>
 <li data-by="lean">
   <h3>A tree of + and × never leaves the numbers put in, and one loop over 0 and 1 gives i</h3>
