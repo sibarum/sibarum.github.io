@@ -31,8 +31,8 @@
 </div>
 <div class="rows">
 <div class="pick" role="group" aria-label="Show results checked by" style="margin-top:40px">
-  <button type="button" data-by="all" aria-pressed="true">All 66</button>
-  <button type="button" data-by="lean" aria-pressed="false">Proved in Lean 41</button>
+  <button type="button" data-by="all" aria-pressed="true">All 68</button>
+  <button type="button" data-by="lean" aria-pressed="false">Proved in Lean 43</button>
   <button type="button" data-by="ledger" aria-pressed="false">Worked out in cott-ledger 8</button>
   <button type="button" data-by="computer" aria-pressed="false">Run as a program 17</button>
 </div>
@@ -168,6 +168,16 @@
   <h3>With real numbers, every loop is closed or acts like a mirror, so any other open loop needs i</h3>
   <p><b>Assumes</b>some value at a port fits every loop there, all links agree on opposites, ports hold real numbers, and an opposite is a step that done twice is -1</p>
   <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/OneGraph.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>The open loops that keep the opposite and fit a value are the questions filters ask, and a filter is one of them with a record</h3>
+  <p><b>Assumes</b>ports hold real numbers, and the opposite of p/q is -q/p</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/LoopAsks.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>Such a loop answers as often as a filter does</h3>
+  <p><b>Assumes</b>everything the squared rule from chains assumes, exactly one of the loop’s two answers occurs, an answer acts as a port that holds it, and either end can be asked first</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/LoopAsks.lean">Lean</a></p>
 </li>
 <li data-by="lean">
   <h3>Loops of + and × flip signs and set angles</h3>
