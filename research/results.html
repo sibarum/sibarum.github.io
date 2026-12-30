@@ -31,10 +31,10 @@
 </div>
 <div class="rows">
 <div class="pick" role="group" aria-label="Show results checked by" style="margin-top:40px">
-  <button type="button" data-by="all" aria-pressed="true">All 36</button>
-  <button type="button" data-by="lean" aria-pressed="false">Proved in Lean 26</button>
-  <button type="button" data-by="ledger" aria-pressed="false">Worked out in cott-ledger 3</button>
-  <button type="button" data-by="computer" aria-pressed="false">Run as a program 7</button>
+  <button type="button" data-by="all" aria-pressed="true">All 56</button>
+  <button type="button" data-by="lean" aria-pressed="false">Proved in Lean 31</button>
+  <button type="button" data-by="ledger" aria-pressed="false">Worked out in cott-ledger 8</button>
+  <button type="button" data-by="computer" aria-pressed="false">Run as a program 17</button>
 </div>
 
 <h2 id="quantum">Two constraints and a loop</h2>
@@ -75,9 +75,9 @@
   <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Joint.lean">Lean</a></p>
 </li>
 <li data-by="lean">
-  <h3>Those are all the outcomes, and exactly one occurs</h3>
+  <h3>Those are all the outcomes</h3>
   <p><b>Assumes</b>tables are added: this is where adding amplitudes comes in</p>
-  <p><b>Checked by</b>the sum in <a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Joint.lean">Lean</a>; “exactly one occurs” not checked</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Joint.lean">Lean</a>. That exactly one occurs is a separate result, “Exactly one of the three outcomes occurs”</p>
 </li>
 <li data-by="lean">
   <h3>Those measurements force the squared rule</h3>
@@ -121,17 +121,17 @@
 </li>
 <li data-by="lean">
   <h3>Exactly one of the three outcomes occurs, and the squared rule again</h3>
-  <p><b>Assumes</b>what the row above assumes, except that the three outcomes make up one question. Instead: a value found at a port acts as a port that holds it, and some number s leaves the far end as it was</p>
+  <p><b>Assumes</b>ports hold real numbers, some value at a shared port fits both sides, what the graph settles never occurs, exactly one of a value and its opposite occurs, renaming changes no odds if opposites stay opposites, a value found at a port acts as a port that holds it, and some number s leaves the far end as it was</p>
   <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/TwoAnswers.lean">Lean</a></p>
 </li>
 <li data-by="lean">
   <h3>The number s comes from filter steps, and the squared rule from steps that can be undone</h3>
-  <p><b>Assumes</b>what the row above assumes, except the number s. Instead: a step at the near end that can be undone leaves the far end as it was. Steps act on tables, and turning the record adds</p>
+  <p><b>Assumes</b>ports hold real numbers, some value at a shared port fits both sides, what the graph settles never occurs, exactly one of a value and its opposite occurs, renaming changes no odds if opposites stay opposites, a value found at a port acts as a port that holds it, and a step at the near end that can be undone leaves the far end as it was. Steps act on tables, and turning the record adds its entries</p>
   <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Undoing.lean">Lean</a></p>
 </li>
 <li data-by="lean">
   <h3>Nothing done at the near end reaches the far end, and the squared rule from that</h3>
-  <p><b>Assumes</b>what the row above assumes, except that the far end stays as it was. Instead: what is written is not changed by what comes later, the odds belong to what the graph says and not to how it was built, and the filter steps can be carried out at the near end</p>
+  <p><b>Assumes</b>ports hold real numbers, some value at a shared port fits both sides, what the graph settles never occurs, exactly one of a value and its opposite occurs, renaming changes no odds if opposites stay opposites, a value found at a port acts as a port that holds it, what is written is not changed by what comes later, the odds belong to what the graph says and not to how it was built, and the filter steps can be carried out at the near end. Steps act on tables, and turning the record adds its entries</p>
   <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Histories.lean">Lean</a></p>
 </li>
 <li data-by="lean">
@@ -189,10 +189,85 @@
   <p><b>Assumes</b>a loop that no fraction fits is kept as a new number, and not refused</p>
   <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Reach.lean">Lean</a></p>
 </li>
+<li data-by="lean">
+  <h3>If no balanced measurement at one end shows at the other, the squared rule follows</h3>
+  <p><b>Assumes</b>the odds depend only on the relation, swapping the ends changes nothing, equal settings give a certain result, and every balanced measurement is available</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/CliffordMachine/Rotors.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>Choosing at random between two-outcome measurements never gives the one with three directions 120° apart</h3>
+  <p><b>Assumes</b>nothing further</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/CliffordMachine/Rotors.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>One extra path is enough for that measurement</h3>
+  <p><b>Assumes</b>polarization and path interfere as in ordinary optics</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/CliffordMachine/Rotors.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>Measurements in fractions are enough for the squared rule, at every angle whose cosine and sine are fractions</h3>
+  <p><b>Assumes</b>the measurement is available for every fraction c from 0 to 1, the odds depend only on the angle and not on which end comes first, equal settings give a certain result, an outcome leaves the far end related to its direction, and no messages can be sent</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/CliffordMachine/Fractions.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>The two orders of asking agree exactly when the graph is made of steps that can be undone</h3>
+  <p><b>Assumes</b>ports hold real numbers, some value at a shared port fits both sides, what the graph settles never occurs, exactly one of a value and its opposite occurs, renaming changes no odds if opposites stay opposites, and the three outcomes make up one question that has some odds and sends no messages</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/EitherOrder.lean">Lean</a></p>
+</li>
+<li data-by="ledger">
+  <h3>A chain of distinctions gives the correlation -cos(θ)</h3>
+  <p><b>Assumes</b>one certain relation, perpendicular distinctions flip sign, mixtures are distinctions, averages add, and making a settled distinction again changes nothing</p>
+  <p><b>Checked by</b>cott-ledger, for the mixtures (3/5, 4/5) and (5/13, 12/13)</p>
+</li>
+<li data-by="ledger">
+  <h3>A chain that closes with a minus sign after four rounds sets an angle of 45° or 135°</h3>
+  <p><b>Assumes</b>the chain closes that way, and half of a m + m a is the cosine</p>
+  <p><b>Checked by</b>cott-ledger</p>
+</li>
+<li data-by="ledger">
+  <h3>If a, b and (3a + 4b)/5 are all distinctions, a and b flip sign when swapped</h3>
+  <p><b>Assumes</b>nothing further</p>
+  <p><b>Checked by</b>cott-ledger</p>
+</li>
+<li data-by="ledger">
+  <h3>S<sup>2</sup> = 4 - (ab - ba)(cd - dc), so whether order matters separates a CHSH limit of 2 from one of 2.828</h3>
+  <p><b>Assumes</b>each symbol squares to 1, and symbols on different particles can be swapped. The limits also use that each bracket has size at most 2</p>
+  <p><b>Checked by</b>cott-ledger for the formula. The limits are Tsirelson’s known argument</p>
+</li>
+<li data-by="ledger">
+  <h3>A filter that is one distinction leaves the projection when its own part is left out</h3>
+  <p><b>Assumes</b>perpendicular distinctions flip sign, the record starts out certain, and the number in front is an average</p>
+  <p><b>Checked by</b>cott-ledger</p>
+</li>
+<li data-by="computer">
+  <h3>Powers other than the square give the wrong CHSH number, and let three-outcome measurements send messages</h3>
+  <p><b>Assumes</b>the walk, with the power k in place of the square, for k = 1 to 4</p>
+  <p><b>Checked by</b>numerical calculation</p>
+</li>
 </ul>
 
 <h2 id="gravity">Gravity, scale and the strong force from pairs and turns</h2>
 <ul>
+<li data-by="computer">
+  <h3>Adding the same pair over and over draws a comet’s path, with nearly equal areas in equal times</h3>
+  <p><b>Assumes</b>the same step is repeated, it includes none of the shared turn, and it takes its total in ticks. The map is known</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/two-atoms">computer check</a></p>
+</li>
+<li data-by="computer">
+  <h3>The count reaches every direction once up to t = 60, and grows as 0.8188 t<sup>2</sup></h3>
+  <p><b>Assumes</b>each step is a mediant, with the four factors that no ratio can show</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/count-field">computer check</a></p>
+</li>
+<li data-by="computer">
+  <h3>On average over directions, one source gives a 1/distance field</h3>
+  <p><b>Assumes</b>the source restarts its count every tick, always the same way</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/count-field">computer check</a></p>
+</li>
+<li data-by="computer">
+  <h3>Failed: one source does not give an even field to a small probe</h3>
+  <p><b>Assumes</b>the same as the row above. The mark, set beforehand, was under 10% variation out to distance 1,600 for some fixed size</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/count-field">computer check</a></p>
+</li>
 <li data-by="computer">
   <h3>Two atoms on one link pull on each other as 1/distance<sup>2</sup></h3>
   <p><b>Assumes</b>a step takes twice the distance in ticks, the same step is repeated, and it includes none of the shared turn</p>
@@ -222,6 +297,31 @@
   <h3>Turns on links give a pull that does not fade, and the temperature at which it lets go</h3>
   <p><b>Assumes</b>four directions, turns that act on pairs or triples, the standard rule for unit squares, random links with those odds, and one number b</p>
   <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/pair-force">simulation</a></p>
+</li>
+<li data-by="computer">
+  <h3>Failed: adding the steps of many atoms on one link does not make the pull add</h3>
+  <p><b>Assumes</b>each atom adds a step of its own to one shared link</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/two-atoms">computer check</a></p>
+</li>
+<li data-by="computer">
+  <h3>There and back, or round a triangle, gives minus the pair</h3>
+  <p><b>Assumes</b>links are held as pairs</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/two-atoms">computer check, two atoms</a> and <a href="https://github.com/sibarum/cott-lean/tree/develop/tools/three-atoms">three</a></p>
+</li>
+<li data-by="computer">
+  <h3>After one link of a triangle steps in fractions, the other two distances are usually square roots</h3>
+  <p><b>Assumes</b>a step moves its two atoms, and their other links follow</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/three-atoms">computer check</a></p>
+</li>
+<li data-by="computer">
+  <h3>A lump treated as one node gets its pull wrong by about a quarter of (size / distance)<sup>2</sup></h3>
+  <p><b>Assumes</b>pulls add and fall as 1/distance<sup>2</sup></p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/grouping">computer check</a></p>
+</li>
+<li data-by="computer">
+  <h3>The minus sign of a loop is exact at any size only if nothing else bends</h3>
+  <p><b>Assumes</b>coarse links carry their turns as pairs</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/grouping">computer check</a></p>
 </li>
 </ul>
 </div>
