@@ -31,8 +31,8 @@
 </div>
 <div class="rows">
 <div class="pick" role="group" aria-label="Show results checked by" style="margin-top:40px">
-  <button type="button" data-by="all" aria-pressed="true">All 68</button>
-  <button type="button" data-by="lean" aria-pressed="false">Proved in Lean 43</button>
+  <button type="button" data-by="all" aria-pressed="true">All 70</button>
+  <button type="button" data-by="lean" aria-pressed="false">Proved in Lean 45</button>
   <button type="button" data-by="ledger" aria-pressed="false">Worked out in cott-ledger 8</button>
   <button type="button" data-by="computer" aria-pressed="false">Run as a program 17</button>
 </div>
@@ -138,6 +138,16 @@
   <h3>CHSH at 2.828 with no squared rule assumed</h3>
   <p><b>Assumes</b>the same as the row above</p>
   <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Histories.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>A filter with an unused record is one ×, and that × gives the squared rule and CHSH. A + cannot be asked in this way</h3>
+  <p><b>Assumes</b>ports hold real numbers, some value at a shared port fits both sides, what the graph settles never occurs, exactly one of a value and its opposite occurs, renaming changes no odds if opposites stay opposites, a value found at a port acts as a port that holds it, what is written is not changed by what comes later, the odds belong to what the graph says and not to how it was built, and one × can be joined to the near end and asked</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Record.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>A record used twice closes a loop, and the graph then undoes itself only under a rule for loops</h3>
+  <p><b>Assumes</b>ports hold real numbers, and a closed loop reads 0 when it returns after two rounds but not one, or goes nowhere. If all that counts is that some values fit, it does not undo itself</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Record.lean">Lean</a></p>
 </li>
 <li data-by="lean">
   <h3>All probes agree on matches along the same walk, and on odds too when every loop keeps a shared opposite</h3>
