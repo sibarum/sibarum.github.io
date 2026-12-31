@@ -31,8 +31,8 @@
 </div>
 <div class="rows">
 <div class="pick" role="group" aria-label="Show results checked by" style="margin-top:40px">
-  <button type="button" data-by="all" aria-pressed="true">All 76</button>
-  <button type="button" data-by="lean" aria-pressed="false">Proved in Lean 51</button>
+  <button type="button" data-by="all" aria-pressed="true">All 78</button>
+  <button type="button" data-by="lean" aria-pressed="false">Proved in Lean 53</button>
   <button type="button" data-by="ledger" aria-pressed="false">Worked out in cott-ledger 8</button>
   <button type="button" data-by="computer" aria-pressed="false">Run as a program 17</button>
 </div>
@@ -176,8 +176,18 @@
 </li>
 <li data-by="lean">
   <h3>Closing a loop can lose squares but not gain any, and the four ways to join two ports lose nothing together</h3>
-  <p><b>Assumes</b>ports hold real numbers, and a closed loop reads 0 when it returns after two rounds but not one, or goes nowhere. That these shares are odds is not shown</p>
+  <p><b>Assumes</b>ports hold real numbers, and a closed loop reads 0 when it returns after two rounds but not one, or goes nowhere. That these shares are odds when a loop closes is not shown</p>
   <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/ClosedLoops.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>Two ports that are not connected join in each of the four ways a quarter of the time, and the far ends are then related though they never met</h3>
+  <p><b>Assumes</b>everything the squared rule from one × assumes, the step of a filter can be asked also when its record is in use, and either far end can be asked first</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/FourWays.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>Undisturbed far ends do not fix how often each way occurs</h3>
+  <p><b>Assumes</b>ports hold real numbers, and a way found relates the far ends by its own link</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/FourWays.lean">Lean</a></p>
 </li>
 <li data-by="lean">
   <h3>All probes agree on matches along the same walk, and on odds too when every loop keeps a shared opposite</h3>
