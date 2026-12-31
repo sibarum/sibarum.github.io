@@ -21,6 +21,7 @@
   <a href="two-constraints-and-a-loop.html">Quantum</a>
   <a href="gravity-scale-and-the-strong-force.html">Gravity and scale</a>
   <a href="where-mass-comes-from.html">Mass</a>
+  <a href="what-matter-might-look-like.html">A sketch</a>
   <a href="results.html" aria-current="page">Results</a>
   <a href="https://github.com/sibarum/cott-lean">Lean source</a>
 </header>
@@ -32,10 +33,10 @@
 </div>
 <div class="rows">
 <div class="pick" role="group" aria-label="Show results checked by" style="margin-top:40px">
-  <button type="button" data-by="all" aria-pressed="true">All 91</button>
-  <button type="button" data-by="lean" aria-pressed="false">Proved in Lean 60</button>
-  <button type="button" data-by="ledger" aria-pressed="false">Worked out in cott-ledger 10</button>
-  <button type="button" data-by="computer" aria-pressed="false">Run as a program 21</button>
+  <button type="button" data-by="all" aria-pressed="true">All 96</button>
+  <button type="button" data-by="lean" aria-pressed="false">Proved in Lean 61</button>
+  <button type="button" data-by="ledger" aria-pressed="false">Worked out in cott-ledger 13</button>
+  <button type="button" data-by="computer" aria-pressed="false">Run as a program 22</button>
 </div>
 
 <h2 id="quantum">Two constraints and a loop</h2>
@@ -502,6 +503,35 @@
   <h3>The added term in the hop acts just like a mass under the left-right flip</h3>
   <p><b>Assumes</b>the flip j and a direction g satisfy j<sup>2</sup> = g<sup>2</sup> = 1 and j g = -g j</p>
   <p><b>Checked by</b>cott-ledger</p>
+</li>
+</ul>
+
+<h2 id="matter">What matter might look like</h2>
+<ul>
+<li data-by="lean">
+  <h3>Three links that pull equally hard and balance give -1 round all three, whatever their lengths, directions and hidden turns</h3>
+  <p><b>Assumes</b>links are held as pairs, their joint multiplies them, and none has length 0. The mathematics is known</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/AlgebraicPhysics/Star.lean">Lean</a></p>
+</li>
+<li data-by="ledger">
+  <h3>A turn of all three quarks multiplies their joint by the joint of the turn, and a turn that no loop can see is then the loop x + y = -1, x y = 1</h3>
+  <p><b>Assumes</b>a quark has three ports, and the joint is the determinant</p>
+  <p><b>Checked by</b>cott-ledger</p>
+</li>
+<li data-by="ledger">
+  <h3>A quark’s two halves, coupled by m, give E<sup>2</sup> - p<sup>2</sup> = m<sup>2</sup></h3>
+  <p><b>Assumes</b>the two constraints that couple them are given, and the first half is not 0</p>
+  <p><b>Checked by</b>cott-ledger</p>
+</li>
+<li data-by="ledger">
+  <h3>Up and down leave the same third of a turn over, so up up down and up down down both close</h3>
+  <p><b>Assumes</b>three thirds of a charge make a whole turn, and the charges 2/3 and -1/3 are given</p>
+  <p><b>Checked by</b>cott-ledger</p>
+</li>
+<li data-by="computer">
+  <h3>Failed: a point for a joint and strings for lines give a proton 2.4 times too heavy and half as wide</h3>
+  <p><b>Assumes</b>the pull from the runs above, ends without mass, and a round trial cloud, so the mass is an upper bound</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/tools/pair-force/ProtonSize.py">computer check</a></p>
 </li>
 </ul>
 </div>

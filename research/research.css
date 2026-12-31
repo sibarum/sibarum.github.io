@@ -122,6 +122,12 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 table { border-collapse: collapse; width: 100%; font-size: 17px; line-height: 1.4; font-variant-numeric: tabular-nums; }
 th, td { text-align: left; vertical-align: top; padding: 10px 20px 10px 0; border-bottom: 1px solid var(--hair); }
 th { border-bottom: 2px solid var(--rule); }
+.body .six { list-style: none; padding: 0; margin-block: 2em; display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 24px; }
+@media (min-width: 640px) { .body .six { grid-template-columns: repeat(3, 1fr); } }
+.six li + li { margin-top: 0; }
+.six a { display: block; color: var(--ink); text-decoration: none; font-size: 17px; line-height: 1.35; }
+.six a:hover { background: none; color: var(--blue); }
+.six svg { display: block; width: 100%; max-width: 220px; height: auto; margin-bottom: 8px; }
 .next { border-top: 4px solid var(--rule); margin-top: 4em !important; padding-top: 22px; }
 .next a { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.04em; line-height: 1.15; }
 
