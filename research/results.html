@@ -37,10 +37,10 @@
 </div>
 <div class="rows">
 <div class="pick" role="group" aria-label="Show results checked by" style="margin-top:40px">
-  <button type="button" data-by="all" aria-pressed="true">All 106</button>
+  <button type="button" data-by="all" aria-pressed="true">All 107</button>
   <button type="button" data-by="lean" aria-pressed="false">Proved in Lean 67</button>
   <button type="button" data-by="ledger" aria-pressed="false">Worked out in cott-ledger 13</button>
-  <button type="button" data-by="computer" aria-pressed="false">Run as a program 26</button>
+  <button type="button" data-by="computer" aria-pressed="false">Run as a program 27</button>
 </div>
 
 <h2 id="quantum">Two constraints and a loop</h2>
@@ -261,8 +261,13 @@
   <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/TurnSize.lean">Lean</a></p>
 </li>
 <li data-by="computer">
-  <h3>Counting each graph once, links turn by a quarter about 91% of the time, by an eighth about 9%, and almost never by less</h3>
+  <h3>Counting each graph once, links of the one form +, ×, + turn by a quarter about 91% of the time, by an eighth about 9%, and almost never by less. These odds do not hold for links of every form</h3>
   <p><b>Assumes</b>every link is a +, a × and a +, the whole numbers in it are trees of + and × over 0 and 1, graphs written differently are different, steps that do nothing count, and each graph is equally likely</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/join-grid">computer check</a></p>
+</li>
+<li data-by="computer">
+  <h3>Counting every link without loops, of those that keep opposites about 49% do nothing, 32% are a mirror, 10% a crossed mirror, 8% an opposite, and only 0.09% turn by an eighth. On a hexagon grid, about 47% of the hexagons then get an end</h3>
+  <p><b>Assumes</b>links have 16 units, 0 or 1, and use + and × in every direction, graphs written differently are different, each graph is equally likely, links that do not keep opposites (about 60%) are left out, and the links of the grid are independent</p>
   <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/join-grid">computer check</a></p>
 </li>
 <li data-by="lean">

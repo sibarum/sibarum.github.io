@@ -709,7 +709,7 @@ P = (1 - a c)(1 - b d)/4</pre>
 </table></div>
 <p>That the numbers are whole is an extra assumption. With fractions in the ports any slope is possible. Nothing in this section picks a rung, so the size of the turn is a free number here. The next one tries to remove it.</p>
 <h4 id="counting-graphs"><a href="#counting-graphs">Odds from counting graphs</a></h4>
-<p>Each whole number in a link can itself be a graph: a tree of + and × whose ports hold 0 or 1. So count all the links of the form +, ×, + that turn by 1 in k, each graph once, and let the counts be the odds. Two graphs are different when they are written differently, so 1 × 1 is not the same graph as 1. <a href="https://github.com/sibarum/cott-lean/tree/develop/tools/join-grid">This was run as a program</a>, and is not proved. For k = 0 the link turns by a quarter.</p>
+<p>Each whole number in a link can itself be a graph: a tree of + and × whose ports hold 0 or 1. So count links, each graph once, and let the counts be the odds. The first try took only links of the form +, ×, + that turn by 1 in k, the form from the last section. Two graphs are different when they are written differently, so 1 × 1 is not the same graph as 1. <a href="https://github.com/sibarum/cott-lean/tree/develop/tools/join-grid">This was run as a program</a>, and is not proved. For k = 0 the link turns by a quarter.</p>
 <div class="sheet"><table>
 <tr><th>Turn</th><th>12 units in all</th><th>48 units</th><th>Very many</th></tr>
 <tr><td>a quarter</td><td>88%</td><td>90%</td><td>91%</td></tr>
@@ -717,10 +717,25 @@ P = (1 - a c)(1 - b d)/4</pre>
 <tr><td>1 in 2, or smaller</td><td>under 0.1%</td><td>0.1%</td><td>0.1%</td></tr>
 </table></div>
 <ul>
-<li><strong>There is no number left to choose,</strong> and the odds hardly depend on the size of the graph. That takes both units. With 1 alone the typical turn keeps changing with the size.</li>
-<li><strong>A small turn in every link is then not the typical case.</strong> Most links turn by a quarter, which makes no ends if all do. A few turn by an eighth, and about 21% of the hexagons get an end. That is still on the side of the tipping point where the ends show how the lines go round.</li>
+<li><strong>For this form there is no number left to choose,</strong> and the odds hardly depend on the size of the graph. That takes both units. With 1 alone the typical turn keeps changing with the size.</li>
+<li><strong>A small turn in every link is then not the typical case.</strong> Most links turn by a quarter, and a few by an eighth. If the quarter is the usual state of every link, about 21% of the hexagons get an end.</li>
 </ul>
-<p>The numbers depend on what is counted. Counting a + b and b + a as one graph changes little. If + and × or the two units did not count equally, the share of eighths could be anywhere from 0.1% to 61% in the cases tried. Steps that do nothing, such as x + 0, have to count. And only links of the form +, ×, + were counted. Whether the odds stay the same over links of every form is open, and until that is known they are not a prediction.</p>
+<p>The numbers depend on what is counted. Counting a + b and b + a as one graph changes little. If + and × or the two units did not count equally, the share of eighths could be anywhere from 0.1% to 61% in the cases tried. Steps that do nothing, such as x + 0, have to count.</p>
+<p><strong>These odds belong to that one form.</strong> The next count took <a href="https://github.com/sibarum/cott-lean/tree/develop/tools/join-grid">every link without loops</a>, of any length, with + and × used in every direction, so that they also subtract and divide. Only about 40% of these links keep opposites. Among those that do, with 16 units:</p>
+<div class="sheet"><table>
+<tr><th>What the link does</th><th>Share</th></tr>
+<tr><td>nothing</td><td>49%</td></tr>
+<tr><td>mirror, x to -x</td><td>32%</td></tr>
+<tr><td>crossed mirror, x to 1/x</td><td>10%</td></tr>
+<tr><td>opposite, x to -1/x (a quarter turn)</td><td>8%</td></tr>
+<tr><td>an eighth of a turn, with or without a mirror</td><td>0.09%</td></tr>
+<tr><td>any other turn</td><td>almost never</td></tr>
+</table></div>
+<ul>
+<li><strong>Turns between are rare.</strong> The shares still move a little with size, by about 0.1 points or less per unit at the end. With whole numbers only, so without subtracting or dividing, they had not settled at 15 units: eighths were at 2% and rising.</li>
+<li><strong>Ends come from links that differ, not from small turns.</strong> A crossed mirror or an opposite in every link makes no ends. In one link among others, it moves a line for certain. About 19% of the links do that, and about 47% of the hexagons get an end. Half is the most there can be this way, so this is well past the tipping point, and the ends no longer show how the lines go round.</li>
+</ul>
+<p>So plain counting gives a grid about as disordered as it can be. That is a weak result and not a prediction. It leaves out the 60% of links that do not keep opposites, without a reason from the theory why they would not occur, and links with loops in them. It also assumes that every graph is equally likely. If ends are to be rare, something has to make links alike, for example by favouring those that do nothing, and nothing here does.</p>
 <h2 id="tests-to-run"><a href="#tests-to-run">Tests to run</a></h2>
 <p>The first test now passes as a derivation, and so does entanglement swapping for ports that hold real numbers. The last passes in cott-ledger. For the second, the rule for switching is worked out, and it passes only for some graphs.</p>
 <div class="sheet"><table>
