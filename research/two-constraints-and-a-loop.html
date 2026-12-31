@@ -707,7 +707,20 @@ P = (1 - a c)(1 - b d)/4</pre>
 <tr><td>5</td><td>0.197</td><td>19%</td></tr>
 <tr><td>10</td><td>0.100</td><td>6%</td></tr>
 </table></div>
-<p>That the numbers are whole is an extra assumption. With fractions in the ports any slope is possible. Either way the size of the turn is a free number here, one that would have to be measured. Whether anything makes a graph prefer some numbers over others is open.</p>
+<p>That the numbers are whole is an extra assumption. With fractions in the ports any slope is possible. Nothing in this section picks a rung, so the size of the turn is a free number here. The next one tries to remove it.</p>
+<h4 id="counting-graphs"><a href="#counting-graphs">Odds from counting graphs</a></h4>
+<p>Each whole number in a link can itself be a graph: a tree of + and × whose ports hold 0 or 1. So count all the links of the form +, ×, + that turn by 1 in k, each graph once, and let the counts be the odds. Two graphs are different when they are written differently, so 1 × 1 is not the same graph as 1. <a href="https://github.com/sibarum/cott-lean/tree/develop/tools/join-grid">This was run as a program</a>, and is not proved. For k = 0 the link turns by a quarter.</p>
+<div class="sheet"><table>
+<tr><th>Turn</th><th>12 units in all</th><th>48 units</th><th>Very many</th></tr>
+<tr><td>a quarter</td><td>88%</td><td>90%</td><td>91%</td></tr>
+<tr><td>an eighth</td><td>12%</td><td>10%</td><td>9%</td></tr>
+<tr><td>1 in 2, or smaller</td><td>under 0.1%</td><td>0.1%</td><td>0.1%</td></tr>
+</table></div>
+<ul>
+<li><strong>There is no number left to choose,</strong> and the odds hardly depend on the size of the graph. That takes both units. With 1 alone the typical turn keeps changing with the size.</li>
+<li><strong>A small turn in every link is then not the typical case.</strong> Most links turn by a quarter, which makes no ends if all do. A few turn by an eighth, and about 21% of the hexagons get an end. That is still on the side of the tipping point where the ends show how the lines go round.</li>
+</ul>
+<p>The numbers depend on what is counted. Counting a + b and b + a as one graph changes little. If + and × or the two units did not count equally, the share of eighths could be anywhere from 0.1% to 61% in the cases tried. Steps that do nothing, such as x + 0, have to count. And only links of the form +, ×, + were counted. Whether the odds stay the same over links of every form is open, and until that is known they are not a prediction.</p>
 <h2 id="tests-to-run"><a href="#tests-to-run">Tests to run</a></h2>
 <p>The first test now passes as a derivation, and so does entanglement swapping for ports that hold real numbers. The last passes in cott-ledger. For the second, the rule for switching is worked out, and it passes only for some graphs.</p>
 <div class="sheet"><table>
