@@ -37,8 +37,8 @@
 </div>
 <div class="rows">
 <div class="pick" role="group" aria-label="Show results checked by" style="margin-top:40px">
-  <button type="button" data-by="all" aria-pressed="true">All 103</button>
-  <button type="button" data-by="lean" aria-pressed="false">Proved in Lean 65</button>
+  <button type="button" data-by="all" aria-pressed="true">All 105</button>
+  <button type="button" data-by="lean" aria-pressed="false">Proved in Lean 67</button>
   <button type="button" data-by="ledger" aria-pressed="false">Worked out in cott-ledger 13</button>
   <button type="button" data-by="computer" aria-pressed="false">Run as a program 25</button>
 </div>
@@ -249,6 +249,16 @@
   <h3>Above a turn of about 0.25 radians the ends no longer show how the lines go round the grid</h3>
   <p><b>Assumes</b>the same as the row above, a hexagon grid of up to 18 by 18, and that the shortest lines are taken for the real ones</p>
   <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/join-grid">simulation</a></p>
+</li>
+<li data-by="lean">
+  <h3>A small turn takes three constraints, and with whole numbers the turns are 1 in 1, 1 in 2, 1 in 3 and so on</h3>
+  <p><b>Assumes</b>ports hold real numbers, a link is one constraint after another with a number in one port of each, and opposites stay opposites across the link. That these numbers are whole is assumed for the second part. That no other order of three gives a small turn was searched by a program for small whole numbers, and is not proved</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/TurnSize.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>Neither the hexagon grid nor its holding together fixes the size of the turn</h3>
+  <p><b>Assumes</b>ports hold real numbers, the same turn is in every link, and the grid holds together when some values fit it all</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/TurnSize.lean">Lean</a></p>
 </li>
 <li data-by="lean">
   <h3>All probes agree on matches along the same walk, and on odds too when every loop keeps a shared opposite</h3>

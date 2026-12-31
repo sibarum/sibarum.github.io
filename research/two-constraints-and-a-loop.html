@@ -690,6 +690,24 @@ P = (1 - a c)(1 - b d)/4</pre>
 <p><strong>The ends have a place, and the lines do not matter.</strong> For something of the mirror kind, two routes differ by -1 exactly when an odd number of ends lies between them, however the lines run. So the -1 that slows or stops a decay can come out of the joins, and need not be put there by hand.</p>
 <p><strong>There is a tipping point at a turn of about 0.25 radians.</strong> Below it, the ends alone show how the lines go round the whole grid, and on larger grids they do so better. Above it they do not. Where exactly it lies depends a little on the method used.</p>
 <p>All of this is close to what is known from error correction in quantum computing. The turn and the grid are put in by hand, and nothing here moves. If something in the graph fixed the turn, it would also fix how common the ends are.</p>
+<h4 id="what-could-set-the-turn"><a href="#what-could-set-the-turn">What could set the turn</a></h4>
+<p>Nothing found so far does. <a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/TurnSize.lean">cott-lean proves</a>, for ports that hold real numbers:</p>
+<ul>
+<li><strong>The grid does not.</strong> Round a hexagon the turns cancel, whatever their size.</li>
+<li><strong>Holding together does not.</strong> For every turn between none and an eighth, some values fit the whole grid at once.</li>
+<li><strong>What a link is made of does limit it.</strong> With one or two constraints a link gives no turn, a quarter turn or a mirror. Three are enough for a small turn: +, ×, +. With a whole number k in the +, the pair turns by 1 in k, like the slope of a ramp.</li>
+</ul>
+<p>So if the numbers in a graph are whole, the turn is on a ladder, and the ladder has no smallest step. The share of hexagons with an end is worked out from the rule that the grid program checks:</p>
+<div class="sheet"><table>
+<tr><th>k</th><th>Turn in radians</th><th>Hexagons with an end</th></tr>
+<tr><td>1</td><td>0.785</td><td>50%</td></tr>
+<tr><td>2</td><td>0.464</td><td>48%</td></tr>
+<tr><td>3</td><td>0.322</td><td>37%</td></tr>
+<tr><td>4</td><td>0.245</td><td>26%</td></tr>
+<tr><td>5</td><td>0.197</td><td>19%</td></tr>
+<tr><td>10</td><td>0.100</td><td>6%</td></tr>
+</table></div>
+<p>That the numbers are whole is an extra assumption. With fractions in the ports any slope is possible. Either way the size of the turn is a free number here, one that would have to be measured. Whether anything makes a graph prefer some numbers over others is open.</p>
 <h2 id="tests-to-run"><a href="#tests-to-run">Tests to run</a></h2>
 <p>The first test now passes as a derivation, and so does entanglement swapping for ports that hold real numbers. The last passes in cott-ledger. For the second, the rule for switching is worked out, and it passes only for some graphs.</p>
 <div class="sheet"><table>
