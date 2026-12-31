@@ -606,7 +606,16 @@ P = (1 - a c)(1 - b d)/4</pre>
 <li><strong>Opposites decide, not the shape.</strong> After some renaming of its far port, any such graph can be asked, unless it rules out a value there by itself. A renaming changes which values are opposite.</li>
 <li><strong>Nothing is lost by growing.</strong> Join an askable graph to a port of any graph without loops. Its two new ports together carry the squares of the port they replaced.</li>
 </ul>
-<p>This may be a clue to how graphs form: a piece can join where both sides agree on opposites. That is a reading and not a result. It says which joins are allowed, and not why one happens or which comes next. Joins that close a loop are not covered.</p>
+<p>This may be a clue to how graphs form: a piece can join where both sides agree on opposites. That is a reading and not a result. It says which joins are allowed, and not why one happens or which comes next.</p>
+<h4 id="when-a-join-closes-a-loop"><a href="#when-a-join-closes-a-loop">When a join closes a loop</a></h4>
+<p>Join two graphs, each with a far port and two near ones, at both near ports. That closes a loop and leaves two ports open. Read the loop by the rule of Route 7: it counts as nothing when it returns after two rounds but not one. <a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/ClosedLoops.lean">cott-lean proves</a>, for ports that hold real numbers:</p>
+<ul>
+<li><strong>From outside, the loop is one link.</strong> Unless it settles a value, the two open ports are related as by a single link. A link can be asked exactly when it keeps opposites.</li>
+<li><strong>Agreeing on opposites inside is not enough.</strong> Join two × with a turn in each of the two links. Every link keeps opposites, and the loop as a whole often does not. With an eighth of a turn in both, the far end is settled whatever the near end gives.</li>
+<li><strong>Closing can lose squares and never gains any.</strong> Two plain × lose nothing. A turn by θ in one link leaves cos<sup>2</sup>(θ) of them. Here θ turns the pair (p, q) itself, which is half the angle on the sphere.</li>
+<li><strong>There are four ways to join two ports,</strong> the same value, the opposite one, and the mirrors of these. One way alone can lose squares. The four together lose nothing.</li>
+</ul>
+<p>So branches grow freely, and closing a loop has a price. The shares of the four ways add up to 1, as odds do. That suggests that closing a loop is itself a question, with four answers, and that the shares are its odds. This is not shown.</p>
 <h2 id="tests-to-run"><a href="#tests-to-run">Tests to run</a></h2>
 <p>The first test now passes as a derivation, and the last passes in cott-ledger. For the second, the rule for switching is worked out, and it passes only for some graphs.</p>
 <div class="sheet"><table>
