@@ -31,8 +31,8 @@
 </div>
 <div class="rows">
 <div class="pick" role="group" aria-label="Show results checked by" style="margin-top:40px">
-  <button type="button" data-by="all" aria-pressed="true">All 70</button>
-  <button type="button" data-by="lean" aria-pressed="false">Proved in Lean 45</button>
+  <button type="button" data-by="all" aria-pressed="true">All 73</button>
+  <button type="button" data-by="lean" aria-pressed="false">Proved in Lean 48</button>
   <button type="button" data-by="ledger" aria-pressed="false">Worked out in cott-ledger 8</button>
   <button type="button" data-by="computer" aria-pressed="false">Run as a program 17</button>
 </div>
@@ -140,7 +140,7 @@
   <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Histories.lean">Lean</a></p>
 </li>
 <li data-by="lean">
-  <h3>A filter with an unused record is one ×, and that × gives the squared rule and CHSH. A + cannot be asked in this way</h3>
+  <h3>A filter with an unused record is one ×, and that × gives the squared rule and CHSH. A plain + cannot be asked in this way</h3>
   <p><b>Assumes</b>ports hold real numbers, some value at a shared port fits both sides, what the graph settles never occurs, exactly one of a value and its opposite occurs, renaming changes no odds if opposites stay opposites, a value found at a port acts as a port that holds it, what is written is not changed by what comes later, the odds belong to what the graph says and not to how it was built, and one × can be joined to the near end and asked</p>
   <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Record.lean">Lean</a></p>
 </li>
@@ -148,6 +148,21 @@
   <h3>A record used twice closes a loop, and the graph then undoes itself only under a rule for loops</h3>
   <p><b>Assumes</b>ports hold real numbers, and a closed loop reads 0 when it returns after two rounds but not one, or goes nowhere. If all that counts is that some values fit, it does not undo itself</p>
   <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Record.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>A graph without loops can be asked exactly when it keeps the sum of squares. For a y + b z = v that is a<sup>2</sup> + b<sup>2</sup> = 1</h3>
+  <p><b>Assumes</b>everything the squared rule from one × assumes, and a graph with one far port and two near ones</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Askable.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>Any such graph can be asked after some renaming of its far port, unless it rules out a value there by itself</h3>
+  <p><b>Assumes</b>the same as the row above</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Askable.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>Joined to a graph without loops, an askable graph carries on the squares of the port it replaces</h3>
+  <p><b>Assumes</b>ports hold real numbers, and relations that share a port hold together when some value there fits both</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Askable.lean">Lean</a></p>
 </li>
 <li data-by="lean">
   <h3>All probes agree on matches along the same walk, and on odds too when every loop keeps a shared opposite</h3>

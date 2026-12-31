@@ -94,7 +94,7 @@
 <li>A value found at a port acts as a port that holds it.</li>
 <li>What is written is not changed by what comes later.</li>
 <li>The odds belong to what the graph says, and not to how it was built.</li>
-<li>One × can be joined to the near end and asked at its two other ports. A + cannot, so which constraints can be asked is an assumption.</li>
+<li>One × can be joined to the near end and asked at its two other ports. A plain + cannot, so that × can is an assumption.</li>
 </ol>
 <p>The scope here is spin and other two-state systems. Motion, forces and gravity are not covered.</p>
 <h2 id="the-interpretation"><a href="#the-interpretation">The interpretation</a></h2>
@@ -597,8 +597,16 @@ P = (1 - a c)(1 - b d)/4</pre>
 <h4 id="one-times-is-enough"><a href="#one-times-is-enough">One × is enough</a></h4>
 <p>The filter steps used so far are more than the squared rule needs. <a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Record.lean">A filter that meets the light with an unused record is one ×</a> (<code>filter_is_times</code> in cott-lean). The light that comes in is in the big port, and the record and the light that comes out are in the small ones. A filter in any other direction is the same × with its ports renamed, and + and × can do the renaming. Filters in a row, each with an unused record, make no loop.</p>
 <p>That one × gives the squared rule (<code>squared_rule_of_times</code>). Ask both small ports for the same number k. What is left at the far end is k<sup>2</sup>, 1/k<sup>2</sup> or -1. An eighth of a turn, which keeps opposites opposite, makes these the three outcomes used above. So the filter steps, their tables and the number s can all be left out of the assumptions. In their place is a smaller one: <strong>one × can be joined to the near end and asked.</strong></p>
-<p>It does not go away altogether. If × can be asked, + cannot (<code>no_plus</code>), because the far end would not stay as it was. Why × and not + is open. A likely reason, not yet proved for every graph, is that × keeps the sum of squares and + does not.</p>
+<p>It does not go away altogether. If × can be asked, plain y + z = v cannot (<code>no_plus</code>), because the far end would not stay as it was. The next section says which graphs can.</p>
 <p>Using one record twice closes a loop, and there the graph does less than the filter. A filter met twice undoes itself. The graph does not, if all it asks is whether some values fit (<code>not_undone</code>). It does if a closed loop counts as nothing when it returns after two rounds but not one, the rule for loops used in Route 7 (<code>undone_by_rounds</code>). The squared rule does not need this case.</p>
+<h4 id="which-graphs-can-be-asked"><a href="#which-graphs-can-be-asked">Which graphs can be asked</a></h4>
+<p>Take a graph without loops, with one port at the far end and two at the near end. Given the squared rule, <a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Askable.lean">it can be asked exactly when it keeps the sum of squares</a>, up to one overall size (<code>asked_iff</code> in cott-lean). This cannot replace the assumption about ×, because it would put the squares in by hand. The order is: assume that one × can be asked, get the squared rule, and the squared rule then sorts all the others. Three things follow:</p>
+<ul>
+<li><strong>+ needs the right numbers.</strong> a y + b z = v can be asked exactly when a<sup>2</sup> + b<sup>2</sup> = 1. So 3/5 and 4/5 will do. Equal parts need 1/√2, which no graph without loops makes from fractions.</li>
+<li><strong>Opposites decide, not the shape.</strong> After some renaming of its far port, any such graph can be asked, unless it rules out a value there by itself. A renaming changes which values are opposite.</li>
+<li><strong>Nothing is lost by growing.</strong> Join an askable graph to a port of any graph without loops. Its two new ports together carry the squares of the port they replaced.</li>
+</ul>
+<p>This may be a clue to how graphs form: a piece can join where both sides agree on opposites. That is a reading and not a result. It says which joins are allowed, and not why one happens or which comes next. Joins that close a loop are not covered.</p>
 <h2 id="tests-to-run"><a href="#tests-to-run">Tests to run</a></h2>
 <p>The first test now passes as a derivation, and the last passes in cott-ledger. For the second, the rule for switching is worked out, and it passes only for some graphs.</p>
 <div class="sheet"><table>
