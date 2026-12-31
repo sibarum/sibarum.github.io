@@ -616,7 +616,7 @@ P = (1 - a c)(1 - b d)/4</pre>
 <li><strong>Closing can lose squares and never gains any.</strong> Two plain × lose nothing. A turn by θ in one link leaves cos<sup>2</sup>(θ) of them. Here θ turns the pair (p, q) itself, which is half the angle on the sphere.</li>
 <li><strong>There are four ways to join two ports,</strong> the same value, the opposite one, and the mirrors of these. One way alone can lose squares. The four together lose nothing.</li>
 </ul>
-<p>So branches grow freely, and closing a loop has a price. The shares of the four ways add up to 1, as odds do. That suggests that closing a loop is itself a question, with four answers, and that the shares are its odds. The next section shows it for two ports that are not connected yet. For a join that closes a loop it is not shown.</p>
+<p>So branches grow freely, and closing a loop has a price. The shares of the four ways add up to 1, as odds do. That suggests that closing a loop is itself a question, with four answers, and that the shares are its odds. The next two sections show it, first for two ports that are not connected yet, and then for a join that closes a loop.</p>
 <h4 id="how-often-two-ports-join-in-each-way"><a href="#how-often-two-ports-join-in-each-way">How often two ports join in each way</a></h4>
 <p>Take one port from each of two separate pairs, and put them into the step of a filter, one as the light and one as the record. Ask the record for 1/0 or 0, and the light for 1 or -1. The four combinations are the four ways to join, and no loop closes. <a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/FourWays.lean">Their odds are forced</a> (<code>ways_forced</code> in cott-lean), for ports that hold real numbers:</p>
 <ul>
@@ -626,6 +626,15 @@ P = (1 - a c)(1 - b d)/4</pre>
 </ul>
 <p>This takes one assumption more than the squared rule does. The × of the list above is a filter with an unused record. Here the record is in use, so it has to be assumed that the filter’s step can be asked with any record, and that either far end can be asked first. The squares meet all of it.</p>
 <p>So joining two separate graphs acts like a measurement. The graph gives the odds of each way, and not which one occurs. That is the same open question as why one answer is seen.</p>
+<h4 id="how-often-a-loop-closes-in-each-way"><a href="#how-often-a-loop-closes-in-each-way">How often a loop closes in each way</a></h4>
+<p>Now let the two ports belong to one graph, and join them by the same step. That closes a loop, and there need not be a far end. <a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/ClosingOdds.lean">The odds are forced here too</a> (<code>closing</code> in cott-lean), and each way occurs by its share of the squares. Assume that either of the two ports that come out can be asked first. The odds at one given the other are then the squared rule for one port, and the two sets of odds fit together in one way only. This holds for any two open ports, however strongly they are related (<code>two_ports</code>).</p>
+<ul>
+<li><strong>A turn in the loop decides how it closes.</strong> With a turn by θ, it closes the same way with odds cos<sup>2</sup>(θ), the opposite way with sin<sup>2</sup>(θ), and never as a mirror.</li>
+<li><strong>Only the whole turn round the loop counts,</strong> and not where in the loop it sits.</li>
+<li><strong>A far end, if there is one, keeps its sum of squares.</strong></li>
+</ul>
+<p>So a loop could respond to a <a href="gravity-scale-and-the-strong-force.html#defects">defect</a> that it goes around, and not to how near the defect is. But a defect that can count as a particle turns the pair by exactly half a turn, and cos<sup>2</sup> of that is 1. One loop closing around it cannot tell that it is there. Whether two routes on either side of it could is open.</p>
+<p>These are the odds that ordinary quantum mechanics gives for the same questions, so they are not a new prediction.</p>
 <h2 id="tests-to-run"><a href="#tests-to-run">Tests to run</a></h2>
 <p>The first test now passes as a derivation, and so does entanglement swapping for ports that hold real numbers. The last passes in cott-ledger. For the second, the rule for switching is worked out, and it passes only for some graphs.</p>
 <div class="sheet"><table>
