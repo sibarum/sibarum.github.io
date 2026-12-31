@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The nameless theory social card</title>
+<!-- The source of img/og-research.png, the picture a shared link to any page in research/ shows. The words and the loop
+     are the opening of research/index.html, and the look is research.css's. Render it again at 1200x630 (see README.md)
+     when they change. -->
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body { display: grid; grid-template-columns: 620px 580px; background: #fff; color: #0a0a0a; font-family: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif; }
+  .say { padding: 60px 0 56px 60px; display: flex; flex-direction: column; justify-content: space-between; }
+  h1 { margin: 0 0 0 -4px; font-size: 124px; line-height: 0.88; letter-spacing: -0.065em; font-weight: 700; }
+  p { margin: 0; font-size: 30px; line-height: 1.35; letter-spacing: -0.01em; max-width: 17em; }
+  .loop { background: #00f; display: flex; align-items: center; justify-content: center; }
+  svg { width: 500px; }
+  text { fill: #fff; text-anchor: middle; dominant-baseline: central; }
+</style>
+</head>
+<body>
+<div class="say">
+  <h1>The nameless theory</h1>
+  <p>Wire + and × in a line and you get fractions. Wire them in a loop and you get i.</p>
+</div>
+<div class="loop">
+  <svg viewBox="0 0 520 270">
+    <g fill="none" stroke="#fff" stroke-width="5"><path d="M170 135C170 20 350 20 350 135S170 250 170 135z"/><path d="M52 135h118M350 135h118"/></g>
+    <g fill="#fff"><circle cx="170" cy="135" r="36"/><circle cx="350" cy="135" r="36"/></g>
+    <g font-size="46" font-weight="700"><text x="170" y="134" style="fill:#00f">+</text><text x="350" y="134" style="fill:#00f">×</text></g>
+    <g font-size="28"><text x="260" y="24">x</text><text x="260" y="242">y</text></g>
+    <g font-size="40" font-weight="700"><text x="26" y="135">0</text><text x="494" y="135">1</text></g>
+  </svg>
+</div>
+</body>
+</html>
