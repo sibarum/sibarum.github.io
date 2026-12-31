@@ -32,8 +32,8 @@
 </div>
 <div class="rows">
 <div class="pick" role="group" aria-label="Show results checked by" style="margin-top:40px">
-  <button type="button" data-by="all" aria-pressed="true">All 89</button>
-  <button type="button" data-by="lean" aria-pressed="false">Proved in Lean 58</button>
+  <button type="button" data-by="all" aria-pressed="true">All 91</button>
+  <button type="button" data-by="lean" aria-pressed="false">Proved in Lean 60</button>
   <button type="button" data-by="ledger" aria-pressed="false">Worked out in cott-ledger 10</button>
   <button type="button" data-by="computer" aria-pressed="false">Run as a program 21</button>
 </div>
@@ -199,6 +199,16 @@
   <h3>A loop closes in each of the four ways by its share of the squares, and a turn by θ in it gives cos<sup>2</sup>(θ) for the same way</h3>
   <p><b>Assumes</b>everything the squared rule from one × assumes, and either of the two ports can be asked first, the step of a filter can be asked also when its record is in use, and a closed loop reads 0 when it returns after two rounds but not one, or goes nowhere</p>
   <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/ClosingOdds.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>Two routes add, and with real numbers they can differ only by a sign</h3>
+  <p><b>Assumes</b>ports hold real numbers, the two routes are two meetings with one filter and one record, opposites stay opposites on the routes, and a closed loop reads 0 when it returns after two rounds but not one, or goes nowhere</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/TwoRoutes.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>A -1 between two routes turns an outcome that always occurs into one that never does, unless a record of the route is kept</h3>
+  <p><b>Assumes</b>everything the odds of a closed loop assume. That something puts the -1 there is given</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/TwoRoutes.lean">Lean</a></p>
 </li>
 <li data-by="lean">
   <h3>All probes agree on matches along the same walk, and on odds too when every loop keeps a shared opposite</h3>

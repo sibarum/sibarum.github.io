@@ -633,8 +633,23 @@ P = (1 - a c)(1 - b d)/4</pre>
 <li><strong>Only the whole turn round the loop counts,</strong> and not where in the loop it sits.</li>
 <li><strong>A far end, if there is one, keeps its sum of squares.</strong></li>
 </ul>
-<p>So a loop could respond to a <a href="gravity-scale-and-the-strong-force.html#defects">defect</a> that it goes around, and not to how near the defect is. But a defect that can count as a particle turns the pair by exactly half a turn, and cos<sup>2</sup> of that is 1. One loop closing around it cannot tell that it is there. Whether two routes on either side of it could is open.</p>
+<p>So a loop could respond to a <a href="gravity-scale-and-the-strong-force.html#defects">defect</a> that it goes around, and not to how near the defect is. But a defect that can count as a particle turns the pair by exactly half a turn, and cos<sup>2</sup> of that is 1. One loop closing around it cannot tell that it is there. Two routes on either side of it can, as the next section shows.</p>
 <p>These are the odds that ordinary quantum mechanics gives for the same questions, so they are not a new prediction.</p>
+<h4 id="two-routes"><a href="#two-routes">Two routes, and what lies between them</a></h4>
+<p>Let light meet a filter, and then the same filter again with the same record. In between it is on two routes at once: one with the record at passed, one with it at stopped. The two meetings make a closed loop. <a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/TwoRoutes.lean">cott-lean proves</a>, for ports that hold real numbers:</p>
+<ul>
+<li><strong>The routes add.</strong> This is not put in. It is what the rule of two rounds comes to (<code>routes_add</code>).</li>
+<li><strong>The routes can differ only by a sign,</strong> if opposites are to stay opposites (<code>only_sign</code>). So the turn of a defect that can count as a particle, a factor of -1, is all that can lie between them. Anything else needs i.</li>
+<li><strong>The sign decides what can come out.</strong> See the table. On both routes it changes nothing, so what counts is whether it is between them.</li>
+</ul>
+<div class="sheet"><table>
+<tr><th>Light that starts at 1</th><th>comes out at 1</th></tr>
+<tr><td>nothing between the routes</td><td>always</td></tr>
+<tr><td>-1 on one route</td><td>never</td></tr>
+<tr><td>-1 on both routes</td><td>always</td></tr>
+<tr><td>a record of the route is kept, with the -1 or without</td><td>half the time</td></tr>
+</table></div>
+<p>A kept record hides the sign and does not remove it: asked together with the record, it shows again (<code>asked_together</code>). All of this agrees with ordinary quantum mechanics, where it is known as interference around a defect. If a decay could reach the same end by two routes, a defect between them could allow or forbid that end. There is no model of a decay here yet, and nothing in the graph says where defects sit.</p>
 <h2 id="tests-to-run"><a href="#tests-to-run">Tests to run</a></h2>
 <p>The first test now passes as a derivation, and so does entanglement swapping for ports that hold real numbers. The last passes in cott-ledger. For the second, the rule for switching is worked out, and it passes only for some graphs.</p>
 <div class="sheet"><table>
