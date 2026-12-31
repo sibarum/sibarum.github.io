@@ -650,7 +650,21 @@ P = (1 - a c)(1 - b d)/4</pre>
 <tr><td>-1 on both routes</td><td>always</td></tr>
 <tr><td>a record of the route is kept, with the -1 or without</td><td>half the time</td></tr>
 </table></div>
-<p>A kept record hides the sign and does not remove it: asked together with the record, it shows again (<code>asked_together</code>). All of this agrees with ordinary quantum mechanics, where it is known as interference around a defect. If a decay could reach the same end by two routes, a defect between them could allow or forbid that end. There is no model of a decay here yet, and nothing in the graph says where defects sit.</p>
+<p>A kept record hides the sign and does not remove it: asked together with the record, it shows again (<code>asked_together</code>). All of this agrees with ordinary quantum mechanics, where it is known as interference around a defect. The next section uses it for a decay.</p>
+<h4 id="the-simplest-decay"><a href="#the-simplest-decay">The simplest decay</a></h4>
+<p>Let one port be an atom, with 1/0 for “still there” and 0 for “gone”. In each tick its pair turns a little, and then a filter with an unused record asks whether it is still there. The end can be reached by two routes, and there may be a -1 on one of them. <a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Decay.lean">cott-lean proves</a>:</p>
+<ul>
+<li><strong>The records make it a decay.</strong> If nobody asks, the atom swings back. Asked in each tick, it loses the same share every time and runs down for good. Asking half as often makes it go faster, as long as the turn is small.</li>
+<li><strong>A -1 between the routes can slow it or stop it.</strong> With two equal routes it never decays.</li>
+<li><strong>With several ends it can also change where the atom goes.</strong> Multiply the strengths of the two routes to each end, and add these up over all ends. The -1 changes the total pull by four times that sum. If the sum is 0, the speed stays the same and only the destination can change.</li>
+</ul>
+<div class="sheet"><table>
+<tr><th>One end, two equal routes of 0.1 radians each per tick</th><th>Half gone after</th></tr>
+<tr><td>nothing between the routes</td><td>17 ticks</td></tr>
+<tr><td>-1 between the routes</td><td>never</td></tr>
+<tr><td>the route is recorded, with the -1 or without</td><td>34 ticks</td></tr>
+</table></div>
+<p>Put in by hand are the turn per tick, the strengths of the routes, and that a -1 is there. For several ends the squared rule is assumed for more than two answers. Ordinary quantum mechanics gives the same numbers, so this is not a new prediction. It would become one if the graph said where defects sit, and it does not say that yet.</p>
 <h2 id="tests-to-run"><a href="#tests-to-run">Tests to run</a></h2>
 <p>The first test now passes as a derivation, and so does entanglement swapping for ports that hold real numbers. The last passes in cott-ledger. For the second, the rule for switching is worked out, and it passes only for some graphs.</p>
 <div class="sheet"><table>
