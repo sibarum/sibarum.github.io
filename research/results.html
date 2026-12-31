@@ -37,10 +37,10 @@
 </div>
 <div class="rows">
 <div class="pick" role="group" aria-label="Show results checked by" style="margin-top:40px">
-  <button type="button" data-by="all" aria-pressed="true">All 100</button>
+  <button type="button" data-by="all" aria-pressed="true">All 103</button>
   <button type="button" data-by="lean" aria-pressed="false">Proved in Lean 65</button>
   <button type="button" data-by="ledger" aria-pressed="false">Worked out in cott-ledger 13</button>
-  <button type="button" data-by="computer" aria-pressed="false">Run as a program 22</button>
+  <button type="button" data-by="computer" aria-pressed="false">Run as a program 25</button>
 </div>
 
 <h2 id="quantum">Two constraints and a loop</h2>
@@ -234,6 +234,21 @@
   <h3>In a ring of joins with no turn in it, what is left behind adds up to nothing, so one is never left alone</h3>
   <p><b>Assumes</b>everything the odds of a closed loop assume, and a way of closing acts as its link</p>
   <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/LeftBehind.lean">Lean</a></p>
+</li>
+<li data-by="computer">
+  <h3>On a grid of joins one kind of twist forms lines that close and another is scattered points, whoever joins whom</h3>
+  <p><b>Assumes</b>every node is a ×, ports hold real numbers, and each pattern of ways occurs by its share of the squares. Every pattern was checked on four small graphs, and the rule found there was used on the larger ones</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/join-grid">simulation</a></p>
+</li>
+<li data-by="computer">
+  <h3>With a turn in every link the lines can end, and two routes differ by -1 when an odd number of ends lies between them</h3>
+  <p><b>Assumes</b>the same as the row above, with the same turn in every link, and routes taken by something of the mirror kind</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/join-grid">simulation</a></p>
+</li>
+<li data-by="computer">
+  <h3>Above a turn of about 0.25 radians the ends no longer show how the lines go round the grid</h3>
+  <p><b>Assumes</b>the same as the row above, a hexagon grid of up to 18 by 18, and that the shortest lines are taken for the real ones</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/join-grid">simulation</a></p>
 </li>
 <li data-by="lean">
   <h3>All probes agree on matches along the same walk, and on odds too when every loop keeps a shared opposite</h3>
