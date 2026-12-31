@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where the mass of a proton comes from</title>
+<meta name="description" content="Take away the mass of the parts, and most of the mass of a proton stays. Three ends on a grid of turns, what holds them, what was put in, and whether the result depends on it.">
+<meta property="og:title" content="Where the mass of a proton comes from">
+<meta property="og:description" content="Take away the mass of the parts, and most of the mass of a proton stays. Three ends on a grid of turns, what holds them, what was put in, and whether the result depends on it.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sibarum.github.io/research/where-mass-comes-from.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="research.css">
+<script>document.documentElement.className = "js";</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar">
+  <a class="home" href="./">The nameless theory</a>
+  <a href="two-constraints-and-a-loop.html">Quantum</a>
+  <a href="gravity-scale-and-the-strong-force.html">Gravity and scale</a>
+  <a href="where-mass-comes-from.html" aria-current="page">Mass</a>
+  <a href="results.html">Results</a>
+  <a href="https://github.com/sibarum/cott-lean">Lean source</a>
+</header>
+
+<main id="main">
+<div class="title">
+  <h1>Where the mass of a proton comes from</h1>
+  <p>Take away the mass of the parts, and most of it stays</p>
+  <p class="meta">31 December 2026 · about 9 minutes</p>
+</div>
+<div class="read">
+<nav class="toc" aria-label="Contents">
+<button type="button" aria-expanded="false">Contents</button>
+<ol>
+<li><a href="#what-this-builds-on">What this builds on</a></li>
+<li><a href="#what-can-stand-alone">What can stand alone</a></li>
+<li><a href="#three-ends-held-still">Three ends held still</a></li>
+<li><a href="#ends-that-move">Ends that move</a></li>
+<li><a href="#what-is-left">What is left</a></li>
+<li><a href="#the-same-in-a-few-lines">The same in a few lines</a></li>
+<li><a href="#does-the-hop-make-the-mass">Does the hop make the mass?</a></li>
+<li><a href="#what-was-put-in">What was put in</a></li>
+<li><a href="#what-is-still-missing">What is still missing</a></li>
+<li><a href="#what-each-result-rests-on">What each result rests on</a></li>
+</ol>
+</nav>
+<article class="body">
+<p>A proton weighs about a hundred times more than the quarks inside it. This note builds three ends held together by turns on links, takes away the mass of the ends, and looks at what is left. Most of the mass is still there.</p>
+<p>The physics is known. It is the theory of the strong force, simplified, and the numbers are checked against published ones. What the note adds is a plain account of where the mass comes from, what was put in by hand, and which parts need no numbers at all.</p>
+<h2 id="what-this-builds-on"><a href="#what-this-builds-on">What this builds on</a></h2>
+<p>The setting is that of <a href="gravity-scale-and-the-strong-force.html#the-strong-force-from-turns-on-links">the strong force from turns on links</a>. There is a grid with four directions and a turn on every link, and small turns round a unit square are likelier. One number, b, says how strongly. It sets the size of a step: 0.18 fm at b = 5.7. The square root of the pull, 0.402 per step there, is set to the usual 440 MeV.</p>
+<p>That note ended without quarks. Here they are added, first held still and then free to move.</p>
+<h2 id="what-can-stand-alone"><a href="#what-can-stand-alone">What can stand alone</a></h2>
+<p>An <strong>end</strong> is where a line of turns stops. Some turns change nothing that any loop can see: on pairs, 1 and -1, and on triples, the three cube roots of 1. An end picks up such a turn, so alone it does not come back as it was. A group of ends can stand alone only when those turns cancel:</p>
+<ul>
+<li>on pairs, two ends</li>
+<li>on triples, three ends together, or one end with its opposite</li>
+</ul>
+<p>For triples those are the makeup of a proton and of a pion. This is <a href="https://github.com/sibarum/cott-lean/blob/develop/AlgebraicPhysics/Defects.lean">proved in Lean</a>. That the turns act on triples is assumed, not explained.</p>
+<h2 id="three-ends-held-still"><a href="#three-ends-held-still">Three ends held still</a></h2>
+<p>With three ends fixed in place, does each two of them pull separately, or do three lines meet in the middle? Close together, it looks like separate pulls. From about 0.6 fm on, the energy starts to grow as it would for lines that meet. The share below is 0 for separate pulls and 1 for lines that meet:</p>
+<div class="sheet"><table>
+<tr><th>Side of the triangle</th><th>Share</th></tr>
+<tr><td>0.17 to 0.25 fm</td><td>0.06 to 0.08</td></tr>
+<tr><td>0.35 to 0.51 fm</td><td>0.09 to 0.16</td></tr>
+<tr><td>0.52 to 0.76 fm</td><td>0.14 to 0.27</td></tr>
+<tr><td>0.70 to 1.02 fm</td><td>0.23 to 0.52</td></tr>
+</table></div>
+<p>The energies are within 1.5% of <a href="https://arxiv.org/abs/hep-lat/0204011">Takahashi and others</a>, and the slow change is what <a href="https://arxiv.org/abs/hep-lat/0209062">Alexandrou and others</a> report. The largest sizes are the least certain. A first version of the program joined the ends badly and hid most of the effect. Both versions and their results are <a href="https://github.com/sibarum/cott-lean/tree/develop/tools/pair-force">kept</a>.</p>
+<h2 id="ends-that-move"><a href="#ends-that-move">Ends that move</a></h2>
+<p>Now each end hops from node to node, turned by the links on its way. One more number goes in: h, how readily an end hops. A heavy end hops less. Four objects were measured: an end with its opposite, spins opposed (pion) or along each other (rho), and three ends, one spin opposed (proton) or all along each other (delta).</p>
+<div class="sheet"><table>
+<tr><th>Mass per step</th><th>h = 0.1600</th><th>Published</th><th>h = 0.1650</th><th>Published</th></tr>
+<tr><td>pion</td><td>0.692 ± 0.003</td><td>0.689 ± 0.001</td><td>0.456 ± 0.004</td><td>0.458 ± 0.002</td></tr>
+<tr><td>rho</td><td>0.809 ± 0.004</td><td>0.804 ± 0.003</td><td>0.662 ± 0.007</td><td>0.664 ± 0.005</td></tr>
+<tr><td>proton</td><td>1.315 ± 0.006</td><td>1.304 ± 0.008</td><td>1.048 ± 0.009</td><td>1.031 ± 0.013</td></tr>
+<tr><td>delta</td><td>1.386 ± 0.008</td><td>1.380 ± 0.009</td><td>1.186 ± 0.015</td><td>1.170 ± 0.017</td></tr>
+</table></div>
+<p>The published values are from <a href="https://arxiv.org/abs/hep-lat/9405003">Butler and others</a>, for the same b and a somewhat larger box. The links do not feel the ends, here or there. That leaves out pairs of ends that appear and vanish, as they do in nature.</p>
+<h2 id="what-is-left"><a href="#what-is-left">What is left</a></h2>
+<p>Make the ends lighter, and the proton gets lighter by roughly what is taken off them. A large part stays:</p>
+<div class="sheet"><table>
+<tr><th>Own mass of three ends</th><th>Mass of the proton</th><th>Left over</th></tr>
+<tr><td>0.79</td><td>1.57</td><td>0.77</td></tr>
+<tr><td>0.49</td><td>1.32</td><td>0.82</td></tr>
+<tr><td>0.21</td><td>1.05</td><td>0.84</td></tr>
+<tr><td>0, extended and not run</td><td>about 0.75 to 0.88</td><td>all of it</td></tr>
+</table></div>
+<p>All are per step. The top of the last range is a straight line through our three points, which bend a little below it. The bottom uses the published runs, which have lighter ends.</p>
+<p><strong>Where it comes from.</strong> Two things work against each other. Spreading out costs energy, because the pull does not fade with distance. Squeezing together costs energy too, because an end in a small space has to move faster, even an end with no mass. The object settles where the two balance, and energy is left in the balance. Energy held in one place is mass. The pull sets its size, so the proton comes out near twice the square root of the pull, whatever the ends weigh.</p>
+<p><strong>Why the pion is different.</strong> Its mass does go to zero with that of the ends. Ends without mass have a left-right symmetry that the lowest state breaks, and then one very light object has to appear. That is the pion. The proton and the rho have no such protection.</p>
+<p><strong>What not to read into it.</strong> In real units the straight line gives a proton of 959 ± 12 MeV, and nature has 938. That is luck. The published runs with lighter ends give about 830 MeV on the same scale, and our rho comes out at 611 MeV instead of about 770. What holds is that the masses match at equal h, and that the mass stays.</p>
+<h2 id="the-same-in-a-few-lines"><a href="#the-same-in-a-few-lines">The same in a few lines</a></h2>
+<p>The reasoning can be typed into <a href="https://github.com/sibarum/cott-ledger">cott-ledger</a>, a calculator that works out what follows from the lines it is given. Let r be the size of the object, a/r the energy of motion, and K r that of the pull. To find the balance, nudge the size by a little e and see what changes:</p>
+<pre>&gt; e^2 = 0, e != 0
+&gt; a/(r + e) + K (r + e)
+(K r^3 + a r + K r^2 e - a e)/r^2</pre>
+<p>The part with e goes away when a = K r<sup>2</sup>. So:</p>
+<pre>&gt; M = a/r + K r, a = K r^2
+&gt; M^2
+4 K a, if r is not 0</pre>
+<p>The mass of the ends appears nowhere, and M is not zero. This is a picture with one size, not the real problem of three ends, and both energies were typed in. It shows why some mass must stay, not how much.</p>
+<p>The ledger also shows what the symmetry does. Let g be a direction of hopping, j the left-right flip, p how fast the end moves, m its mass, and w a term discussed in the next section:</p>
+<pre>&gt; j^2 = 1, g^2 = 1, j g = -g j
+&gt; D = p g + m + w
+&gt; j D j
+m + w - p g</pre>
+<p>The flip turns the motion round and leaves both m and w alone. So w acts just like a mass. The symmetry is exact only when both are gone, or when they happen to cancel.</p>
+<h2 id="does-the-hop-make-the-mass"><a href="#does-the-hop-make-the-mass">Does the hop make the mass?</a></h2>
+<p>The simplest hop gives sixteen kinds of particle instead of one. The hop used above has an added term, w, that makes the other fifteen heavy. Its strength is a standard choice and was not fitted. But since w acts like a mass, the links shift the point where an end has none, and h has to be searched for that point. That is tuning, so it deserves a test.</p>
+<p>The test is to leave the term out. The sixteen copies then split into four identical sets, and one set is kept. It has four kinds of particle instead of one, and its left-right symmetry is exact when m = 0, so there is nothing to search for. The pion loses its mass there by itself: its square falls to 0.007 at the finer step, against 0.128 at the lightest ends that were run.</p>
+<p>These are the ratios of proton to rho for both hops, at equal pion/rho, so that the ends are equally light:</p>
+<div class="sheet"><table>
+<tr><th>Step</th><th>Pion/rho</th><th>Without the term</th><th>With it</th></tr>
+<tr><td rowspan="3">0.18 fm</td><td>0.64</td><td>1.568 ± 0.009</td><td>1.54</td></tr>
+<tr><td>0.53</td><td>1.551 ± 0.023</td><td>1.48</td></tr>
+<tr><td>0.42</td><td>1.489 ± 0.051</td><td>1.43</td></tr>
+<tr><td rowspan="3">about 0.12 fm</td><td>0.80</td><td>1.562 ± 0.004</td><td>1.56</td></tr>
+<tr><td>0.71</td><td>1.536 ± 0.009</td><td>1.52</td></tr>
+<tr><td>0.59</td><td>1.490 ± 0.016</td><td>1.45</td></tr>
+</table></div>
+<p>The last column is read between the values of <a href="https://arxiv.org/abs/hep-lat/9405003">Butler and others</a>, each good to about 1 or 2%.</p>
+<ul>
+<li><strong>The mass is not made by the term.</strong> Without it the proton keeps its mass, and the ratios agree to within 5% everywhere.</li>
+<li><strong>The masses per step move together.</strong> At pion/rho 0.59, the rho per step is 1.8 times larger without the term at the coarse step, and 1.4 times at the finer one. That is what a coarse grid does, and it mostly cancels in the ratio.</li>
+<li><strong>Not decided: the last few percent.</strong> The mark set beforehand was that the gap in the ratio shrinks at the finer step. For the lightest ends it is about 4% at the coarse step and 3% at the finer one, and the errors are too large to tell. The proton at the finer step also still falls by 1 to 3% when later times are used, which would close part of the gap.</li>
+</ul>
+<p>Published work that goes on to a zero step and light ends gives 1.25 ± 0.03 <a href="https://arxiv.org/abs/hep-lat/9805004">without the term</a>. With it, one group finds <a href="https://arxiv.org/abs/hep-lat/9405003">1.28 ± 0.07</a>, and a later and larger one has <a href="https://arxiv.org/abs/hep-lat/9904012">a proton of 878 ± 25 MeV</a>, which over the measured rho is 1.14 ± 0.03. Nature has 1.22. So the two hops agree to about 10%, and whether they agree better than that is not clear from these.</p>
+<h2 id="what-was-put-in"><a href="#what-was-put-in">What was put in</a></h2>
+<ul>
+<li><strong>Triples.</strong> Three is nature’s number, and nothing here says why.</li>
+<li><strong>The rule for squares.</strong> Only loops can count, because what a node is called is not a fact. The unit square is the smallest loop. That small turns are likelier is assumed.</li>
+<li><strong>b.</strong> It was chosen before any mass was measured, so that the box is large enough for a proton and published numbers exist. It sets the size of a step, and all masses move with it.</li>
+<li><strong>How an end hops.</strong> Two ways were tried, and they give nearly the same ratio.</li>
+<li><strong>h, or the mass of an end.</strong> Nature has six kinds of quark with six masses, and nobody knows why they have the values they do.</li>
+</ul>
+<h2 id="what-is-still-missing"><a href="#what-is-still-missing">What is still missing</a></h2>
+<ul>
+<li><strong>A step finer than 0.12 fm</strong>, with later times, to settle the last few percent between the two hops.</li>
+<li><strong>Ends without mass</strong> were never run. The last row above extends a trend.</li>
+<li><strong>Links that feel the ends.</strong> Published masses that leave this out are <a href="https://arxiv.org/abs/hep-lat/9904012">within 11%</a> of the measured ones.</li>
+<li><strong>What an end is.</strong> Its mass, its spin and its kind are put in.</li>
+<li><strong>The cost of a defect.</strong> The <a href="gravity-scale-and-the-strong-force.html#defects">second note</a> asks for one. A turn that can be spread smoothly over many squares has no least cost, and with only finitely many turns there is one. Both are <a href="https://github.com/sibarum/cott-lean/blob/develop/AlgebraicPhysics/Defects.lean">proved</a>. Here a least cost comes from elsewhere: from ends that cannot get away from each other.</li>
+</ul>
+<h2 id="what-each-result-rests-on"><a href="#what-each-result-rests-on">What each result rests on</a></h2>
+<p>Every result in this note, with what it takes for granted, is on the <a href="results.html#mass">results page</a>. The programs, their expected values written before each run, and all numbers are in <a href="https://github.com/sibarum/cott-lean/tree/develop/tools/pair-force">tools/pair-force</a> in cott-lean.</p>
+<p class="next">Next<br><a href="results.html">Every result, and what it assumes</a></p>
+</article>
+</div>
+</main>
+
+<footer>
+  <p>Independent work. It has not been peer reviewed. What is proved is proved from stated assumptions, and each page says which. Text under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+  <nav aria-label="Elsewhere"><a href="https://github.com/sibarum/cott-lean">cott-lean</a><a href="https://github.com/sibarum/cott-ledger">cott-ledger</a><a href="../">sibarum</a></nav>
+</footer>
+<script src="research.js"></script>
+<script src="../analytics.js" defer></script>
+</body>
+</html>

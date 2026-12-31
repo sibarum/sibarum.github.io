@@ -20,6 +20,7 @@
   <a class="home" href="./">The nameless theory</a>
   <a href="two-constraints-and-a-loop.html">Quantum</a>
   <a href="gravity-scale-and-the-strong-force.html">Gravity and scale</a>
+  <a href="where-mass-comes-from.html">Mass</a>
   <a href="results.html" aria-current="page">Results</a>
   <a href="https://github.com/sibarum/cott-lean">Lean source</a>
 </header>
@@ -31,10 +32,10 @@
 </div>
 <div class="rows">
 <div class="pick" role="group" aria-label="Show results checked by" style="margin-top:40px">
-  <button type="button" data-by="all" aria-pressed="true">All 78</button>
-  <button type="button" data-by="lean" aria-pressed="false">Proved in Lean 53</button>
-  <button type="button" data-by="ledger" aria-pressed="false">Worked out in cott-ledger 8</button>
-  <button type="button" data-by="computer" aria-pressed="false">Run as a program 17</button>
+  <button type="button" data-by="all" aria-pressed="true">All 87</button>
+  <button type="button" data-by="lean" aria-pressed="false">Proved in Lean 56</button>
+  <button type="button" data-by="ledger" aria-pressed="false">Worked out in cott-ledger 10</button>
+  <button type="button" data-by="computer" aria-pressed="false">Run as a program 21</button>
 </div>
 
 <h2 id="quantum">Two constraints and a loop</h2>
@@ -432,6 +433,55 @@
   <h3>The minus sign of a loop is exact at any size only if nothing else bends</h3>
   <p><b>Assumes</b>coarse links carry their turns as pairs</p>
   <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/grouping">computer check</a></p>
+</li>
+</ul>
+
+<h2 id="mass">Where the mass of a proton comes from</h2>
+<ul>
+<li data-by="lean">
+  <h3>On triples, three ends or an end with its opposite can stand alone, and one or two alike cannot</h3>
+  <p><b>Assumes</b>turns act on triples, and an end picks up a turn that no loop can see</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/AlgebraicPhysics/Defects.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>Moving a defect leaves no trace, and on pairs carrying it round gives -1</h3>
+  <p><b>Assumes</b>the defect’s turn moves no place, and turns keep areas</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/AlgebraicPhysics/Defects.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>Failed: smooth turns do not give a defect a least cost</h3>
+  <p><b>Assumes</b>the cost of a square grows as the square of a small turn, and the turn can be spread over many squares. With finitely many turns there is a least cost</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/AlgebraicPhysics/Defects.lean">Lean</a></p>
+</li>
+<li data-by="computer">
+  <h3>Three ends held still pull separately when close, and more like lines that meet from about 0.6 fm</h3>
+  <p><b>Assumes</b>what the pull above assumes, for triples, and ends that are fixed in place</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/pair-force">simulation</a></p>
+</li>
+<li data-by="computer">
+  <h3>Pion, rho, proton and delta come out within 2% of published masses at the same b and h</h3>
+  <p><b>Assumes</b>what the pull above assumes, for triples, four spin parts to an end, the standard hop with its added term, one number h, and links that do not feel the ends</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/pair-force">simulation</a></p>
+</li>
+<li data-by="computer">
+  <h3>The proton keeps most of its mass as the mass of its ends goes to zero</h3>
+  <p><b>Assumes</b>the same as the row above, and a trend extended to ends without mass, which were not run</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/pair-force">simulation</a></p>
+</li>
+<li data-by="computer">
+  <h3>Proton/rho is the same within 5% without the added term, at two sizes of step</h3>
+  <p><b>Assumes</b>the same, with four kinds of end instead of one. Values with the term are partly published ones. Whether the gap closes at finer steps is not decided</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/pair-force">simulation</a></p>
+</li>
+<li data-by="ledger">
+  <h3>Motion against a steady pull leaves a mass, M<sup>2</sup> = 4 K a, with no mass put in</h3>
+  <p><b>Assumes</b>one size r stands for the object, its motion costs a/r, and its pull K r</p>
+  <p><b>Checked by</b>cott-ledger</p>
+</li>
+<li data-by="ledger">
+  <h3>The added term in the hop acts just like a mass under the left-right flip</h3>
+  <p><b>Assumes</b>the flip j and a direction g satisfy j<sup>2</sup> = g<sup>2</sup> = 1 and j g = -g j</p>
+  <p><b>Checked by</b>cott-ledger</p>
 </li>
 </ul>
 </div>

@@ -20,6 +20,7 @@
   <a class="home" href="./">The nameless theory</a>
   <a href="two-constraints-and-a-loop.html">Quantum</a>
   <a href="gravity-scale-and-the-strong-force.html" aria-current="page">Gravity and scale</a>
+  <a href="where-mass-comes-from.html">Mass</a>
   <a href="results.html">Results</a>
   <a href="https://github.com/sibarum/cott-lean">Lean source</a>
 </header>
@@ -179,12 +180,12 @@
 <p><strong>The check.</strong> When the grid is warm enough, the pull lets go. That temperature, as a share of the square root of the pull, is 0.61 to 0.62 on a grid with 4 steps of time and 0.60 on one with 5. Published values for the same grids are <a href="https://arxiv.org/abs/hep-lat/9602007">0.598</a> and <a href="https://arxiv.org/abs/hep-lat/0307017">0.630</a> with 4, and <a href="https://arxiv.org/abs/hep-lat/0307017">0.637</a> with 5, so the second is about 6% low. For ever finer grids they are <a href="https://arxiv.org/abs/hep-lat/9602007">0.63</a> to <a href="https://arxiv.org/abs/hep-lat/0307017">0.65</a>. With turns that act on pairs it is 0.67 to 0.69 and 0.68 to 0.70, against <a href="https://arxiv.org/abs/hep-lat/0307017">0.682 and 0.692</a> for the same grids and 0.71 for ever finer ones.</p>
 <p><strong>What was put in.</strong> No measured number went into the runs, but the rules did: four directions, turns that act on triples, the rule for squares, links that are random with those odds, and b. All are standard in physics, where this is lattice gauge theory. So this checks that the setting works, and is not a discovery.</p>
 <p>One part of the rules is already argued for in the primer. Only loops count, because what a node is called is not a fact. Still without a reason are why small turns are likelier, and why triples.</p>
-<p>There are no quarks here, so there is no proton or neutron. The next test is whether the rule itself survives grouping. Group the links by twos, and ask whether a coarse grid run on its own, by the same rule with some other b, gives the same pull and the same temperature in real units. Measuring the pull on the grouped links alone would show nothing, because their loops are loops of the fine grid.</p>
+<p>There are no quarks here, so there is no proton or neutron. They are added in <a href="where-mass-comes-from.html">Where the mass of a proton comes from</a>. The next test is whether the rule itself survives grouping. Group the links by twos, and ask whether a coarse grid run on its own, by the same rule with some other b, gives the same pull and the same temperature in real units. Measuring the pull on the grouped links alone would show nothing, because their loops are loops of the fine grid.</p>
 <h2 id="open-ideas"><a href="#open-ideas">Open ideas</a></h2>
 <h3 id="expansion"><a href="#expansion">Expansion</a></h3>
 <p>The expansion half is less developed, because expansion happens in time and the grid has none. One candidate is that matter grows heavier as its count grows. Atoms would shrink and clocks would speed up, which would look like expansion from inside. This fails if gravity grows stronger as a result, because tracking of the Moon rules that out at anything near the expansion rate. So the effect of each arrival would have to weaken at the matching rate, and the count would have to force it.</p>
 <h3 id="defects"><a href="#defects">Defects</a></h3>
-<p>A defect is a loop that does not close, and its charge is how much it fails by. Nothing in this section has been tested yet.</p>
+<p>A defect is a loop that does not close, and its charge is how much it fails by. The three conditions at the end have since been <a href="https://github.com/sibarum/cott-lean/blob/develop/AlgebraicPhysics/Defects.lean">worked out in Lean</a>. The rest of this section has not been tested yet.</p>
 <p>In 2 + 2 = 5 = 3 + 3, one side is owed 1 and the other has 1 to spare. The <code>Debts</code> model in cott-ledger already settles this pair along a link, much as an electric field runs between opposite charges. The main ledger instead rejects contradictions. The proposal is to record a defect there and carry on, so that the damage stays local.</p>
 <p>There is a precedent. In Kitaev’s <a href="https://everettyou.github.io/teaching/PHYS130B/notes/ch2_identical-particles/2-3-3-toric-code.html">toric code</a>, violated constraints act as particles, created in pairs, of an electric and a magnetic kind.</p>
 <p>For defects to count as particles, three things must hold:</p>
@@ -193,9 +194,10 @@
 <li>Taking one kind of defect around the other gives -1, without that being put in.</li>
 <li>Defects have a cost. Without one, nothing makes them attract, repel or have mass.</li>
 </ol>
+<p>The first holds for defects whose turn moves no place, and for turns on pairs the second then follows. The third does not follow from smooth turns alone: spread over enough squares, a defect costs as little as you like.</p>
 <h2 id="what-each-result-rests-on"><a href="#what-each-result-rests-on">What each result rests on</a></h2>
 <p>Every result in this note, with what it takes for granted, is on the <a href="results.html#gravity">results page</a>. Anything that sneaks in has to show up there.</p>
-<p class="next">Next<br><a href="results.html">Every result, and what it assumes</a></p>
+<p class="next">Next<br><a href="where-mass-comes-from.html">Where the mass of a proton comes from</a></p>
 </article>
 </div>
 </main>
