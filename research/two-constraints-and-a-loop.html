@@ -663,7 +663,17 @@ P = (1 - a c)(1 - b d)/4</pre>
 <tr><td>-1 between the routes</td><td>never</td></tr>
 <tr><td>the route is recorded, with the -1 or without</td><td>34 ticks</td></tr>
 </table></div>
-<p>Put in by hand are the turn per tick, the strengths of the routes, and that a -1 is there. For several ends the squared rule is assumed for more than two answers. Ordinary quantum mechanics gives the same numbers, so this is not a new prediction. It would become one if the graph said where defects sit, and it does not say that yet.</p>
+<p>Put in by hand are the turn per tick, the strengths of the routes, and that a -1 is there. For several ends the squared rule is assumed for more than two answers. Ordinary quantum mechanics gives the same numbers, so this is not a new prediction. It would become one if the graph said where defects sit. The next section has how often they form, and not where.</p>
+<h4 id="what-a-loop-leaves-behind"><a href="#what-a-loop-leaves-behind">What a loop leaves behind when it closes</a></h4>
+<p>A loop closes in one of four ways, and each acts as a link. Closing the same way leaves nothing. The other three are three kinds of twist: the mirror, the crossed mirror and the opposite. <a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/LeftBehind.lean">cott-lean proves</a>, for ports that hold real numbers:</p>
+<ul>
+<li><strong>One closing does not leave a -1.</strong> A link and minus that link say the same, so the sign of one link is not a fact.</li>
+<li><strong>Taking one kind round a different kind gives -1.</strong> This was not put in, and no choice of signs or sizes changes it. So something of one kind has two routes that cancel past something of another kind.</li>
+<li><strong>Two alike cancel, and two that differ make the third.</strong></li>
+<li><strong>They do not come alone.</strong> In a ring of joins with no turn in it, the last join has no choice, and all that is left behind adds up to nothing. With a turn by θ in the ring an opposite can be left over, with odds sin<sup>2</sup>(θ).</li>
+<li><strong>Each forms a quarter of the time</strong> when two ports join that were not connected before.</li>
+</ul>
+<p>This is known: the three kinds combine like the particles of the toric code. They are not the <a href="gravity-scale-and-the-strong-force.html#defects">defects that can count as particles</a>, because a pair carried round one kind alone comes back with another value. Where they are, what they cost and whether they move is open.</p>
 <h2 id="tests-to-run"><a href="#tests-to-run">Tests to run</a></h2>
 <p>The first test now passes as a derivation, and so does entanglement swapping for ports that hold real numbers. The last passes in cott-ledger. For the second, the rule for switching is worked out, and it passes only for some graphs.</p>
 <div class="sheet"><table>

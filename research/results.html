@@ -32,8 +32,8 @@
 </div>
 <div class="rows">
 <div class="pick" role="group" aria-label="Show results checked by" style="margin-top:40px">
-  <button type="button" data-by="all" aria-pressed="true">All 98</button>
-  <button type="button" data-by="lean" aria-pressed="false">Proved in Lean 63</button>
+  <button type="button" data-by="all" aria-pressed="true">All 100</button>
+  <button type="button" data-by="lean" aria-pressed="false">Proved in Lean 65</button>
   <button type="button" data-by="ledger" aria-pressed="false">Worked out in cott-ledger 13</button>
   <button type="button" data-by="computer" aria-pressed="false">Run as a program 22</button>
 </div>
@@ -219,6 +219,16 @@
   <h3>With several ends a -1 between the routes can change where an atom goes and not how fast, or both</h3>
   <p><b>Assumes</b>the two routes to an end add, the squared rule holds for more than two answers, and the strengths of the routes and the -1 are given</p>
   <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Decay.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>A closed loop leaves nothing or one of three kinds of twist, and taking one kind round another gives -1</h3>
+  <p><b>Assumes</b>ports hold real numbers, and a way of closing acts as its link</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/LeftBehind.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>In a ring of joins with no turn in it, what is left behind adds up to nothing, so one is never left alone</h3>
+  <p><b>Assumes</b>everything the odds of a closed loop assume, and a way of closing acts as its link</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/LeftBehind.lean">Lean</a></p>
 </li>
 <li data-by="lean">
   <h3>All probes agree on matches along the same walk, and on odds too when every loop keeps a shared opposite</h3>
