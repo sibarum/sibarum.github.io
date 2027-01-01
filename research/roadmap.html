@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap</title>
+<meta name="description" content="Which parts of physics these notes have modeled or proved, what is missing, and what comes next.">
+<meta property="og:site_name" content="The nameless theory">
+<meta property="og:title" content="Roadmap">
+<meta property="og:description" content="Which parts of physics these notes have modeled or proved, what is missing, and what comes next.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sibarum.github.io/research/roadmap.html">
+<meta property="og:image" content="https://sibarum.github.io/img/og-research.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The nameless theory. A plus node and a times node joined twice, in a loop.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="research.css">
+<script>document.documentElement.className = "js";</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar">
+  <a class="home" href="./">The nameless theory</a>
+  <a href="two-constraints-and-a-loop.html">Quantum</a>
+  <a href="gravity-scale-and-the-strong-force.html">Gravity and scale</a>
+  <a href="where-mass-comes-from.html">Mass</a>
+  <a href="results.html">Results</a>
+  <a href="roadmap.html" aria-current="page">Roadmap</a>
+  <a href="https://github.com/sibarum/cott-lean">Lean source</a>
+</header>
+
+<main id="main">
+<div class="title">
+  <h1>Roadmap</h1>
+  <p>Which parts of physics these notes have modeled or proved, and what is missing.</p>
+  <p class="meta">Last change 1 January 2027</p>
+</div>
+<div class="read wide">
+<article class="body">
+<p><strong>Most of this is known physics rebuilt in this setting, with key rules put in by hand.</strong> That shows the setting can carry it, not that the constraints force it. The weak force is the gap. “Proved” means a Lean proof from stated assumptions, and “run” means a program or a worked calculation.</p>
+<h2 id="forces"><a href="#forces">Forces</a></h2>
+<div class="sheet"><table>
+<tr><th></th><th>Proved</th><th>Run</th><th>Missing</th></tr>
+<tr><th scope="row">Strong</th><td>What can stand alone: <a href="https://github.com/sibarum/cott-lean/blob/develop/AlgebraicPhysics/Defects.lean">three ends, or an end with its opposite</a></td><td>A pull that <a href="gravity-scale-and-the-strong-force.html#the-strong-force-from-turns-on-links">doesn’t fade</a>; four masses <a href="where-mass-comes-from.html#ends-that-move">within 2% of published ones</a></td><td>Why turns act on triples; links that feel the quarks</td></tr>
+<tr><th scope="row">Electro&shy;magnetism</th><td><a href="https://github.com/sibarum/cott-lean/blob/develop/AlgebraicPhysics/Gauge.lean">Turns on links</a> with exact gauge symmetry; the <a href="https://github.com/sibarum/cott-lean/blob/develop/CliffordMachine/AharonovBohm.lean">Aharonov–Bohm effect</a>; lepton label <a href="https://github.com/sibarum/cott-lean/blob/develop/AlgebraicPhysics/docs/charges.md">-3 times the quark’s</a></td><td>A pull that <a href="https://github.com/sibarum/cott-lean/tree/develop/tools/pair-force">fades as it should</a></td><td>Electrons the links feel; why the force is so weak</td></tr>
+<tr><th scope="row">Gravity</th><td>Light bending of <a href="https://github.com/sibarum/cott-lean/tree/develop/FlatGravity">4M/b in flat space</a>, with the infall speed put in</td><td><a href="gravity-scale-and-the-strong-force.html#two-atoms-on-one-link">1/distance<sup>2</sup></a> and <a href="gravity-scale-and-the-strong-force.html#a-comet-from-repeated-steps">a comet’s path</a> from repeated steps</td><td>Why steps take their distance in ticks; a link between the two approaches; a new testable number</td></tr>
+<tr><th scope="row">Weak</th><td>Only supporting pieces: <a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Decay.lean">a generic two-route decay</a>, the left/right split and particle labels</td><td>The counts of <a href="https://github.com/sibarum/cott-lean/tree/develop/tools/neutron">a neutron’s decay</a> fit, and ask for an antineutrino. Nothing of the force itself</td><td>What turns a down into an up; why only left halves take part</td></tr>
+</table></div>
+<h2 id="space-time-light"><a href="#space-time-light">Space, time and light</a></h2>
+<div class="sheet"><table>
+<tr><th></th><th>Proved</th><th>Run</th><th>Missing</th></tr>
+<tr><th scope="row">Space</th><td>At most <a href="two-constraints-and-a-loop.html#why-three-directions">three perpendicular directions</a> on a port, if the order of × does not matter; <a href="https://github.com/sibarum/cott-lean/tree/develop/Ticks">true distance</a> on the face-centred cubic lattice; <a href="https://github.com/sibarum/cott-lean/blob/develop/AlgebraicPhysics/docs/tessarines.md">spacetime from tessarines</a></td><td>Lattices that fill from one coordinate; <a href="gravity-scale-and-the-strong-force.html#the-count">a 4D count</a> with three directions showing</td><td>One account: these are separate constructions</td></tr>
+<tr><th scope="row">Time</th><td><a href="https://github.com/sibarum/cott-lean/tree/develop/Ticks">Ticks</a> belong to a character and can be undone; <a href="https://github.com/sibarum/cott-lean/tree/develop/FlatGravity">slow clocks</a> in flat space</td><td><a href="gravity-scale-and-the-strong-force.html#a-comet-from-repeated-steps">Kepler’s equal areas</a>, nearly, if a step takes its distance in ticks</td><td>The least settled: ticks, free actions and grid time are not connected</td></tr>
+<tr><th scope="row">Light</th><td><a href="two-constraints-and-a-loop.html#the-simplest-case-three-polarizers">Three polarizers</a> in whole numbers; the <a href="two-constraints-and-a-loop.html#the-whole-argument-in-one-theorem">squared rule</a> from eight assumptions; light as a null spinor</td><td><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/pair-force">One ripple</a> without mass, with two polarizations, that matches filters on average and comes in whole pieces. One piece does not set off two detectors</td><td>Whether the ripple leaves the mark the first note needs; why one detector goes off and not the other</td></tr>
+</table></div>
+<h2 id="particles"><a href="#particles">Particles</a></h2>
+<div class="sheet"><table>
+<tr><th></th><th>What exists</th><th>Missing</th></tr>
+<tr><th scope="row">Quarks</th><td><a href="what-matter-might-look-like.html#a-quark">Two halves coupled by mass</a>, a third of a turn, three ports; moving quarks in <a href="where-mass-comes-from.html#ends-that-move">the mass runs</a></td><td>Nothing joins those three features; masses and charges are put in</td></tr>
+<tr><th scope="row">Proton</th><td><strong>The strongest particle result:</strong> it <a href="where-mass-comes-from.html#what-is-left">keeps most of its mass</a> as the quarks’ own mass goes to zero (extrapolated)</td><td>The quark count is assumed; a proton made of <a href="https://github.com/sibarum/cott-lean/tree/develop/tools/crystal">walls on a ring</a> fell apart</td></tr>
+<tr><th scope="row">Neutron</th><td>Up, down, down closes at the joint, as up, up, down does</td><td>Nothing sets it apart: the “proton” run is equally a neutron. If the two quarks weigh the same, <a href="https://github.com/sibarum/cott-lean/tree/develop/tools/neutron">it cannot decay</a></td></tr>
+<tr><th scope="row">Electron</th><td><a href="https://github.com/sibarum/cott-lean/blob/develop/AlgebraicPhysics/docs/tessarines.md">The Dirac equation</a> and <a href="https://github.com/sibarum/cott-lean/blob/develop/AlgebraicPhysics/docs/baseline.md">walks</a> (proved); <a href="https://github.com/sibarum/cott-lean/tree/develop/tools/crystal">graphene</a> and <a href="https://github.com/sibarum/cott-lean/tree/develop/CliffordMachine">H<sub>2</sub></a> with known inputs</td><td>What it is made of, if anything; why no two share a state</td></tr>
+</table></div>
+<h2 id="our-own"><a href="#our-own">What comes closest to being new</a></h2>
+<ul>
+<li><strong>The <a href="two-constraints-and-a-loop.html#the-whole-argument-in-one-theorem">squared rule</a></strong> from assumptions about + and ×. This is the most developed part.</li>
+<li><strong><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/OneGraph.lean">i being forced</a></strong> once there is an open loop that isn’t a mirror.</li>
+<li><strong><a href="gravity-scale-and-the-strong-force.html#gravity-from-one-count">Gravity from counting</a></strong>, though its central map is known mathematics.</li>
+</ul>
+<h2 id="next"><a href="#next">What comes next</a></h2>
+<ol>
+<li><strong>The shape of a line:</strong> where the energy between two held ends sits.</li>
+<li><strong>How far light bends</strong> when gravity comes from adding pairs. It has a measured number to meet, so it can fail.</li>
+<li><strong>The mark of the ripple:</strong> whether it does at a join what light does in the first note.</li>
+<li><strong>The weak force:</strong> a link that turns a down into an up. This one needs an idea first.</li>
+</ol>
+<p>Every single result is on the <a href="results.html">results page</a>, and what is only hoped for is in the <a href="https://github.com/sibarum/cott-lean/blob/develop/docs/guesses.md">list of guesses</a>.</p>
+</article>
+</div>
+</main>
+
+<footer>
+  <p>Independent work. It has not been peer reviewed. What is proved is proved from stated assumptions, and each page says which. Text under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+  <nav aria-label="Elsewhere"><a href="https://github.com/sibarum/cott-lean">cott-lean</a><a href="https://github.com/sibarum/cott-ledger">cott-ledger</a><a href="../">sibarum</a></nav>
+</footer>
+<script src="research.js"></script>
+<script src="../analytics.js" defer></script>
+</body>
+</html>
