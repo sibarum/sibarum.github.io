@@ -737,10 +737,10 @@ P = (1 - a c)(1 - b d)/4</pre>
 </ul>
 <p>The count leaves out the 60% of links that do not keep opposites, without a reason from the theory why they would not occur, and links with loops in them. It also assumes that every graph is equally likely.</p>
 <h4 id="counting-whole-grids"><a href="#counting-whole-grids">Counting whole grids</a></h4>
-<p>Links in a grid form loops, so they should not be counted one at a time. <a href="https://github.com/sibarum/cott-lean/tree/develop/tools/join-grid">Counting whole grids</a> was run as a program, and is not proved for every graph. First give every link one of the four ways: nothing, a mirror, a crossed mirror or an opposite. Call a loop open when it has an odd number of crossed mirrors and opposites. Then a hexagon that is open is an end.</p>
+<p>Links in a grid form loops, so they should not be counted one at a time. <a href="https://github.com/sibarum/cott-lean/tree/develop/tools/join-grid">Counting whole grids</a> was run as a program, and <a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/HiddenTurns.lean">cott-lean proves</a> the second point below for every graph. First give every link one of the four ways: nothing, a mirror, a crossed mirror or an opposite. Call a loop open when it has an odd number of crossed mirrors and opposites. Then a hexagon that is open is an end.</p>
 <ul>
 <li><strong>Counting the values that fit changes little.</strong> Values fit in every grid whose mirrors and opposites are even in number, open loops or not. Open loops cost one free number in all, however many there are. Counted this way, about 46% of the hexagons get an end, for four ways of weighing the values.</li>
-<li><strong>Counting by the squared rule leaves no ends at all.</strong> Each node takes one of two sides. Across a crossed mirror or an opposite the sides differ, and across the other two they agree. Round an open loop that is impossible, so the number for the whole grid is exactly 0. This matches every pattern on three small graphs, up to 262,144 each.</li>
+<li><strong>Counting by the squared rule leaves no ends at all.</strong> Each node takes one of two sides. Across a crossed mirror or an opposite the sides differ, and across the other two they agree. Round an open loop that is impossible, so the number for the whole grid is exactly 0 (<code>open_loop</code>).</li>
 <li><strong>The ends above cancel too.</strong> If joins may close in any of the four ways, each end in the ways sits where the links themselves are open. Link and way together close every loop.</li>
 </ul>
 <p>An eighth of a turn is different. It is half “nothing” and half “opposite”, so the sides may agree or differ, and no loop makes it cancel. What it costs is a factor of about a half. With the shares in the table above, on 1,024 hexagons:</p>
@@ -751,6 +751,18 @@ P = (1 - a c)(1 - b d)/4</pre>
 <tr><td>hexagons with such a link in them</td><td>0.37%</td></tr>
 </table></div>
 <p>So the typical grid is nearly empty, with a few rare defects, and the defects are the eighths. No cost was added to get this, but one thing is assumed: a finished grid is weighted by the square of its number, as if every join had been asked and had closed as “same”. The 0.37% is not a prediction. It follows from the shares of the links, and with whole numbers only it is about 12% at 15 units and has not settled.</p>
+<h4 id="where-an-eighth-sits"><a href="#where-an-eighth-sits">Where an eighth sits</a></h4>
+<p>If such a defect is to steer anything, it should matter where it is. In a grid whose joins have all closed as “same”, it does not. <a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/HiddenTurns.lean">cott-lean proves</a>, for any graph whose nodes are all joined by links of the four ways, with turns of any size in the other links:</p>
+<ul>
+<li><strong>Nothing outside can find a turn</strong> (<code>hidden</code>). Ports left open see one pattern of sides and its flip, both equally strong. That is one number and one sign, the same as from a single node.</li>
+<li><strong>For eighths, even the number does not tell where they are</strong> (<code>hidden_eighths</code>). With n of them its square is 1/2<sup>n</sup>, or 0. So two eighths do not affect each other, at any distance.</li>
+</ul>
+<p>Two more things come from <a href="https://github.com/sibarum/cott-lean/tree/develop/tools/join-grid">a program</a>, and are not proved:</p>
+<ul>
+<li><strong>A whole line of eighths does show.</strong> If every link between two halves of a grid is an eighth, only odd or even matters. An odd number acts as one eighth, and with an even number nothing gets across.</li>
+<li><strong>Over many grids, eighths are slightly more often close together.</strong> Two on neighboring links are about 12% more common than chance, and the excess is under 1% four links apart. This comes from the shares of the links around them. It is not a force inside a grid.</li>
+</ul>
+<p>So a hidden eighth cannot steer a decay from where it sits, as long as all joins closed as “same” and nothing else is known. Its place may still show in the ways the joins close, if those are free and someone reads them. That has not been tested for a single eighth.</p>
 <h2 id="tests-to-run"><a href="#tests-to-run">Tests to run</a></h2>
 <p>The first test now passes as a derivation, and so does entanglement swapping for ports that hold real numbers. The last passes in cott-ledger. For the second, the rule for switching is worked out, and it passes only for some graphs.</p>
 <div class="sheet"><table>

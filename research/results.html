@@ -37,10 +37,10 @@
 </div>
 <div class="rows">
 <div class="pick" role="group" aria-label="Show results checked by" style="margin-top:40px">
-  <button type="button" data-by="all" aria-pressed="true">All 109</button>
-  <button type="button" data-by="lean" aria-pressed="false">Proved in Lean 67</button>
+  <button type="button" data-by="all" aria-pressed="true">All 113</button>
+  <button type="button" data-by="lean" aria-pressed="false">Proved in Lean 69</button>
   <button type="button" data-by="ledger" aria-pressed="false">Worked out in cott-ledger 13</button>
-  <button type="button" data-by="computer" aria-pressed="false">Run as a program 29</button>
+  <button type="button" data-by="computer" aria-pressed="false">Run as a program 31</button>
 </div>
 
 <h2 id="quantum">Two constraints and a loop</h2>
@@ -272,12 +272,32 @@
 </li>
 <li data-by="computer">
   <h3>On a hexagon grid whose links are each nothing, a mirror, a crossed mirror or an opposite, the squared rule leaves no ends at all. Counting only the values that fit leaves an end in about 46% of the hexagons</h3>
-  <p><b>Assumes</b>a finished grid is weighted by the square of its number, as if every join had closed as “same”. The rule matches every pattern on three small graphs and is used on the grid. For the 46%, the shares of the links are those of the row above</p>
+  <p><b>Assumes</b>a finished grid is weighted by the square of its number, as if every join had closed as “same”. That no ends are left is proved for every graph in a row below. For the 46%, the shares of the links are those of the row above</p>
   <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/join-grid">computer check</a></p>
 </li>
 <li data-by="computer">
   <h3>By the same rule, eighths of a turn survive as rare defects: about 0.06% of the links, beside about 0.37% of the hexagons</h3>
   <p><b>Assumes</b>the same as the two rows above, and that an eighth either way, with or without a mirror, is equally likely. With whole numbers only it is about 12% of the hexagons, and that has not settled</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/join-grid">computer check</a></p>
+</li>
+<li data-by="lean">
+  <h3>If a loop has an odd number of links that are a crossed mirror or an opposite, and its other links are nothing or a mirror, the number for the whole graph is 0. This holds for any graph</h3>
+  <p><b>Assumes</b>the number for a graph is the sum over one side per node of the product of its links, and ports hold real numbers</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/HiddenTurns.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>In a graph joined by links of the four ways, open ports cannot tell where any other turn sits. For eighths of a turn not even the number for the graph depends on it, so two of them do not affect each other</h3>
+  <p><b>Assumes</b>the same as the row above, every join closed as “same”, and the links of the four ways reach every node without the turns</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/HiddenTurns.lean">Lean</a></p>
+</li>
+<li data-by="computer">
+  <h3>If every link between two halves of a grid turns by an eighth, an odd number of them acts as one eighth, and an even number lets nothing across</h3>
+  <p><b>Assumes</b>the same as the row above, but for the turns cutting the grid in two. Run for one to six links</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/join-grid">computer check</a></p>
+</li>
+<li data-by="computer">
+  <h3>Over many grids, eighths of a turn on neighboring links are about 12% more common than chance, and under 1% more at four links apart</h3>
+  <p><b>Assumes</b>the shares of the links counted above, in every direction and with 16 units, and a grid weighted by the square of its number</p>
   <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/join-grid">computer check</a></p>
 </li>
 <li data-by="lean">
