@@ -38,10 +38,10 @@
 </div>
 <div class="rows">
 <div class="pick" role="group" aria-label="Show results checked by" style="margin-top:40px">
-  <button type="button" data-by="all" aria-pressed="true">All 129</button>
-  <button type="button" data-by="lean" aria-pressed="false">Proved in Lean 75</button>
-  <button type="button" data-by="ledger" aria-pressed="false">Worked out in cott-ledger 13</button>
-  <button type="button" data-by="computer" aria-pressed="false">Run as a program 41</button>
+  <button type="button" data-by="all" aria-pressed="true">All 152</button>
+  <button type="button" data-by="lean" aria-pressed="false">Proved in Lean 81</button>
+  <button type="button" data-by="ledger" aria-pressed="false">Worked out in cott-ledger 15</button>
+  <button type="button" data-by="computer" aria-pressed="false">Run as a program 56</button>
 </div>
 
 <h2 id="quantum">Two constraints and a loop</h2>
@@ -679,6 +679,11 @@
 <h2 id="matter">What matter might look like</h2>
 <ul>
 <li data-by="lean">
+  <h3>If turning every quark at once by any amount is only a new name, quarks less antiquarks never changes. If only thirds of a turn are names, every third quark is forgotten</h3>
+  <p><b>Assumes</b>renaming does not change the number for a graph, that number is not 0, the turn is the same for all quarks of the graph, and an antiquark turns the other way. That any turn is a name says the same as the count, so it does not explain it</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/AlgebraicPhysics/Counting.lean">Lean</a></p>
+</li>
+<li data-by="lean">
   <h3>Three links that pull equally hard and balance give -1 round all three, whatever their lengths, directions and hidden turns</h3>
   <p><b>Assumes</b>links are held as pairs, their joint multiplies them, and none has length 0. The mathematics is known</p>
   <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/AlgebraicPhysics/Star.lean">Lean</a></p>
@@ -702,6 +707,120 @@
   <h3>Failed: a point for a joint and strings for lines give a proton 2.4 times too heavy and half as wide</h3>
   <p><b>Assumes</b>the pull from the runs above, ends without mass, and a round trial cloud, so the mass is an upper bound</p>
   <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/tools/pair-force/ProtonSize.py">computer check</a></p>
+</li>
+</ul>
+
+<h2 id="runs">Newer runs, not yet in a note</h2>
+<ul>
+<li data-by="computer">
+  <h3>Turns on single numbers give a pull that fades with distance, if b is above about 1.01. Below that the pull lasts</h3>
+  <p><b>Assumes</b>four directions, the standard rule for unit squares, random links with those odds, one number b, and charges held still. This is known physics</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/pair-force">simulation</a></p>
+</li>
+<li data-by="computer">
+  <h3>Above the same b there is a ripple with no mass that could be seen, and only the two directions across its path travel</h3>
+  <p><b>Assumes</b>the same as the row above</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/pair-force">simulation</a></p>
+</li>
+<li data-by="computer">
+  <h3>At filters in a row, the ripple passes by cos<sup>2</sup> on average, and comes out along the filter</h3>
+  <p><b>Assumes</b>a filter is a sheet of links on which one direction of turning is free and the one across it is held. On the fluctuating grid only sizes were measured, which agree within their errors</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/pair-force">simulation</a></p>
+</li>
+<li data-by="computer">
+  <h3>The energy of one wave of the ripple goes up in equal steps, though nothing in the rule says so</h3>
+  <p><b>Assumes</b>a tick of weight on the grid stands for a tick of ordinary time</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/pair-force">simulation</a></p>
+</li>
+<li data-by="computer">
+  <h3>One piece of the ripple does not set off two detectors. The share in which both go off vanishes as they are joined more weakly</h3>
+  <p><b>Assumes</b>the squared rule, one piece to begin with, and that a detector has gone off when it holds a piece. Worked out, not run on the grid</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/pair-force">computer check</a></p>
+</li>
+<li data-by="computer">
+  <h3>Between two held quarks the field keeps a line about 0.7 fm across, which does not thin from 4 to 6 steps apart. Between two electric charges it thins out</h3>
+  <p><b>Assumes</b>what the pulls above assume, and charges held still. That the line stays narrow when longer was not shown</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/pair-force">simulation</a></p>
+</li>
+<li data-by="computer">
+  <h3>Three held quarks have 25 to 40% more field in the middle than three separate pulls give</h3>
+  <p><b>Assumes</b>what the pull on triples assumes, quarks held still, and that half the sum of the three pairs is what separate pulls give, which is exact only for weak turns</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/pair-force">simulation</a></p>
+</li>
+<li data-by="computer">
+  <h3>As the grid warms, a line costs less per step, by about what counting its wiggles predicts. The miss near letting go fades as the step gets finer</h3>
+  <p><b>Assumes</b>turns that act on pairs, and a line without thickness for the count. One length of line was run at three sizes of step</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/pair-force">simulation</a></p>
+</li>
+<li data-by="lean">
+  <h3>Three nodes, a + b = c, a × b = k and c × c = k, force a third of a turn, with no number typed in</h3>
+  <p><b>Assumes</b>ports hold complex numbers, and a is not 0</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/AlgebraicPhysics/OneLoop.lean">Lean</a></p>
+</li>
+<li data-by="computer">
+  <h3>Of all 815 connected graphs of three nodes, 17 force a turn, and it is always a third. Smaller graphs force none</h3>
+  <p><b>Assumes</b>nodes are + or × with three ports, no number is typed in, and solutions with a 0 do not count. A search with numbers, not a proof</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/quark-loop">computer check</a></p>
+</li>
+<li data-by="lean">
+  <h3>One loop cannot hold both a quark’s halves and its third of a turn. If its mass is a plain number, turning one half turns the other alike</h3>
+  <p><b>Assumes</b>the two constraints that couple the halves, and real energy and motion, and neither m nor E - p is 0</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/AlgebraicPhysics/OneLoop.lean">Lean</a></p>
+</li>
+<li data-by="computer">
+  <h3>A graph of eight nodes holds both, and nothing makes the two belong together</h3>
+  <p><b>Assumes</b>the rules of the search above, and the five nodes of the halves to start from</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/quark-loop">computer check</a></p>
+</li>
+<li data-by="lean">
+  <h3>If the mass is two open ports that turn oppositely, the left half can turn alone by any amount and the mass stays. With one port it can only change its sign</h3>
+  <p><b>Assumes</b>the two constraints that couple the halves. This is the Higgs field in other words</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/AlgebraicPhysics/OpenMass.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>If up, down, neutrino and electron share that pair, up and down differ in charge by as much as neutrino and electron do. Whole thirds follow if that is 1 and two ups and a down make a whole number</h3>
+  <p><b>Assumes</b>up and neutrino take the pair crossed, which fits nature’s charges. That the weak force turns only the left half is put in, and so is a right half for the neutrino</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/AlgebraicPhysics/OpenMass.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>Two nodes, x × y = p and p × x = x, leave only an empty pair or a size of 1. No graph without a typed number rules out empty</h3>
+  <p><b>Assumes</b>ports hold complex numbers</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/AlgebraicPhysics/HeldPair.lean">Lean</a></p>
+</li>
+<li data-by="computer">
+  <h3>One such pair alone is nearly always held when cold</h3>
+  <p><b>Assumes</b>the weight of a state falls with its mismatch, a rule that was chosen</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/quark-loop">simulation</a></p>
+</li>
+<li data-by="computer">
+  <h3>Failed: the same pairs, joined on a grid, go empty</h3>
+  <p><b>Assumes</b>the same as the row above, and each pair joined to its neighbors as strongly as its own nodes. Links were all set alike or all free. Of 152 small graphs one other stayed held, only with links set alike and only x joined</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/quark-loop">simulation</a></p>
+</li>
+<li data-by="ledger">
+  <h3>A neutron’s decay into a proton and an electron needs one more piece: no charge, no quarks, and the sign of a single piece of matter. That is an antineutrino</h3>
+  <p><b>Assumes</b>the numbers of the particles, all typed in from nature, and that each count is kept</p>
+  <p><b>Checked by</b>cott-ledger, <a href="https://github.com/sibarum/cott-lean/tree/develop/tools/neutron">all sessions</a></p>
+</li>
+<li data-by="ledger">
+  <h3>If an up and a down weigh the same, a neutron cannot decay</h3>
+  <p><b>Assumes</b>it then weighs as much as a proton, and energy is kept</p>
+  <p><b>Checked by</b>cott-ledger, <a href="https://github.com/sibarum/cott-lean/tree/develop/tools/neutron">all sessions</a></p>
+</li>
+<li data-by="computer">
+  <h3>On the grid of graphene an electron moves as if it had no mass, unless the two kinds of node differ</h3>
+  <p><b>Assumes</b>the rule for hops, electrons that do not repel each other, and no two in one state. The hop and the spacing are put in to get a speed</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/crystal">computer check</a></p>
+</li>
+<li data-by="computer">
+  <h3>On a ring whose pattern repeats every three, the places where it slips carry thirds of a charge, though the electrons are whole</h3>
+  <p><b>Assumes</b>a ring a third full, which was chosen, one spin, and electrons that do not repel each other</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/crystal">computer check</a></p>
+</li>
+<li data-by="computer">
+  <h3>Failed: three such walls with the charges 2/3, 2/3 and -1/3 do not last as a proton</h3>
+  <p><b>Assumes</b>the same, with a pull between walls put in by hand. It fails with one spin and with both</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/crystal">computer check</a></p>
 </li>
 </ul>
 </div>
