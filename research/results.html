@@ -37,10 +37,10 @@
 </div>
 <div class="rows">
 <div class="pick" role="group" aria-label="Show results checked by" style="margin-top:40px">
-  <button type="button" data-by="all" aria-pressed="true">All 107</button>
+  <button type="button" data-by="all" aria-pressed="true">All 109</button>
   <button type="button" data-by="lean" aria-pressed="false">Proved in Lean 67</button>
   <button type="button" data-by="ledger" aria-pressed="false">Worked out in cott-ledger 13</button>
-  <button type="button" data-by="computer" aria-pressed="false">Run as a program 27</button>
+  <button type="button" data-by="computer" aria-pressed="false">Run as a program 29</button>
 </div>
 
 <h2 id="quantum">Two constraints and a loop</h2>
@@ -266,8 +266,18 @@
   <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/join-grid">computer check</a></p>
 </li>
 <li data-by="computer">
-  <h3>Counting every link without loops, of those that keep opposites about 49% do nothing, 32% are a mirror, 10% a crossed mirror, 8% an opposite, and only 0.09% turn by an eighth. On a hexagon grid, about 47% of the hexagons then get an end</h3>
+  <h3>Counting every link without loops, of those that keep opposites about 49% do nothing, 32% are a mirror, 10% a crossed mirror, 8% an opposite, and only 0.09% turn by an eighth. Put into a hexagon grid one at a time, they leave an end in about 47% of the hexagons, if only the ways in which the joins close are read and not what the links hold</h3>
   <p><b>Assumes</b>links have 16 units, 0 or 1, and use + and × in every direction, graphs written differently are different, each graph is equally likely, links that do not keep opposites (about 60%) are left out, and the links of the grid are independent</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/join-grid">computer check</a></p>
+</li>
+<li data-by="computer">
+  <h3>On a hexagon grid whose links are each nothing, a mirror, a crossed mirror or an opposite, the squared rule leaves no ends at all. Counting only the values that fit leaves an end in about 46% of the hexagons</h3>
+  <p><b>Assumes</b>a finished grid is weighted by the square of its number, as if every join had closed as “same”. The rule matches every pattern on three small graphs and is used on the grid. For the 46%, the shares of the links are those of the row above</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/join-grid">computer check</a></p>
+</li>
+<li data-by="computer">
+  <h3>By the same rule, eighths of a turn survive as rare defects: about 0.06% of the links, beside about 0.37% of the hexagons</h3>
+  <p><b>Assumes</b>the same as the two rows above, and that an eighth either way, with or without a mirror, is equally likely. With whole numbers only it is about 12% of the hexagons, and that has not settled</p>
   <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/join-grid">computer check</a></p>
 </li>
 <li data-by="lean">
