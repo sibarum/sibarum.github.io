@@ -152,7 +152,7 @@
     <section id="proofs" style="--c:var(--cott)">
       <span class="num">02 · COTT</span>
       <h2>The proof is the spec</h2>
-      <p>Traction, the number model behind the calculator, is defined in <a href="https://github.com/sibarum/cott-lean">cott-lean</a>, a Lean 4 formalization. Every theorem holds for every pair, none is checked on a sample, and CI confirms that every declaration uses only Lean's standard axioms. So a gap in a proof can't be covered over with a convenient assumption.</p>
+      <p>Traction, the number model behind the calculator, is defined in <a href="https://github.com/sibarum/cott-lean">cott-lean</a>, a Lean 4 formalization. Every theorem holds for every pair, none is checked on a sample, and a check confirms that every declaration uses only Lean's standard axioms. So a gap in a proof can't be covered over with a convenient assumption.</p>
       <p>The engine is the implementation, and in the released calculator it <strong>cites</strong> the spec. Each operation names the Lean declaration it implements, and each test names the theorem it states. A <code>CitationTest</code> checks every citation against cott-lean and fails the build if one names a declaration that was renamed or dropped. cott-lean can change without the engine changing, so the check also runs daily.</p>
       <p class="note">The engine is being rebuilt for 0.2 on its <code>develop</code> branch, one operation at a time, each read off cott-lean (<code>T.power</code>, <code>cosTurn</code>, the Gaussian product). The citation check returns at the stage that adds citations to the new answers. The released calculator still has it.</p>
     </section>

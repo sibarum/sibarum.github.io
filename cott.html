@@ -7,7 +7,7 @@
 <meta name="description" content="COTT: exact arithmetic on unreduced integer pairs, formalized in Lean 4. A specification of one number model, and experiments that carry it into spinors, lattice gauge theory, quantum circuits and Bell correlations, all machine-checked for every case.">
 <meta property="og:site_name" content="sibarum">
 <meta property="og:title" content="COTT: nothing divided away, everything proved">
-<meta property="og:description" content="3,400+ Lean 4 theorems over the integers: one carrier for every quadratic ring, an exact overlap index in a 4D gauge field, a quantum simulator proved against the state vector, and Bell correlations.">
+<meta property="og:description" content="6,900+ Lean 4 theorems: one carrier for every quadratic ring, an exact overlap index in a 4D gauge field, a quantum simulator proved against the state vector, Bell correlations, and a new theory of + and × in a loop.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sibarum.github.io/cott.html">
 <meta property="og:image" content="https://sibarum.github.io/img/portfolio/og-cott.png">
@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/portfolio/cott.svg">
 <link rel="stylesheet" href="project.css?v=3f75d245">
-<!-- Its facts and its list of documents come from cott-lean's, cott-engine's and cott-ledger's READMEs, on develop, and only from what is pushed: a link here must open on GitHub. Theorem counts are the home page's, counted 2026-12-17 (see README.md). The Lean in the hero is copied from cott-lean with the proofs left out. FlatGravity and OrientationAlgebras were not yet pushed when this was written: give each a card under #results when it is. The cott-ledger sessions under #ledger are real output of its ./calc: run them again when it changes. Check them there when they change. -->
+<!-- Its facts and its list of documents come from cott-lean's, cott-engine's and cott-ledger's READMEs, on develop, and only from what is pushed: a link here must open on GitHub. Theorem counts are the home page's, counted 2027-01-01 (see README.md). The Lean in the hero is copied from cott-lean with the proofs left out. FlatGravity and OrientationAlgebras were not yet pushed when this was written: give each a card under #results when it is. The cott-ledger sessions under #ledger are real output of its ./calc: run them again when it changes. Check them there when they change. -->
 <style>
   .p-cott .frame pre.code { font-size: 0.78rem; line-height: 1.55; }
   .split { display: grid; gap: 14px; }
@@ -72,11 +72,12 @@
       <h1 id="title">Nothing divided away. <em>Everything proved.</em></h1>
       <p class="lead">COTT keeps a number as the <strong>pair of integers it came from</strong> and never cancels the common factor. What ordinary arithmetic divides away (a determinant, a norm, the residue of a cancellation) stays in the coordinates, where it can be reasoned about. <strong>cott-lean</strong> proves what that buys, for every case, and then carries the same discipline into spinors, lattice gauge theory, quantum circuits and Bell correlations, over the integers.</p>
       <ul class="meta" aria-label="Facts">
-        <li>Lean 4 · Mathlib</li><li>3,400+ theorems</li><li>35,000+ lines</li><li>standard axioms only, checked on every push</li>
+        <li>Lean 4 · Mathlib</li><li>6,900+ theorems</li><li>77,000+ lines</li><li>8 libraries</li><li>standard axioms only</li>
       </ul>
       <div class="links">
         <a class="btn primary" href="https://github.com/sibarum/cott-lean">cott-lean on GitHub</a>
         <a class="btn" href="#results">The results</a>
+        <a class="btn" href="#theory">The new theory</a>
         <a class="btn" href="bell.html">Run the Bell experiment</a>
         <a class="btn" href="https://github.com/sibarum/cott-lean/blob/develop/docs/not-covered.md">What isn't proved yet</a>
       </div>
@@ -117,9 +118,10 @@
       <li><a href="#bell"><span class="k">01</span><b>Bell, audited</b><span class="d">Run the correlations yourself</span></a></li>
       <li><a href="#idea"><span class="k">02</span><b>The idea</b><span class="d">Keep what division discards</span></a></li>
       <li><a href="#results"><span class="k">03</span><b>Results</b><span class="d">Gauge fields, qubits, Bell</span></a></li>
-      <li><a href="#method"><span class="k">04</span><b>Method</b><span class="d">How the claims are kept honest</span></a></li>
-      <li><a href="#topics"><span class="k">05</span><b>The specification</b><span class="d">CottLean, by topic</span></a></li>
-      <li><a href="#origin"><span class="k">06</span><b>Where it started</b><span class="d">Two calculators, and the repositories</span></a></li>
+      <li><a href="#theory"><span class="k">04</span><b>The new theory</b><span class="d">+ and × in a loop</span></a></li>
+      <li><a href="#method"><span class="k">05</span><b>Method</b><span class="d">How the claims are kept honest</span></a></li>
+      <li><a href="#topics"><span class="k">06</span><b>The specification</b><span class="d">CottLean, by topic</span></a></li>
+      <li><a href="#origin"><span class="k">07</span><b>Where it started</b><span class="d">Two calculators, and the repositories</span></a></li>
     </ol>
   </div>
 </nav>
@@ -139,7 +141,7 @@
         </ul>
         <div class="links">
           <a class="btn primary" href="bell.html">Run the experiment</a>
-          <a class="btn" href="https://github.com/sibarum/cott-lean/blob/develop/CliffordMachine/Rotors.lean">Rotors.lean · 157 theorems</a>
+          <a class="btn" href="https://github.com/sibarum/cott-lean/blob/develop/CliffordMachine/Rotors.lean">Rotors.lean · 253 theorems</a>
           <a class="btn" href="https://github.com/sibarum/cott-lean/blob/develop/CliffordMachine/docs/rotors-and-bell.md">The note: rotors and Bell</a>
         </div>
       </div>
@@ -221,7 +223,7 @@
     <p class="intro">Each experiment is a Lean library of its own beside the specification, so it can try a direction without changing what the calculator cites. Where a result is textbook physics, its README says so, and says when it predicts nothing new. Interpretation lives in a working note, labelled as such.</p>
     <div class="grid three">
       <article class="card">
-        <span class="tag">AlgebraicPhysics · 1,146 theorems</span>
+        <span class="tag">AlgebraicPhysics · 2,378 theorems</span>
         <h3><a href="https://github.com/sibarum/cott-lean/blob/develop/AlgebraicPhysics/docs/tessarines.md">From tessarines to an exact overlap index</a></h3>
         <p>Fifteen stages over the integers. A tessarine is a 2-spinor; then come Weyl spinors, the Clifford relation, Lorentz covariance, the Dirac current, lattice gauge fields with ℤ₁₂ links, the doublers and Ginsparg–Wilson. At the end, the overlap index in 2D and 4D gauge fields is computed exactly, the 4D case from 144-dimensional certificates checked in the kernel.</p>
         <span class="path">AlgebraicPhysics/docs/tessarines.md</span>
@@ -239,7 +241,7 @@
         <span class="path">AlgebraicPhysics/docs/charges.md</span>
       </article>
       <article class="card">
-        <span class="tag">CliffordMachine · 458 theorems</span>
+        <span class="tag">CliffordMachine · 763 theorems</span>
         <h3><a href="https://github.com/sibarum/cott-lean/blob/develop/CliffordMachine/docs/representation.md">A quantum simulator proved against the state vector</a></h3>
         <p>A stabilizer tableau, proved as the specification for GPU kernels for every number of qubits, and proved to give every list of outcomes the same probability as all 2ⁿ amplitudes under Born's rule, adaptive circuits included. The Walsh–Hadamard transform is read off the tableau, H₂ is solved and H₄ certified.</p>
         <span class="path">CliffordMachine/docs/representation.md</span>
@@ -263,10 +265,28 @@
         <span class="path">bell.html · CliffordMachine/Rotors.lean</span>
       </article>
       <article class="card">
-        <span class="tag">Distinctions</span>
+        <span class="tag">Distinctions · 1,793 theorems</span>
         <h3><a href="one-pair.html">Arithmetic from one pair</a></h3>
         <p>A graph algebra of binary partitions: one pair, two ways to close it, <code>+</code> and <code>*</code>, and a branch. Counting numbers, fractions, roots and logarithms turn out to be the same relation asked from different places.</p>
         <span class="path">one-pair.html · Distinctions/README.md</span>
+      </article>
+      <article class="card">
+        <span class="tag">OrientationAlgebras · 181 theorems</span>
+        <h3><a href="https://github.com/sibarum/cott-lean/blob/develop/OrientationAlgebras/README.md">Turning space with no singularity</a></h3>
+        <p>Which algebras on four integers turn 3D space, reach every orientation and never lock? Quaternions are the known answer. This library looks for the others, keeping the scale of each turn beside it instead of dividing it away.</p>
+        <span class="path">OrientationAlgebras/README.md</span>
+      </article>
+      <article class="card">
+        <span class="tag">FlatGravity · 37 theorems</span>
+        <h3><a href="https://github.com/sibarum/cott-lean/blob/develop/FlatGravity/README.md">Why light bends twice as much</a></h3>
+        <p>With gravity as slow time in flat space, slow clocks give half of the bending. The other half is the turn that boosts in different directions leave behind, equal to the pull at every point of the path. Together they give <code>4M/b</code>, standard general relativity to leading order.</p>
+        <span class="path">FlatGravity/README.md</span>
+      </article>
+      <article class="card">
+        <span class="tag">Ticks · 40 theorems · prototype</span>
+        <h3><a href="https://github.com/sibarum/cott-lean/blob/develop/Ticks/README.md">A graph that settles a little at a time</a></h3>
+        <p>Coordinates belong to a character and change only by its own ticks. On every walk tried, lattices from square to face-centred cubic fill with valid coordinates from a single one.</p>
+        <span class="path">Ticks/README.md</span>
       </article>
       <article class="card">
         <span class="tag">AlgebraicPhysics · working note</span>
@@ -278,16 +298,50 @@
   </div>
 </section>
 
-<section class="band" id="method" aria-labelledby="method-title">
+<!-- The theory's facts come from research/ (results.html says what each result assumes, roadmap.html where each part stands). Change them together. -->
+<section class="band" id="theory" aria-labelledby="theory-title">
+  <div class="wrap">
+    <span class="eyebrow">New · the nameless theory</span>
+    <h2 id="theory-title">One plus, one times, <em>and a loop.</em></h2>
+    <p class="intro">Wire one <code>+</code> and one <code>×</code> in a line and you get fractions. Wire them in a loop and you get <code>i</code>. The notes ask how much physics fits in that difference. Most of it so far is known physics rebuilt in this setting, with key rules put in by hand, and it has not been peer reviewed. Some results are proved in Lean and others are only run as programs, and each says which.</p>
+    <div class="grid three">
+      <article class="card">
+        <span class="tag">Quantum · proved from stated assumptions</span>
+        <h3><a href="research/two-constraints-and-a-loop.html">The odds come out squared</a></h3>
+        <p>Two constraints that share a port behave as an entangled pair: whatever both ends are asked, they never give the same answer. For such a pair the squared rule of quantum probability follows from eight assumptions, and CHSH reaches 2√2. Why one answer is seen is still open.</p>
+        <span class="path">Distinctions/Record.lean</span>
+      </article>
+      <article class="card">
+        <span class="tag">Matter · computed, key steps proved</span>
+        <h3><a href="research/what-matter-might-look-like.html">Quarks and electrons as one family</a></h3>
+        <p>Five pairs of ports, each filled or empty, have 32 states: electron, neutrino, up and down, and their opposites, with nothing left over. Two rules then leave 12 of 45 turns, the ones nature uses for its forces. The pattern is known from the 1970s. The five pairs are put in, and the two rules were chosen because they work.</p>
+        <span class="path">AlgebraicPhysics/FivePairs.lean · KeptApart.lean</span>
+      </article>
+      <article class="card">
+        <span class="tag">Forces and mass · run as programs</span>
+        <h3><a href="research/where-mass-comes-from.html">Mass that belongs to no part</a></h3>
+        <p>Turns on links give a pull that doesn’t fade with distance, and four particle masses within 2% of published runs. Take away the mass of a proton’s quarks and most of the proton’s stays. This is standard lattice gauge theory, rebuilt as a check.</p>
+        <span class="path">tools/pair-force</span>
+      </article>
+    </div>
+    <div class="links" style="margin-top:28px">
+      <a class="btn primary" href="research/">Read the nameless theory</a>
+      <a class="btn" href="research/results.html">Every result, and what it assumes</a>
+      <a class="btn" href="research/roadmap.html">What is still missing</a>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="method" aria-labelledby="method-title">
   <div class="wrap">
     <span class="eyebrow">Method</span>
     <h2 id="method-title">Trusted kernel, <em>untrusted everything else.</em></h2>
-    <p class="intro">A machine-checked proof is only worth what its statement says and what it rests on. These are the rules the repository holds itself to, and CI enforces the ones a machine can.</p>
+    <p class="intro">A machine-checked proof is only worth what its statement says and what it rests on. These are the rules the repository holds itself to, and a machine checks the ones it can.</p>
     <div class="grid four">
       <article class="card">
         <span class="tag">Standard axioms only</span>
-        <h3><a href="https://github.com/sibarum/cott-lean#checking-the-axioms">Every declaration, every push</a></h3>
-        <p>CI walks every declaration in every library, not a chosen list, and fails on any axiom beyond Lean's three. A <code>sorry</code> or a <code>native_decide</code> would fail it.</p>
+        <h3><a href="https://github.com/sibarum/cott-lean#checking-the-axioms">Every declaration, no exceptions</a></h3>
+        <p>A check walks every declaration in every library, not a chosen list, and fails on any axiom beyond Lean's three. A <code>sorry</code> or a <code>native_decide</code> would fail it.</p>
       </article>
       <article class="card">
         <span class="tag">Certificates</span>
@@ -331,11 +385,11 @@
   </div>
 </section>
 
-<section class="band alt" id="topics" aria-labelledby="topics-title">
+<section class="band" id="topics" aria-labelledby="topics-title">
   <div class="wrap">
     <span class="eyebrow">The specification · CottLean</span>
     <h2 id="topics-title">1,737 theorems, <em>by topic.</em></h2>
-    <p class="intro">The documentation of the <code>CottLean</code> library. Every page is a part of the README's <a href="https://github.com/sibarum/cott-lean#documentation">Documentation</a> section; each states what is proved and names the declaration that proves it. New to the notation? Start with <a href="https://github.com/sibarum/cott-lean#reading-the-notation">Reading the notation</a>.</p>
+    <p class="intro">The documentation of the <code>CottLean</code> library. Every page is a part of the README's <a href="https://github.com/sibarum/cott-lean#documentation">Documentation</a> section; each states what is proved and names the declaration that proves it. New to the notation? Start with <a href="https://github.com/sibarum/cott-lean/blob/develop/docs/specification.md">The specification</a>.</p>
     <div class="groups">
       <div class="group">
         <h3>The pair <span>docs/</span></h3>
@@ -457,8 +511,8 @@
         <span class="glyph"><img src="img/portfolio/cott.svg" alt=""></span>
         <span class="tag">The proofs</span>
         <h3><a href="https://github.com/sibarum/cott-lean">cott-lean</a></h3>
-        <p>The specification, CottLean, and the experiments AlgebraicPhysics, CliffordMachine and BellCorrelations, each a Lean 4 library of its own.</p>
-        <span class="role">Lean 4 · 35,000+ lines</span>
+        <p>The specification, CottLean, and seven experiments beside it, each a Lean 4 library of its own.</p>
+        <span class="role">Lean 4 · 77,000+ lines</span>
       </article>
       <article class="card repo">
         <span class="glyph">=</span>

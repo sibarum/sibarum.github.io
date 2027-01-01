@@ -285,7 +285,7 @@
   pre.code.lean .k { color: #3ee6a0; } pre.code.lean .f { color: #ffffff; font-weight: 700; } pre.code.lean .c { color: #4d7262; }
   .proofs .grid { display: grid; gap: 14px; }
   @media (min-width: 720px) { .proofs .grid { grid-template-columns: repeat(2, 1fr); } .proofs .card:last-child { grid-column: 1 / -1; } }
-  @media (min-width: 1100px) { .proofs .grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1100px) { .proofs .grid { grid-template-columns: repeat(3, 1fr); } .proofs .card:last-child { grid-column: auto; } }
   .proofs .card { display: flex; flex-direction: column; background: rgba(15,18,24,0.88); }
   .proofs .card p { flex: 1; }
   .proofs .card .count { font: 800 1.6rem/1 var(--sans); letter-spacing: -0.03em; color: var(--text); display: block; margin-bottom: 10px; }
@@ -483,18 +483,21 @@
         <p>COTT keeps a number as the pair of integers it came from, <code>T(p,&nbsp;q)</code>, and <strong>never cancels the common factor</strong>: <code>T(1, 2)</code> and <code>T(2, 4)</code> are different values. What ordinary arithmetic divides away (a determinant, a norm, the residue of a cancellation) stays in the coordinates, where it can be reasoned about.</p>
         <p>On that one carrier, cott-lean proves that a single product gives every quadratic ring over ℤ with no quotient, that each inverse returns to 1 scaled by its norm and fails exactly where information is lost, and which of those products are Clifford algebras.</p>
         <p>The same discipline then goes where exact integer arithmetic is rarely taken: spinors and Lorentz covariance, lattice gauge fields with an overlap index computed exactly in 4D, a quantum circuit simulator proved against the full state vector, and Bell correlations, which you can <a href="bell.html">run and audit in your browser</a>. <a href="#proofs">Mathematics and formal proof</a>, below, has the results.</p>
+        <p><strong>The newest work is a theory of its own.</strong> Wire one <code>+</code> and one <code>×</code> in a line and you get fractions. Wire them in a loop and you get <code>i</code>. <a href="research/">The nameless theory</a> asks how much physics fits in that difference, and where it stops.</p>
         <ul class="points">
-          <li><b>Proved for every case.</b> 3,400+ theorems across four Lean 4 libraries, none checked on a sample. CI checks that every declaration uses only Lean's standard axioms.</li>
+          <li><b>Proved for every case.</b> 6,900+ theorems across eight Lean 4 libraries, none checked on a sample. One command checks that every declaration uses only Lean's standard axioms.</li>
+          <li><b>Quarks and electrons from one construction.</b> In the new theory, five pairs of ports, each filled or empty, give 32 states: one family of matter and its opposites, with nothing left over. The pattern is a known one from the 1970s, and that there are five pairs is put in.</li>
           <li><b>Trusted kernel, untrusted search.</b> Large computations are found outside Lean by lattice-exact and checked inside it, so only the kernel's check has to be right.</li>
           <li><b>Classical where it is classical.</b> The pages say which parts are textbook (ℤ[i], wheels, Möbius maps, the physics) and which are new: one unreduced carrier for all of them.</li>
           <li><b>It began as a calculator.</b> cott-engine divides by zero and gives <code>0/0</code> a value. It implements the specification and cites each declaration by name, and a stale citation fails its build. VexelRay's Calculator is a window onto it.</li>
           <li><b>A newer one starts with less.</b> cott-ledger has no rules for complex numbers, quaternions, derivatives or integrals. You type the relations that define them, such as <code>i^2 = -1</code>, and it works out the rest exactly. It is an experiment: tested, not proved.</li>
         </ul>
         <ul class="meta" aria-label="Facts">
-          <li>Lean 4 · Java</li><li>3,400+ theorems</li><li>143 commits</li><li>Apache-2.0 · CC BY 4.0</li>
+          <li>Lean 4 · Java</li><li>6,900+ theorems</li><li>490 commits</li><li>Apache-2.0 · CC BY 4.0</li>
         </ul>
         <div class="links">
           <a class="btn primary" href="cott.html">Everything about COTT</a>
+          <a class="btn" href="research/">The nameless theory</a>
           <a class="btn" href="https://github.com/sibarum/cott-lean">cott-lean, the proofs</a>
           <a class="btn" href="https://github.com/sibarum/cott-engine">cott-engine, the calculator</a>
           <a class="btn" href="https://github.com/sibarum/cott-ledger">cott-ledger, the experiment</a>
@@ -505,22 +508,28 @@
       <div class="stack reveal">
         <div class="frame cmap">
           <div class="bar"><i></i><i></i><i></i><span>cott-lean · how the libraries fit</span></div>
-          <svg viewBox="0 0 520 352" role="img" aria-labelledby="cmap-title">
-            <title id="cmap-title">The map of cott-lean. Three experiments, AlgebraicPhysics with 1,146 theorems, CliffordMachine with 458 and BellCorrelations with 63, build on the specification, CottLean, with 1,737. CliffordMachine's kernels run on the GPU in SupirVast. lattice-exact supplies certificates that Lean's kernel checks for AlgebraicPhysics, and cott-engine, the calculator, cites CottLean by name.</title>
+          <svg viewBox="0 -76 520 428" role="img" aria-labelledby="cmap-title">
+            <title id="cmap-title">The map of cott-lean. Seven experiments sit beside the specification, CottLean, which has 1,737 theorems: AlgebraicPhysics with 2,378, Distinctions with 1,793, CliffordMachine with 763, and BellCorrelations, OrientationAlgebras, Ticks and FlatGravity with 321 together. CliffordMachine's kernels run on the GPU in SupirVast. lattice-exact supplies certificates that Lean's kernel checks for AlgebraicPhysics, and cott-engine, the calculator, cites CottLean by name.</title>
+            <rect class="box" x="20" y="-66" width="232" height="64" rx="10"/>
+            <text class="lbl" x="34" y="-39">Distinctions</text>
+            <text class="sub" x="34" y="-18">1,793 theorems</text>
+            <rect class="box" x="268" y="-66" width="232" height="64" rx="10"/>
+            <text class="lbl" x="282" y="-39">Three smaller ones</text>
+            <text class="sub" x="282" y="-18">258 · turns, ticks, gravity</text>
             <text class="elbl" x="260" y="22" text-anchor="middle">GPU KERNELS IN SUPIRVAST</text>
             <path class="wire" d="M260 28 V44"/>
             <rect class="box" x="20" y="44" width="150" height="64" rx="10"/>
             <text class="lbl" x="34" y="71">AlgebraicPhysics</text>
-            <text class="sub" x="34" y="92">1,146 theorems</text>
+            <text class="sub" x="34" y="92">2,378 theorems</text>
             <rect class="box" x="185" y="44" width="150" height="64" rx="10"/>
             <text class="lbl" x="199" y="71">CliffordMachine</text>
-            <text class="sub" x="199" y="92">458 theorems</text>
+            <text class="sub" x="199" y="92">763 theorems</text>
             <rect class="box" x="350" y="44" width="150" height="64" rx="10"/>
             <text class="lbl" x="364" y="71">BellCorrelations</text>
             <text class="sub" x="364" y="92">63 theorems</text>
             <path class="wire" d="M95 108 V164 M260 108 V164 M425 108 V164"/>
             <path class="pulse" d="M95 164 V108 M260 164 V108 M425 164 V108"/>
-            <text class="sub" x="268" y="140">built on</text>
+            <text class="sub" x="268" y="140">beside</text>
             <rect class="spec" x="20" y="164" width="480" height="72" rx="12"/>
             <text class="lbl" x="36" y="193">CottLean · the specification</text>
             <text class="sub" x="36" y="216">1,737 theorems · every quadratic ring on one carrier</text>
@@ -546,7 +555,7 @@
             <div><code>L(p,q)</code><span>log scale and turn</span></div>
           </div>
         </div>
-        <p class="caption">How cott-lean's libraries fit, with theorem counts from 2026-12-17. Below the map, the six readings of one pair, each with an arithmetic of its own.</p>
+        <p class="caption">How cott-lean's libraries fit, with theorem counts from 2027-01-01. Below the map, the six readings of one pair, each with an arithmetic of its own.</p>
         <div class="frame">
           <div class="bar"><i></i><i></i><i></i><span>cott-ledger · ./calc</span></div>
 <pre class="code" style="font-size:0.78rem"><span class="c"># complex numbers</span>
@@ -820,24 +829,24 @@ ui.<span class="f">drain</span>();                                      <span cl
 </section>
 
 <!-- ======================= MATHEMATICS AND PROOFS ======================= -->
-<!-- Facts come from cott-lean's README and each experiment's README. Counts were taken 2026-12-17 (see this repo's README for how). -->
+<!-- Facts come from cott-lean's README and each experiment's README. Counts were taken 2027-01-01 (see this repo's README for how). -->
 <section class="proofs" id="proofs" aria-labelledby="proofs-title">
   <div class="wrap">
     <span class="eyebrow reveal">Mathematics and formal proof</span>
     <h2 id="proofs-title" class="reveal">Proved in Lean, <em>not checked on a sample.</em></h2>
-    <p class="intro reveal">cott-lean started as the specification of one number model, COTT's traction. It is now four Lean 4 libraries. Beside the specification, three experiments ask how far an algebra of unreduced integer pairs reaches into physics and quantum computing: spinors and lattice gauge fields, a quantum circuit simulator, and Bell correlations.</p>
+    <p class="intro reveal">cott-lean started as the specification of one number model, COTT's traction. It is now eight Lean 4 libraries. Beside the specification, seven experiments each follow one question: how far small algebras reach into physics, whether ordinary silicon can copy a quantum circuit, and how much follows from one pair that closes two ways, <code>+</code> and <code>×</code>. Most of the current work is on the last.</p>
     <ul class="stats reveal" aria-label="cott-lean by the numbers">
-      <li><b>3,400+</b><span>theorems</span></li>
-      <li><b>35,000+</b><span>lines of Lean</span></li>
-      <li><b>4</b><span>Lean libraries</span></li>
-      <li><b>0</b><span>sorry, checked on every push</span></li>
+      <li><b>6,900+</b><span>theorems</span></li>
+      <li><b>77,000+</b><span>lines of Lean</span></li>
+      <li><b>8</b><span>Lean libraries</span></li>
+      <li><b>0</b><span>sorry, in any library</span></li>
     </ul>
 
     <div class="cols">
       <div class="prose reveal">
         <p>Every theorem is stated for every case: every pair, every circuit, every number of qubits. When a result needs a large computation, such as the index of a lattice Dirac operator on a 4D torus, a separate program finds a certificate and Lean's kernel checks it. Only that check is trusted.</p>
         <ul class="points">
-          <li><b>Standard axioms only.</b> On every push, CI walks every declaration in every library, not a chosen list, and fails on any axiom beyond Lean's three. A <code>sorry</code> or a <code>native_decide</code> would fail it.</li>
+          <li><b>Standard axioms only.</b> A check walks every declaration in every library, not a chosen list, and fails on any axiom beyond Lean's three. A <code>sorry</code> or a <code>native_decide</code> would fail it.</li>
           <li><b>Untrusted search, trusted kernel.</b> The certificates come from Java programs in <a href="https://github.com/sibarum/lattice-exact">lattice-exact</a>. Nothing there has to be right for a proof to stand.</li>
           <li><b>Proof kept apart from interpretation.</b> Each experiment's README lists only what is proved. Interpretation goes in a working note, labelled as such. Where a result is textbook physics, the README says so, and says when it predicts nothing new.</li>
           <li><b>Proofs as specifications.</b> cott-engine cites the declaration behind each operation it implements. The Clifford machine's GPU kernels, written in <a href="#supirvast">SupirVast</a>, follow rules proved here.</li>
@@ -850,7 +859,7 @@ ui.<span class="f">drain</span>();                                      <span cl
 
       <div class="stack reveal">
         <div class="frame">
-          <div class="bar"><i></i><i></i><i></i><span>cott-lean · this week</span></div>
+          <div class="bar"><i></i><i></i><i></i><span>cott-lean · statements, proofs left out</span></div>
 <pre class="code lean"><span class="c">-- CliffordMachine/Hilbert.lean
 -- The stabilizer tableau gives every list of outcomes the
 -- same probability as all 2ⁿ amplitudes under Born's rule.</span>
@@ -868,7 +877,7 @@ ui.<span class="f">drain</span>();                                      <span cl
 <span class="k">theorem</span> <span class="f">recorded_chsh_le</span> (t a a' b b' : <span class="t">ℝ</span>) :
     recordedS t a a' b b' ^ <span class="n">2</span> ≤ <span class="n">8</span> - <span class="n">4</span> * sin t ^ <span class="n">2</span></pre>
         </div>
-        <p class="caption">Three statements from this week, copied from cott-lean with their proofs left out.</p>
+        <p class="caption">Three statements copied from cott-lean with their proofs left out.</p>
       </div>
     </div>
 
@@ -876,13 +885,13 @@ ui.<span class="f">drain</span>();                                      <span cl
       <article class="card reveal" style="--c:var(--cott)">
         <span class="tag">The specification · CottLean</span>
         <span class="count">1,737<small>theorems</small></span>
-        <h3><a href="https://github.com/sibarum/cott-lean#what-it-shows">Traction: one unreduced pair, many arithmetics</a></h3>
-        <p>Six readings of one pair, every quadratic ring on one carrier, and inverses that keep their norm as a residue. New in December: which of those products are Clifford algebras. Over ℤ, with nothing quotiented, <code>⊗</code> is Cl(0,1), <code>⊚</code> is Cl(1,0) and fraction <code>+</code> is Cl(0,0,1).</p>
+        <h3><a href="https://github.com/sibarum/cott-lean/blob/develop/docs/specification.md">Traction: one unreduced pair, many arithmetics</a></h3>
+        <p>Six readings of one pair, every quadratic ring on one carrier, and inverses that keep their norm as a residue. It also says which of those products are Clifford algebras. Over ℤ, with nothing quotiented, <code>⊗</code> is Cl(0,1), <code>⊚</code> is Cl(1,0) and fraction <code>+</code> is Cl(0,0,1).</p>
         <span class="meta-line">cited by cott-engine, the calculator</span>
       </article>
       <article class="card reveal" style="--c:var(--vex-2)">
         <span class="tag">Experiment · AlgebraicPhysics</span>
-        <span class="count">1,146<small>theorems</small></span>
+        <span class="count">2,378<small>theorems</small></span>
         <h3><a href="https://github.com/sibarum/cott-lean/blob/develop/AlgebraicPhysics/docs/tessarines.md">From tessarines to an exact overlap index</a></h3>
         <p>Fifteen stages, all in integers. A tessarine is a 2-spinor, then come Weyl spinors, the Clifford relation, Lorentz covariance and lattice gauge fields. At the end, the overlap index in 2D and 4D gauge fields is computed exactly. On the charge side, the <code>3(B − L)</code> label behind quark charges in thirds is derived from anomaly cancellation and mass instead of being read from a table.</p>
         <span class="meta-line">4D index from 144-dimensional certificates · <a href="https://github.com/sibarum/cott-lean/blob/develop/AlgebraicPhysics/docs/charges.md">where 3(B − L) comes from</a></span>
@@ -896,7 +905,7 @@ ui.<span class="f">drain</span>();                                      <span cl
       </article>
       <article class="card reveal" style="--c:var(--supir)">
         <span class="tag">Experiment · CliffordMachine</span>
-        <span class="count">458<small>theorems</small></span>
+        <span class="count">763<small>theorems</small></span>
         <h3><a href="https://github.com/sibarum/cott-lean/blob/develop/CliffordMachine/docs/representation.md">A quantum simulator proved against the state vector</a></h3>
         <p>A stabilizer tableau, proved as the specification for GPU kernels for any number of qubits. It is also proved equal to the textbook simulator that keeps all 2ⁿ amplitudes, adaptive circuits included. The Walsh–Hadamard transform is read off the tableau, H₂ is solved, and H₄ is certified.</p>
         <span class="meta-line">kernels in SupirVast, on the GPU · <a href="bell.html">Bell correlations as rotors, run in your browser</a></span>
@@ -907,6 +916,20 @@ ui.<span class="f">drain</span>();                                      <span cl
         <h3><a href="https://github.com/sibarum/cott-lean/blob/develop/BellCorrelations/README.md">What forces the cosine, and what weakens it</a></h3>
         <p>Why an entangled pair of spins correlates as <code>−cos(a − b)</code>. The size of the Bell violation comes from the part of two settings' product that doesn't commute. A record of one half weakens the violation with no threshold, and the record gains exactly what the pair loses. Entanglement swapping, where two pairs joined at one point leave a full-strength pair between ends that never met, is proved too.</p>
         <span class="meta-line">standard quantum mechanics, proved</span>
+      </article>
+      <article class="card reveal" style="--c:var(--cott)">
+        <span class="tag">Experiment · Distinctions</span>
+        <span class="count">1,793<small>theorems</small></span>
+        <h3><a href="research/">The nameless theory</a></h3>
+        <p>One <code>+</code> and one <code>×</code> in a loop give <code>i</code>, and a port they share behaves as an entangled pair. For such a pair the squared rule of quantum probability follows from eight stated assumptions. The notes go on to light, gravity, the proton's mass and a family of particles, and list what every result assumes.</p>
+        <span class="meta-line">not peer reviewed · <a href="research/roadmap.html">what is proved, run and missing</a></span>
+      </article>
+      <article class="card reveal" style="--c:var(--vex-2)">
+        <span class="tag">Experiment · FlatGravity</span>
+        <span class="count">37<small>theorems</small></span>
+        <h3><a href="https://github.com/sibarum/cott-lean/blob/develop/FlatGravity/README.md">Why light bends twice as much</a></h3>
+        <p>If gravity is slow time in flat space, slow clocks explain half of how far light bends. The other half is a turn: boosts in different directions don't commute, and what they leave equals the pull at every point of the path. Together they give <code>4M/b</code>.</p>
+        <span class="meta-line">standard general relativity, to leading order · predicts nothing new</span>
       </article>
       <article class="card reveal" style="--c:var(--pontif)">
         <span class="tag">Certificates · lattice-exact</span>
