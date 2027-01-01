@@ -37,10 +37,10 @@
 </div>
 <div class="rows">
 <div class="pick" role="group" aria-label="Show results checked by" style="margin-top:40px">
-  <button type="button" data-by="all" aria-pressed="true">All 115</button>
+  <button type="button" data-by="all" aria-pressed="true">All 116</button>
   <button type="button" data-by="lean" aria-pressed="false">Proved in Lean 69</button>
   <button type="button" data-by="ledger" aria-pressed="false">Worked out in cott-ledger 13</button>
-  <button type="button" data-by="computer" aria-pressed="false">Run as a program 33</button>
+  <button type="button" data-by="computer" aria-pressed="false">Run as a program 34</button>
 </div>
 
 <h2 id="quantum">Two constraints and a loop</h2>
@@ -242,7 +242,7 @@
 </li>
 <li data-by="computer">
   <h3>With a turn in every link the lines can end, and two routes differ by -1 when an odd number of ends lies between them</h3>
-  <p><b>Assumes</b>the same as the row above, with the same turn in every link, and routes taken by something of the mirror kind that goes by the ways in which the joins closed, and not through what the links hold</p>
+  <p><b>Assumes</b>the same as the row above, with the same turn in every link, and routes taken by something of the mirror kind that meets only the joined ports, and not the turn in a link</p>
   <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/join-grid">simulation</a></p>
 </li>
 <li data-by="computer">
@@ -307,7 +307,12 @@
 </li>
 <li data-by="computer">
   <h3>An eighth of a turn changes a decay by two routes only if it is on one of them. Then half the atoms decay as usual, and half hardly at all</h3>
-  <p><b>Assumes</b>the same as the row above, and that the light goes by the ways in which the joins closed, which stay as they are. If it also goes through what the links hold, the eighth changes nothing. The two pulls are chosen</p>
+  <p><b>Assumes</b>the same as the row above, and that the light goes by the ways in which the joins closed, which stay as they are. Light that goes through the whole link gives the same for an eighth if it comes after the joins have closed, and feels nothing if it comes before. The two pulls are chosen</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/join-grid">computer check</a></p>
+</li>
+<li data-by="computer">
+  <h3>Light that comes after the joins have closed feels an eighth on its route, whether it meets only the join or the whole link. Light that went through the whole link before feels nothing</h3>
+  <p><b>Assumes</b>the light meets both ports of a join with the filter’s step and keeps no record but its own routes, joined ports stay in the way in which they closed, and odds are squares. Four joined nodes, and every pattern</p>
   <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/join-grid">computer check</a></p>
 </li>
 <li data-by="lean">
