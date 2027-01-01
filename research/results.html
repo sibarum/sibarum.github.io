@@ -38,10 +38,10 @@
 </div>
 <div class="rows">
 <div class="pick" role="group" aria-label="Show results checked by" style="margin-top:40px">
-  <button type="button" data-by="all" aria-pressed="true">All 168</button>
-  <button type="button" data-by="lean" aria-pressed="false">Proved in Lean 92</button>
+  <button type="button" data-by="all" aria-pressed="true">All 172</button>
+  <button type="button" data-by="lean" aria-pressed="false">Proved in Lean 93</button>
   <button type="button" data-by="ledger" aria-pressed="false">Worked out in cott-ledger 15</button>
-  <button type="button" data-by="computer" aria-pressed="false">Run as a program 61</button>
+  <button type="button" data-by="computer" aria-pressed="false">Run as a program 64</button>
 </div>
 
 <h2 id="quantum">Two constraints and a loop</h2>
@@ -861,6 +861,26 @@
   <h3>Failed: how links join does not rule out the turns that make quarks into electrons</h3>
   <p><b>Assumes</b>a link may carry any turn, and whatever some turns make together is allowed too. Nine sets of turns that hold nature’s 12 pass this, up to all 45</p>
   <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/quark-loop#why-these-two">computer check</a></p>
+</li>
+<li data-by="lean">
+  <h3>Adding pairs of the same kind does not repeat the family. It brings a mirrored copy, in which the weak force takes the other half</h3>
+  <p><b>Assumes</b>the same five pairs, and a sixth of the same kind. Nature has no such copies</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/AlgebraicPhysics/Copies.lean">Lean</a></p>
+</li>
+<li data-by="computer">
+  <h3>Failed: a grid of octonions stops at three copies by itself, but the three cannot have the same charge</h3>
+  <p><b>Assumes</b>each copy is a p with p × p = p, and a charge is a turn that keeps the rules of the grid and commutes with the strong force. Its amounts add up to zero over the copies. That the octonions stop at three is known</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/quark-loop#the-octonions-followed">computer check</a></p>
+</li>
+<li data-by="computer">
+  <h3>Failed: dual numbers beside that grid keep the three and allow an equal charge, but then a quark and an electron have the same one</h3>
+  <p><b>Assumes</b>added numbers with e × e = 0, that commute and that the mirror leaves alone. Four such systems were tried</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/quark-loop#octonions-with-dual-numbers">computer check</a></p>
+</li>
+<li data-by="computer">
+  <h3>The roots of the masses of electron, muon and tau have an alignment of 0.500002 with three equal ones. Nobody knows why</h3>
+  <p><b>Assumes</b>the measured masses. Koide found this in 1981. It fails for quarks, and it may be luck. Exactly one half needs a tau of 1776.969 MeV, and 1776.93 ± 0.09 is measured</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/quark-loop#why-three-families">computer check</a></p>
 </li>
 <li data-by="ledger">
   <h3>A neutron’s decay into a proton and an electron needs one more piece: no charge, no quarks, and the sign of a single piece of matter. That is an antineutrino</h3>
