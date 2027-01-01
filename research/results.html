@@ -37,10 +37,10 @@
 </div>
 <div class="rows">
 <div class="pick" role="group" aria-label="Show results checked by" style="margin-top:40px">
-  <button type="button" data-by="all" aria-pressed="true">All 124</button>
-  <button type="button" data-by="lean" aria-pressed="false">Proved in Lean 73</button>
+  <button type="button" data-by="all" aria-pressed="true">All 127</button>
+  <button type="button" data-by="lean" aria-pressed="false">Proved in Lean 75</button>
   <button type="button" data-by="ledger" aria-pressed="false">Worked out in cott-ledger 13</button>
-  <button type="button" data-by="computer" aria-pressed="false">Run as a program 38</button>
+  <button type="button" data-by="computer" aria-pressed="false">Run as a program 39</button>
 </div>
 
 <h2 id="quantum">Two constraints and a loop</h2>
@@ -353,6 +353,21 @@
 <li data-by="computer">
   <h3>In a finished grid without turned links, light with the crossed mirror gets -1 from half of its loops, so about half the atoms with two routes would hardly decay</h3>
   <p><b>Assumes</b>odds are squares, joins that close in any of the four ways and stay so, and chosen pulls on the two routes. Four joined nodes, one loop</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/join-grid">computer check</a></p>
+</li>
+<li data-by="lean">
+  <h3>It makes no difference whether light meets the two ports of a join before or after the join closes. Each way of closing keeps its odds, and the light gets the same sign from it</h3>
+  <p><b>Assumes</b>the light’s mark is one of the four ways, the same on both ports, and ports hold real numbers</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/ManyRoutes.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>If each link gives a random sign, the strength of N routes together is N on average. If all routes agree it is N<sup>2</sup></h3>
+  <p><b>Assumes</b>all routes are equally strong and take different sets of links, signs on links are independent and even, and odds are squares</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/ManyRoutes.lean">Lean</a></p>
+</li>
+<li data-by="computer">
+  <h3>Across 20 steps of a hexagon grid, light with the crossed mirror is about 185,000 times weaker than light with the mirror, and mirror light keeps 97% of its strength if 0.06% of the links are eighths of a turn</h3>
+  <p><b>Assumes</b>the same as the row above, and the light takes every route that goes forward at each step</p>
   <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/join-grid">computer check</a></p>
 </li>
 <li data-by="lean">
