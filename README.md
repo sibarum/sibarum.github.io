@@ -45,4 +45,10 @@ Nothing outside this repo writes to it: edit the pages here. (`nanobuf-golf.html
 
 Every page carries the tags that sites and chat apps read to preview a shared link: a `description`, `og:title`, `og:description`, `og:type`, `og:url`, `og:image` (an absolute URL, 1200x630, with its width, height and alt text), `og:site_name` and `twitter:card`. Give a new page the same block, copied from a page beside it.
 
+**After changing a stylesheet**, run this in Git Bash, or visitors see the new pages with the old styles until their cache runs out. It puts the first 8 characters of the file's hash behind its name in every page that loads it, as in `research.css?v=1a2b3c4d`:
+
+```sh
+for c in project.css research/research.css; do b=$(basename $c); sed -i "s/href=\"$b[^\"]*\"/href=\"$b?v=$(git hash-object $c | cut -c1-8)\"/" $(dirname $c)/*.html; done
+```
+
 Pages setting: **Settings > Pages > Deploy from a branch**, `main`, `/ (root)`.
