@@ -37,10 +37,10 @@
 </div>
 <div class="rows">
 <div class="pick" role="group" aria-label="Show results checked by" style="margin-top:40px">
-  <button type="button" data-by="all" aria-pressed="true">All 116</button>
-  <button type="button" data-by="lean" aria-pressed="false">Proved in Lean 69</button>
+  <button type="button" data-by="all" aria-pressed="true">All 120</button>
+  <button type="button" data-by="lean" aria-pressed="false">Proved in Lean 71</button>
   <button type="button" data-by="ledger" aria-pressed="false">Worked out in cott-ledger 13</button>
-  <button type="button" data-by="computer" aria-pressed="false">Run as a program 34</button>
+  <button type="button" data-by="computer" aria-pressed="false">Run as a program 36</button>
 </div>
 
 <h2 id="quantum">Two constraints and a loop</h2>
@@ -312,7 +312,27 @@
 </li>
 <li data-by="computer">
   <h3>Light that comes after the joins have closed feels an eighth on its route, whether it meets only the join or the whole link. Light that went through the whole link before feels nothing</h3>
-  <p><b>Assumes</b>the light meets both ports of a join with the filter’s step and keeps no record but its own routes, joined ports stay in the way in which they closed, and odds are squares. Four joined nodes, and every pattern</p>
+  <p><b>Assumes</b>the light meets both ports of a join with the filter’s step and nothing else records its route, joined ports stay in the way in which they closed, and odds are squares. Four joined nodes, and every pattern</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/join-grid">computer check</a></p>
+</li>
+<li data-by="lean">
+  <h3>A mirror mark on one port of a join is a full record of the route. The same mark on both ports cancels, and leaves only a sign set by the way in which the join closed</h3>
+  <p><b>Assumes</b>light marks a port by one ×, the join closed in one of the four ways, and ports hold real numbers</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Passing.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>Only a mirror mark can go through a × node without leaving a record there. Along a route through links of the four ways it is left only at the two ends, so two routes with the same ends leave the same marks</h3>
+  <p><b>Assumes</b>the same as the row above, the light meets each port on its route once and puts the same mark on each, and the number for a graph is the sum over one side per node of the product of its links</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Passing.lean">Lean</a></p>
+</li>
+<li data-by="computer">
+  <h3>If something else also records each port that light meets, its routes no longer interfere, unless the light meets those records a second time</h3>
+  <p><b>Assumes</b>the same as the rows above, and odds are squares. One joined pair</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/join-grid">computer check</a></p>
+</li>
+<li data-by="computer">
+  <h3>Only light of the mirror kind sees a grid without turned links as empty. Light that marks ports with a crossed mirror or an opposite gets a random sign from each loop</h3>
+  <p><b>Assumes</b>the same as the row above, with joins that close in any of the four ways. Four joined nodes, one loop</p>
   <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/join-grid">computer check</a></p>
 </li>
 <li data-by="lean">

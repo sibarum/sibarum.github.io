@@ -792,7 +792,21 @@ P = (1 - a c)(1 - b d)/4</pre>
 <li><strong>In a graph that is already finished, the eighth is felt either way.</strong> Half the atoms decay as usual and half hardly at all, as in the table of the last section. For a smaller turn the two differ: with 0.3 radians, 9% of the atoms hardly decay if the light meets only the join, and 16% if it meets the whole link.</li>
 <li><strong>Only light that went through the whole link first feels nothing.</strong> Then the turn cancels. Once the join has closed, its way is fixed and the turn cannot cancel any more.</li>
 </ul>
-<p>So a defect can steer the decay of an atom in a finished graph, if it is on a route of the light. Two things are still assumed. The light meets both ports of a join and keeps no record but its own pair of routes. And the two joined ports are still there afterwards, in the way in which they closed.</p>
+<p>So a defect can steer the decay of an atom in a finished graph, if it is on a route of the light. This needs the light to leave no lasting record of its route, which is the next section.</p>
+<h4 id="where-the-record-goes"><a href="#where-the-record-goes">Where the record goes</a></h4>
+<p>Light does leave a record at every port it meets. It meets a port by one ×, which has three ports: light in, light out, and the port it meets. So that port is the record. It gets a mark if the light takes this route, and none if it takes the other. <a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Passing.lean">cott-lean proves</a>, for ports that hold real numbers:</p>
+<ul>
+<li><strong>A mirror mark on one port of a join is a full record</strong> (<code>one_port</code>). The two routes cannot interfere.</li>
+<li><strong>The same mark on both ports cancels</strong> (<code>both_ports</code>). Only a sign is left, set by the way in which the join closed.</li>
+<li><strong>Only a mirror passes a × without leaving a record there</strong> (<code>passes_iff</code>). Any other mark that goes in by one port and out by another leaves something on the third, unless it does nothing at all.</li>
+<li><strong>So a mirror mark travels</strong> (<code>travels</code>). After a walk through links of the four ways, only the marks at its two ends are left. Two routes with the same ends leave the same marks there, with the same sign (<code>two_walks</code>).</li>
+</ul>
+<p><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/join-grid">A program</a> ran the whole loop on four joined nodes, and this part is not proved. It agrees, and shows two more things:</p>
+<ul>
+<li><strong>A second record stops the interference.</strong> If each port is also copied to something else, the routes no longer interfere. If the light meets each copy a second time, they do again.</li>
+<li><strong>Only light of the mirror kind sees an empty grid as empty.</strong> With a crossed mirror or an opposite as the mark, each loop gives a random sign even if no link is turned. A mark 10 degrees away from the mirror keeps 69% of the interference.</li>
+</ul>
+<p>Light can interfere after it crosses a graph because every join has two ports, and the marks on them cancel. Ordinary quantum mechanics says the same for this setup. Three things are still assumed: the light meets each port on its route once and puts the same mirror mark on each, nothing else records the route, and joined ports stay in the way in which they closed.</p>
 <h2 id="tests-to-run"><a href="#tests-to-run">Tests to run</a></h2>
 <p>The first test now passes as a derivation, and so does entanglement swapping for ports that hold real numbers. The last passes in cott-ledger. For the second, the rule for switching is worked out, and it passes only for some graphs.</p>
 <div class="sheet"><table>
