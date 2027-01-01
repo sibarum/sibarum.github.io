@@ -37,10 +37,10 @@
 </div>
 <div class="rows">
 <div class="pick" role="group" aria-label="Show results checked by" style="margin-top:40px">
-  <button type="button" data-by="all" aria-pressed="true">All 113</button>
+  <button type="button" data-by="all" aria-pressed="true">All 115</button>
   <button type="button" data-by="lean" aria-pressed="false">Proved in Lean 69</button>
   <button type="button" data-by="ledger" aria-pressed="false">Worked out in cott-ledger 13</button>
-  <button type="button" data-by="computer" aria-pressed="false">Run as a program 31</button>
+  <button type="button" data-by="computer" aria-pressed="false">Run as a program 33</button>
 </div>
 
 <h2 id="quantum">Two constraints and a loop</h2>
@@ -242,7 +242,7 @@
 </li>
 <li data-by="computer">
   <h3>With a turn in every link the lines can end, and two routes differ by -1 when an odd number of ends lies between them</h3>
-  <p><b>Assumes</b>the same as the row above, with the same turn in every link, and routes taken by something of the mirror kind</p>
+  <p><b>Assumes</b>the same as the row above, with the same turn in every link, and routes taken by something of the mirror kind that goes by the ways in which the joins closed, and not through what the links hold</p>
   <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/join-grid">simulation</a></p>
 </li>
 <li data-by="computer">
@@ -298,6 +298,16 @@
 <li data-by="computer">
   <h3>Over many grids, eighths of a turn on neighboring links are about 12% more common than chance, and under 1% more at four links apart</h3>
   <p><b>Assumes</b>the shares of the links counted above, in every direction and with 16 units, and a grid weighted by the square of its number</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/join-grid">computer check</a></p>
+</li>
+<li data-by="computer">
+  <h3>If one link holds a turn by t and all joins close freely, the ways in which they close show exactly which link it is with odds sin<sup>2</sup> t, and otherwise show nothing about its place</h3>
+  <p><b>Assumes</b>every other link holds nothing, the odds of a pattern are the square of its number, and ports hold real numbers. Every pattern on three small graphs</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/join-grid">computer check</a></p>
+</li>
+<li data-by="computer">
+  <h3>An eighth of a turn changes a decay by two routes only if it is on one of them. Then half the atoms decay as usual, and half hardly at all</h3>
+  <p><b>Assumes</b>the same as the row above, and that the light goes by the ways in which the joins closed, which stay as they are. If it also goes through what the links hold, the eighth changes nothing. The two pulls are chosen</p>
   <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/join-grid">computer check</a></p>
 </li>
 <li data-by="lean">
