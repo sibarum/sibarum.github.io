@@ -38,10 +38,10 @@
 </div>
 <div class="rows">
 <div class="pick" role="group" aria-label="Show results checked by" style="margin-top:40px">
-  <button type="button" data-by="all" aria-pressed="true">All 152</button>
-  <button type="button" data-by="lean" aria-pressed="false">Proved in Lean 81</button>
+  <button type="button" data-by="all" aria-pressed="true">All 165</button>
+  <button type="button" data-by="lean" aria-pressed="false">Proved in Lean 91</button>
   <button type="button" data-by="ledger" aria-pressed="false">Worked out in cott-ledger 15</button>
-  <button type="button" data-by="computer" aria-pressed="false">Run as a program 56</button>
+  <button type="button" data-by="computer" aria-pressed="false">Run as a program 59</button>
 </div>
 
 <h2 id="quantum">Two constraints and a loop</h2>
@@ -797,6 +797,56 @@
   <p><b>Assumes</b>the same as the row above, and each pair joined to its neighbors as strongly as its own nodes. Links were all set alike or all free. Of 152 small graphs one other stayed held, only with links set alike and only x joined</p>
   <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/quark-loop">simulation</a></p>
 </li>
+<li data-by="lean">
+  <h3>What × keeps and + does not is 1. So a refused distinction rules out empty with no number typed in</h3>
+  <p><b>Assumes</b>ports hold complex numbers, and a distinction may be refused as well as met</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/AlgebraicPhysics/Alignment.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>One pair of ports gives a quark’s two halves, the mass between them and E<sup>2</sup> = P<sup>2</sup> + m<sup>2</sup>. Turning the left half alone turns the two places of the mass oppositely</h3>
+  <p><b>Assumes</b>the rules of a pair, a × a = 0, b × b = 0 and a × b + b × a = 1, in numbers where the order of × matters. This is Dirac’s equation in one direction</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/AlgebraicPhysics/OnePair.lean">Lean</a></p>
+</li>
+<li data-by="computer">
+  <h3>Two pairs give a quark four parts, and exactly three directions of motion if its mass can turn. A fourth direction takes one of the two places of the mass</h3>
+  <p><b>Assumes</b>the rules of a pair, that the quark has two of them, and directions at right angles to each other and to the mass. Every choice was tried for one, two and three pairs</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/quark-loop">computer check</a></p>
+</li>
+<li data-by="computer">
+  <h3>Five pairs of ports have 32 states, and these are the halves of one family of matter and their opposites: electron, neutrino, up and down, with nothing left over</h3>
+  <p><b>Assumes</b>five pairs of ports, each filled or empty: three for a quark’s ports and two for the weak force. Three and two are put in, and ports of different pairs change sign when swapped. A known pattern, the sixteen of SO(10)</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/quark-loop">computer check</a></p>
+</li>
+<li data-by="lean">
+  <h3>In that family the leftover third of a turn and the charge are one count, and a weak turn moves exactly one of the two halves that the mass joins</h3>
+  <p><b>Assumes</b>the same as the row above, charge counted as 1 for each of a quark’s pairs and -3 for the fourth, and the fifth pair as the mass</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/AlgebraicPhysics/FivePairs.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>A neutral neutrino and an electron of -1 then leave 2/3 and -1/3 for up and down</h3>
+  <p><b>Assumes</b>the same five pairs, one charge for all three of a quark’s pairs, none for the fifth, and opposites with opposite charge</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/AlgebraicPhysics/FivePairs.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>The joint of three quarks comes out of the pairs: turn the three ports, and their product is multiplied by the joint of the turn</h3>
+  <p><b>Assumes</b>the ports change sign when swapped and multiply to 0 with themselves. Proved for turns in fractions</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/AlgebraicPhysics/FivePairs.lean">Lean</a></p>
+</li>
+<li data-by="computer">
+  <h3>Five pairs of ports allow 45 turns. Ask that a turn keeps matter apart from antimatter, and the state with nothing filled as it is, and 12 are left: nature’s 8, 3 and 1</h3>
+  <p><b>Assumes</b>the same five pairs, and the two rules, which were chosen because they work. Known mathematics: two larger patterns have these 12 in common</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/quark-loop#what-keeps-a-quark-a-quark">computer check</a></p>
+</li>
+<li data-by="lean">
+  <h3>If moving a filling from one pair to another keeps matter apart from antimatter, a quark stays a quark</h3>
+  <p><b>Assumes</b>the same five pairs, with matter as an even number filled among a quark’s three. Turns that fill or empty two pairs at once are only in the computer check above</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/AlgebraicPhysics/KeptApart.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>The same distinction says which half a weak turn moves: one side for matter, the other for antimatter</h3>
+  <p><b>Assumes</b>the same five pairs, with the side as an even or odd number filled among all five</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/AlgebraicPhysics/KeptApart.lean">Lean</a></p>
+</li>
 <li data-by="ledger">
   <h3>A neutron’s decay into a proton and an electron needs one more piece: no charge, no quarks, and the sign of a single piece of matter. That is an antineutrino</h3>
   <p><b>Assumes</b>the numbers of the particles, all typed in from nature, and that each count is kept</p>
@@ -821,6 +871,21 @@
   <h3>Failed: three such walls with the charges 2/3, 2/3 and -1/3 do not last as a proton</h3>
   <p><b>Assumes</b>the same, with a pull between walls put in by hand. It fails with one spin and with both</p>
   <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/crystal">computer check</a></p>
+</li>
+<li data-by="lean">
+  <h3>If two directions are aligned by c, passing one, the other and the first again leaves (1 + c)/2, the polarizer rule for spin</h3>
+  <p><b>Assumes</b>numbers in which the order of × matters, and directions that square to 1. What is proved is the product. That it is the share that gets through is a reading</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/AlgebraicPhysics/Alignment.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>When light meets records, turns cannot change the opposite kind of link, and what gets through of it is a product with one factor for each record</h3>
+  <p><b>Assumes</b>ports hold real numbers, the records start at 0 and are not read, and none is met more than twice</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/RecordReuse.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>If light meets records A, B, A, B and tests of the light alone show nothing, A can be replaced by a fresh record exactly when its own turn or B’s is an eighth</h3>
+  <p><b>Assumes</b>the same as the row above, and tests that may also use a reference kept outside</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/ReuseRule.lean">Lean</a></p>
 </li>
 </ul>
 </div>
