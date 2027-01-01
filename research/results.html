@@ -37,10 +37,10 @@
 </div>
 <div class="rows">
 <div class="pick" role="group" aria-label="Show results checked by" style="margin-top:40px">
-  <button type="button" data-by="all" aria-pressed="true">All 120</button>
-  <button type="button" data-by="lean" aria-pressed="false">Proved in Lean 71</button>
+  <button type="button" data-by="all" aria-pressed="true">All 124</button>
+  <button type="button" data-by="lean" aria-pressed="false">Proved in Lean 73</button>
   <button type="button" data-by="ledger" aria-pressed="false">Worked out in cott-ledger 13</button>
-  <button type="button" data-by="computer" aria-pressed="false">Run as a program 36</button>
+  <button type="button" data-by="computer" aria-pressed="false">Run as a program 38</button>
 </div>
 
 <h2 id="quantum">Two constraints and a loop</h2>
@@ -333,6 +333,26 @@
 <li data-by="computer">
   <h3>Only light of the mirror kind sees a grid without turned links as empty. Light that marks ports with a crossed mirror or an opposite gets a random sign from each loop</h3>
   <p><b>Assumes</b>the same as the row above, with joins that close in any of the four ways. Four joined nodes, one loop</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/join-grid">computer check</a></p>
+</li>
+<li data-by="lean">
+  <h3>A mark that goes in by one port of a × and out by another, and leaves no record there, is the mirror or does nothing. Nothing crosses a + that way, and the crossed mirror needs all three ports of a ×</h3>
+  <p><b>Assumes</b>marks keep sizes, and ports hold real numbers. The marks on the two ports may differ</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/OnlyMirror.lean">Lean</a></p>
+</li>
+<li data-by="lean">
+  <h3>Once joins have closed in any of the four ways, a mark on both ports of a join cancels for every way exactly when the mark is one of the four itself</h3>
+  <p><b>Assumes</b>the same mark on both ports, and ports hold real numbers</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/OnlyMirror.lean">Lean</a></p>
+</li>
+<li data-by="computer">
+  <h3>If the axis of a mirror mark is turned by an angle a, light that goes round a loop of n nodes before the joins close keeps cos<sup>2n</sup> 2a of its interference</h3>
+  <p><b>Assumes</b>odds are squares, and the same mark at every port. Run for three nodes; the share for one node is proved</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/join-grid">computer check</a></p>
+</li>
+<li data-by="computer">
+  <h3>In a finished grid without turned links, light with the crossed mirror gets -1 from half of its loops, so about half the atoms with two routes would hardly decay</h3>
+  <p><b>Assumes</b>odds are squares, joins that close in any of the four ways and stay so, and chosen pulls on the two routes. Four joined nodes, one loop</p>
   <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/join-grid">computer check</a></p>
 </li>
 <li data-by="lean">

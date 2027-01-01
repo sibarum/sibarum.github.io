@@ -806,7 +806,17 @@ P = (1 - a c)(1 - b d)/4</pre>
 <li><strong>A second record stops the interference.</strong> If each port is also copied to something else, the routes no longer interfere. If the light meets each copy a second time, they do again.</li>
 <li><strong>Only light of the mirror kind sees an empty grid as empty.</strong> With a crossed mirror or an opposite as the mark, each loop gives a random sign even if no link is turned. A mark 10 degrees away from the mirror keeps 69% of the interference.</li>
 </ul>
-<p>Light can interfere after it crosses a graph because every join has two ports, and the marks on them cancel. Ordinary quantum mechanics says the same for this setup. Three things are still assumed: the light meets each port on its route once and puts the same mirror mark on each, nothing else records the route, and joined ports stay in the way in which they closed.</p>
+<p>Light can interfere after it crosses a graph because every join has two ports, and the marks on them cancel. Ordinary quantum mechanics says the same for this setup.</p>
+<h4 id="why-the-mirror"><a href="#why-the-mirror">Why the mirror</a></h4>
+<p>The mirror mark need not be assumed for light that takes a route, in by one port of a × and out by another. <a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/OnlyMirror.lean">cott-lean proves</a>, for marks that keep sizes and ports that hold real numbers:</p>
+<ul>
+<li><strong>Only the mirror crosses a × without leaving a record there</strong> (<code>only_mirror</code>), apart from a mark that does nothing. The marks on the two ports are not assumed to be the same. They come out the same, up to a sign.</li>
+<li><strong>Nothing crosses a + that way</strong> (<code>plus_stops</code>).</li>
+<li><strong>The crossed mirror needs all three ports of a ×</strong> (<code>three_ports</code>). It would go on in every direction at once, and that is not a route.</li>
+<li><strong>A tilted mirror fades</strong> (<code>kept</code>). If its axis is turned by an angle a, each node keeps cos² 2a. Over 100 nodes, a tilt of 2.4 degrees already halves the interference.</li>
+</ul>
+<p>This settles it for light that comes before the joins close. In a finished graph it does not. There a crossed mirror or an opposite also leaves no record, and <code>cancels_iff</code> shows that these are the only other marks that cancel at every join. In <a href="https://github.com/sibarum/cott-lean/tree/develop/tools/join-grid">a program</a>, each loop then gives light with the crossed mirror a fixed sign, which is -1 half the time with no link turned. In such a grid about half the atoms would hardly decay. Only the fact that empty space does not do this to light speaks against it.</p>
+<p>Four things are still assumed. Light takes a route and meets each port on it once. Its mark keeps sizes and leaves no record at a node. Nothing else records the route. And joined ports stay in the way in which they closed.</p>
 <h2 id="tests-to-run"><a href="#tests-to-run">Tests to run</a></h2>
 <p>The first test now passes as a derivation, and so does entanglement swapping for ports that hold real numbers. The last passes in cott-ledger. For the second, the rule for switching is worked out, and it passes only for some graphs.</p>
 <div class="sheet"><table>
