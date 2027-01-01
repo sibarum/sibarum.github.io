@@ -826,6 +826,23 @@ P = (1 - a c)(1 - b d)/4</pre>
 </table></div>
 <p>So light with the crossed mirror is weaker by the number of its routes. Across 20 steps of a hexagon grid there are about 185,000 routes, and an atom would hardly ever decay by it. Eighths of a turn weaken mirror light much less. If 0.06% of the links are eighths, 97% of its strength is left over 20 steps and 81% over 100. That the signs on the links are independent was checked on one small graph only.</p>
 <p>Waves with random signs cancel in the same way in ordinary quantum mechanics. Five things are still assumed. Light takes all its routes with equal strength. It meets each port on a route once. Its mark keeps sizes and leaves no lasting record. Nothing else records the route. And joined ports stay in the way in which they closed. With only two routes, the crossed mirror is not ruled out.</p>
+<h4 id="a-test-with-many-atoms"><a href="#a-test-with-many-atoms">A test with many atoms</a></h4>
+<p>Here the theory can be held against a measurement. If the defects near an atom stay where they are, atoms of one kind have different decay rates. The fast ones go first, so the half-life of a sample gets longer as it ages. In 1988 Norman and others measured the half-life of manganese-56 in four samples of different ages (<a href="https://escholarship.org/uc/item/5568p03n">preprint</a>, Table II):</p>
+<div class="sheet"><table>
+<tr><th>Age, in half-lives</th><th>Measured half-life, in hours</th></tr>
+<tr><td>0.3 to 13</td><td>2.583 ± 0.008</td></tr>
+<tr><td>11 to 22</td><td>2.585 ± 0.005</td></tr>
+<tr><td>20 to 33</td><td>2.576 ± 0.005</td></tr>
+<tr><td>34 to 45</td><td>2.573 ± 0.019</td></tr>
+</table></div>
+<p>It does not get longer. <a href="https://github.com/sibarum/cott-lean/tree/develop/tools/join-grid">A program</a> compared this with defects that stay put, on 0.06% of the links, with one link on each route:</p>
+<ul>
+<li><strong>From 3 to 46 equal routes are ruled out.</strong> With ten, the half-life would have doubled by the last row. Two exactly equal routes escape this test, because an atom with one mark never decays and is not seen.</li>
+<li><strong>More routes, or changing defects, still fit.</strong> It takes 47 routes, or 215 if each passes ten links. Or the defects near an atom change about once per half-life. Or they are much rarer near atoms than in the count.</li>
+<li><strong>Whatever the cause, the rates differ little.</strong> A bell-shaped spread of the rates can be at most about 1.6%.</li>
+</ul>
+<p>The comparison assumes that this decay, which gives off an electron, has routes like those of light. The theory does not say so. And a half-life that got longer would not prove the theory, because atoms in different surroundings would do the same in ordinary physics.</p>
+<p>Light itself sets a second limit. After about 1,155 links that only one of two routes takes, half of the interference is gone. Light interferes over kilometers. So if empty space were such a graph, its links would be about a meter long, or eighths would be far rarer than 0.06%. This is an estimate, not a comparison with one experiment. Both limits depend on whether defects stay where they are, and the theory has no rule for that yet.</p>
 <h2 id="tests-to-run"><a href="#tests-to-run">Tests to run</a></h2>
 <p>The first test now passes as a derivation, and so does entanglement swapping for ports that hold real numbers. The last passes in cott-ledger. For the second, the rule for switching is worked out, and it passes only for some graphs.</p>
 <div class="sheet"><table>
@@ -834,6 +851,7 @@ P = (1 - a c)(1 - b d)/4</pre>
 <tr><td>Same graph, viewed from two different probes in turn</td><td>matches, loop angles and probabilities agree when both probes compare along the same route</td><td>any of these depends on the probe</td></tr>
 <tr><td>Entanglement swapping</td><td>particles that never met become correlated</td><td>a shared emitter is required</td></tr>
 <tr><td>Partially entangled pairs</td><td>the emitter rule follows from the graph</td><td>it has to be fitted by hand</td></tr>
+<tr><td>Half-life of a sample as it ages, if defects stay put</td><td>it gets longer by the amount that the routes and defects give</td><td>it stays the same. <a href="#a-test-with-many-atoms">It does</a>, which rules out few routes with fixed defects</td></tr>
 <tr><td>Measurement as an undoable step in cott-ledger, with extra symbols for the probe</td><td>the projection P appears once the probe’s part is ignored</td><td>P has to be added by hand</td></tr>
 </table></div>
 <p>CHSH comes out at 2.828 from the eight assumptions listed near the start, and the squared rule is not one of them (<a href="https://github.com/sibarum/cott-lean/blob/develop/Distinctions/Record.lean">chsh_of_written_times</a> in cott-lean). This is a derivation and not a run. The assumptions say that there are odds and limit what they can be, but nothing in the graph produces outcomes yet. Drawing outcomes from the derived rule would only return what was put in.</p>

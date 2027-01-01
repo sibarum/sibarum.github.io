@@ -37,10 +37,10 @@
 </div>
 <div class="rows">
 <div class="pick" role="group" aria-label="Show results checked by" style="margin-top:40px">
-  <button type="button" data-by="all" aria-pressed="true">All 127</button>
+  <button type="button" data-by="all" aria-pressed="true">All 129</button>
   <button type="button" data-by="lean" aria-pressed="false">Proved in Lean 75</button>
   <button type="button" data-by="ledger" aria-pressed="false">Worked out in cott-ledger 13</button>
-  <button type="button" data-by="computer" aria-pressed="false">Run as a program 39</button>
+  <button type="button" data-by="computer" aria-pressed="false">Run as a program 41</button>
 </div>
 
 <h2 id="quantum">Two constraints and a loop</h2>
@@ -368,6 +368,16 @@
 <li data-by="computer">
   <h3>Across 20 steps of a hexagon grid, light with the crossed mirror is about 185,000 times weaker than light with the mirror, and mirror light keeps 97% of its strength if 0.06% of the links are eighths of a turn</h3>
   <p><b>Assumes</b>the same as the row above, and the light takes every route that goes forward at each step</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/join-grid">computer check</a></p>
+</li>
+<li data-by="computer">
+  <h3>Defects that stay where they are make the half-life of a sample longer as it ages. The half-life of manganese-56, measured up to 45 half-lives, rules this out for 3 to 46 equal routes</h3>
+  <p><b>Assumes</b>0.06% of links are eighths of a turn, each route passes one link of its own, odds are squares, and a decay that gives off an electron has routes like those of light. The <a href="https://escholarship.org/uc/item/5568p03n">measurement</a> is by Norman and others (1988)</p>
+  <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/join-grid">computer check</a></p>
+</li>
+<li data-by="computer">
+  <h3>If 0.06% of links are eighths of a turn, half of the interference between two routes is gone after about 1,155 links that only one of them takes</h3>
+  <p><b>Assumes</b>eighths fall on links independently and each gives -1 half the time. Light interferes over kilometers, so such links in empty space would be about a meter long or more</p>
   <p><b>Checked by</b><a href="https://github.com/sibarum/cott-lean/tree/develop/tools/join-grid">computer check</a></p>
 </li>
 <li data-by="lean">
